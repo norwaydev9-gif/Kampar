@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="pt-MZ" data-theme="white">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4f6f9" />
+    <title>Luminary — Conta Bancária</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/dashboard.css" />
+    <style>
+      :root {
+        --bg: #f4f6f9;
+        --surface: #ffffff;
+        --surface-strong: #ffffff;
+        --border: rgba(20, 22, 28, 0.07);
+        --shadow: 0 6px 20px rgba(20, 22, 28, 0.06);
+        --shadow-strong: 0 10px 26px rgba(20, 22, 28, 0.09);
+        --blur: none;
+        --blur-strong: none;
+        --ink: #14161c;
+        --ink-soft: #5b6270;
+        --ink-faint: #8c93a1;
+        --accent: #b8863b;
+        --accent-2: #d9a441;
+        --accent-glow: rgba(184, 134, 59, 0.28);
+        --up: #1f9d6b;
+        --down: #d1493f;
+        --divider: rgba(20, 22, 28, 0.08);
+        --radius-lg: 26px;
+        --radius-md: 18px;
+        --radius-sm: 12px;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      html[data-theme="dark"] {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --surface-strong: #242426;
+        --border: rgba(255, 255, 255, 0.08);
+        --shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+        --shadow-strong: 0 10px 26px rgba(0, 0, 0, 0.6);
+        --blur: none;
+        --blur-strong: none;
+        --ink: #f2f2f7;
+        --ink-soft: #98989f;
+        --ink-faint: #6e6e73;
+        --accent: #e0ad5f;
+        --accent-2: #f0c47a;
+        --accent-glow: rgba(224, 173, 95, 0.3);
+        --up: #32d74b;
+        --down: #ff453a;
+        --divider: rgba(255, 255, 255, 0.08);
+      }
+
+      html[data-theme="liquid"] {
+        --bg: #efe6f5;
+        --surface: rgba(255, 255, 255, 0.38);
+        --surface-strong: rgba(255, 255, 255, 0.52);
+        --border: rgba(255, 255, 255, 0.65);
+        --shadow: 0 10px 40px rgba(90, 40, 140, 0.22);
+        --shadow-strong: 0 16px 50px rgba(90, 40, 140, 0.3);
+        --blur: blur(30px) saturate(190%);
+        --blur-strong: blur(38px) saturate(200%);
+        --ink: #221a33;
+        --ink-soft: rgba(34, 26, 51, 0.68);
+        --ink-faint: rgba(34, 26, 51, 0.48);
+        --accent: #c9791f;
+        --accent-2: #ff9f4d;
+        --accent-glow: rgba(255, 159, 77, 0.45);
+        --up: #159463;
+        --down: #d43b3b;
+        --divider: rgba(34, 26, 51, 0.12);
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+          "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        min-height: 100%;
+        -webkit-font-smoothing: antialiased;
+        transition: background 0.6s ease, color 0.4s ease;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      html[data-theme="liquid"] body {
+        background: linear-gradient(
+          120deg,
+          #ffb37a,
+          #ff7bd0,
+          #7f8dff,
+          #3fe8c4,
+          #ffb37a
+        );
+        background-size: 400% 400%;
+        animation: liquidShift 16s ease infinite;
+      }
+      @keyframes liquidShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(50px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.6s ease;
+        z-index: 0;
+      }
+      html[data-theme="liquid"] .orb {
+        opacity: 0.55;
+      }
+      .orb1 {
+        width: 260px;
+        height: 260px;
+        background: #ffe3a8;
+        top: -60px;
+        left: -60px;
+        animation: floatA 13s ease-in-out infinite;
+      }
+      .orb2 {
+        width: 220px;
+        height: 220px;
+        background: #ff9fe0;
+        bottom: 60px;
+        right: -70px;
+        animation: floatB 15s ease-in-out infinite;
+      }
+      .orb3 {
+        width: 180px;
+        height: 180px;
+        background: #9db8ff;
+        bottom: -60px;
+        left: 40%;
+        animation: floatC 17s ease-in-out infinite;
+      }
+      @keyframes floatA {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(30px, 40px);
+        }
+      }
+      @keyframes floatB {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(-30px, -30px);
+        }
+      }
+      @keyframes floatC {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(20px, -35px);
+        }
+      }
+
+      .app {
+        position: relative;
+        z-index: 1;
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 18px 18px 110px;
+        min-height: 100%;
+      }
+
+      .surface {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        backdrop-filter: var(--blur);
+        -webkit-backdrop-filter: var(--blur);
+        position: relative;
+        overflow: hidden;
+        transition: background 0.6s ease, border-color 0.6s ease,
+          box-shadow 0.6s ease, backdrop-filter 0.6s ease,
+          transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .surface-strong {
+        background: var(--surface-strong);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-strong);
+        backdrop-filter: var(--blur-strong);
+        -webkit-backdrop-filter: var(--blur-strong);
+        transition: background 0.6s ease, border-color 0.6s ease,
+          box-shadow 0.6s ease, backdrop-filter 0.6s ease;
+      }
+
+      html[data-theme="liquid"] .surface::before {
+        content: "";
+        position: absolute;
+        inset: -60% -120%;
+        background: linear-gradient(
+          100deg,
+          transparent 35%,
+          rgba(255, 255, 255, 0.55) 50%,
+          transparent 65%
+        );
+        transform: translateX(-60%);
+        animation: shimmer 6s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes shimmer {
+        0%,
+        40% {
+          transform: translateX(-60%);
+        }
+        60%,
+        100% {
+          transform: translateX(60%);
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .an {
+        animation: fadeUp 0.55s cubic-bezier(0.22, 0.9, 0.32, 1) both;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      .page-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: env(safe-area-inset-top, 0px) 0 0;
+        margin-bottom: 20px;
+      }
+      .back-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        border: none;
+        color: var(--ink-soft);
+        cursor: pointer;
+        transition: transform 0.15s ease;
+      }
+      .back-btn:active {
+        transform: scale(0.9);
+      }
+      .page-header h1 {
+        font-size: 19px;
+        font-weight: 700;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        letter-spacing: -0.2px;
+      }
+      .page-header h1 svg {
+        color: var(--accent);
+      }
+
+      .form-card {
+        border-radius: var(--radius-lg);
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+
+      .input-group {
+        margin-bottom: 16px;
+      }
+      .input-group label {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        margin-bottom: 7px;
+      }
+      .input-group label svg {
+        width: 14px;
+        height: 14px;
+        color: var(--ink-faint);
+      }
+
+      .input-group input,
+      .input-group select {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid var(--divider);
+        border-radius: var(--radius-sm);
+        font-size: 15px;
+        background: var(--bg);
+        color: var(--ink);
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      html[data-theme="liquid"] .input-group input,
+      html[data-theme="liquid"] .input-group select {
+        background: rgba(255, 255, 255, 0.5);
+      }
+
+      .input-group input:focus,
+      .input-group select:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px var(--accent-glow);
+      }
+      .input-group input::placeholder {
+        color: var(--ink-faint);
+      }
+
+      .input-group select {
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238c93a1' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 15px center;
+      }
+
+      .save-btn {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        color: #fff;
+        font-size: 15.5px;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 6px 18px var(--accent-glow);
+        transition: transform 0.15s ease;
+      }
+      .save-btn:active {
+        transform: scale(0.98);
+      }
+      .save-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .info-box {
+        border-radius: var(--radius-md);
+        padding: 16px;
+        border-left: 3px solid var(--accent);
+        display: flex;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .info-box svg {
+        color: var(--accent);
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+      .info-box p {
+        font-size: 12.5px;
+        color: var(--ink-soft);
+        line-height: 1.6;
+        margin: 0;
+      }
+      .info-box p + p {
+        margin-top: 4px;
+      }
+      .info-box strong {
+        color: var(--ink);
+      }
+
+      .toast {
+        position: fixed;
+        bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: var(--ink);
+        color: var(--bg);
+        padding: 13px 22px;
+        border-radius: 999px;
+        font-size: 13.5px;
+        font-weight: 600;
+        opacity: 0;
+        transition: all 0.3s ease;
+        pointer-events: none;
+        max-width: 90%;
+        z-index: 2000;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      .toast.success {
+        background: var(--up);
+        color: #fff;
+      }
+      .toast.error {
+        background: var(--down);
+        color: #fff;
+      }
+
+      .loading-spinner {
+        display: inline-block;
+        width: 15px;
+        height: 15px;
+        border: 2px solid rgba(255, 255, 255, 0.35);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      a {
+        color: inherit;
+      }
+      ::selection {
+        background: var(--accent-glow);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="app">
+      <div class="page-header an" style="animation-delay: 0.02s">
+        <button
+          class="back-btn surface"
+          onclick="window.location.href='profile.html'"
+        >
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <h1>
+          <svg
+            width="19"
+            height="19"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 21h18"></path>
+            <path d="M5 21V9l7-5 7 5v12"></path>
+            <path d="M9 21v-6h6v6"></path>
+            <path d="M3 9h18"></path>
+          </svg>
+          Conta Bancária
+        </h1>
+      </div>
+
+      <div class="form-card surface an" style="animation-delay: 0.08s">
+        <div class="input-group">
+          <label for="accountName">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Titular da conta
+          </label>
+          <input
+            type="text"
+            id="accountName"
+            placeholder="Nome completo como no banco"
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="bankCode">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 21h18"></path>
+              <path d="M5 21V9l7-5 7 5v12"></path>
+              <path d="M9 21v-6h6v6"></path>
+            </svg>
+            Banco
+          </label>
+          <select id="bankCode">
+            <option value="MZ0001">M-PESA</option>
+            <option value="MZ0002">e-Mola</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label for="accountNumber">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="4" y1="9" x2="20" y2="9"></line>
+              <line x1="4" y1="15" x2="20" y2="15"></line>
+              <line x1="10" y1="3" x2="8" y2="21"></line>
+              <line x1="16" y1="3" x2="14" y2="21"></line>
+            </svg>
+            Número da conta
+          </label>
+          <input
+            type="text"
+            id="accountNumber"
+            placeholder="Número da conta bancária"
+          />
+        </div>
+
+        <button class="save-btn" id="saveBtn">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"
+            ></path>
+            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+            <polyline points="7 3 7 8 15 8"></polyline>
+          </svg>
+          <span id="saveBtnLabel">Salvar Dados Bancários</span>
+        </button>
+
+        <div class="info-box surface-strong">
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <div>
+            <p>
+              Os dados bancários serão usados para processar os seus
+              <strong>levantamentos</strong>.
+            </p>
+            <p>
+              Certifique-se de que os dados estão corretos antes de solicitar um
+              saque.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="assets/js/config.js"></script>
+    <script>
+      (function () {
+        var theme = "white";
+        try {
+          theme = localStorage.getItem("luminary-theme") || "white";
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+
+      document.addEventListener("DOMContentLoaded", async function () {
+        try {
+          const auth = await fetch(`${API_BASE}/auth/me`, {
+            credentials: "include",
+          });
+          if (!auth.ok) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          const data = await auth.json();
+          if (!data.authenticated) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          await loadBankAccount();
+          document
+            .getElementById("saveBtn")
+            .addEventListener("click", saveBankAccount);
+        } catch (error) {
+          console.error("Erro:", error);
+          window.location.href = "index.html";
+        }
+      });
+
+      async function loadBankAccount() {
+        try {
+          const response = await fetch(`${API_BASE}/user/account`, {
+            credentials: "include",
+          });
+          if (!response.ok) return;
+
+          const data = await response.json();
+          if (data.ok && data.account) {
+            document.getElementById("accountName").value =
+              data.account.user_name || data.account.account_name || "";
+            document.getElementById("bankCode").value =
+              data.account.bank_code || "MZ0001";
+            document.getElementById("accountNumber").value =
+              data.account.account_number || "";
+          }
+        } catch (error) {
+          console.error("Erro ao carregar dados bancários:", error);
+        }
+      }
+
+      async function saveBankAccount() {
+        const name = document.getElementById("accountName").value.trim();
+        const bankCode = document.getElementById("bankCode").value;
+        const account = document.getElementById("accountNumber").value.trim();
+
+        if (!name) {
+          showToast("Informe o nome do titular da conta", "error");
+          return;
+        }
+        if (!account) {
+          showToast("Informe o número da conta", "error");
+          return;
+        }
+
+        const btn = document.getElementById("saveBtn");
+        const label = document.getElementById("saveBtnLabel");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="loading-spinner"></span> Salvando...';
+
+        try {
+          const response = await fetch(`${API_BASE}/user/account`, {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              name: name,
+              bankCode: bankCode,
+              account: account,
+            }),
+          });
+
+          const data = await response.json();
+          if (!response.ok || !data.ok)
+            throw new Error(data.error || "Erro ao salvar dados bancários");
+
+          showToast("Dados bancários salvos com sucesso!", "success");
+          setTimeout(() => {
+            window.location.href = "profile.html";
+          }, 1500);
+        } catch (error) {
+          console.error("Erro:", error);
+          showToast(error.message || "Erro ao salvar", "error");
+          btn.disabled = false;
+          btn.innerHTML =
+            '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg><span>Salvar Dados Bancários</span>';
+        }
+      }
+
+      function showToast(message, type = "") {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.className = "toast " + type;
+        void toast.offsetWidth;
+        toast.classList.add("show");
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

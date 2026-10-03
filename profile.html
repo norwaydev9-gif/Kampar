@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var cfg = JSON.parse(localStorage.getItem('luminary-admin-config')) || { allowUserChoice: true, defaultTheme: 'white' };
+          var theme = cfg.defaultTheme || 'white';
+          if (cfg.allowUserChoice) {
+            var saved = localStorage.getItem('luminary-theme');
+            if (saved) theme = saved;
+          }
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#f5f8fc" />
+    <title>Luminary — Minha Conta</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/dashboard.css" />
+    <link rel="stylesheet" href="assets/css/theme.css" />
+    <style>
+      .profile-container {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 0 16px 80px;
+      }
+
+      /* Profile Card */
+      .profile-card {
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        border-radius: 22px;
+        padding: 24px;
+        margin-bottom: 20px;
+        color: #fff;
+        box-shadow: 0 8px 28px var(--accent-glow);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .profile-card .card-watermark {
+        position: absolute;
+        right: -14px;
+        bottom: -18px;
+        opacity: 0.16;
+      }
+
+      .profile-card .user-name {
+        font-size: 23px;
+        font-weight: 700;
+        margin-bottom: 4px;
+        position: relative;
+      }
+
+      .profile-card .user-phone {
+        font-size: 15px;
+        opacity: 0.92;
+        position: relative;
+      }
+
+      .profile-card .user-referral {
+        font-size: 13px;
+        opacity: 0.9;
+        margin-top: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+      }
+
+      .profile-card .user-referral .code {
+        background: rgba(255, 255, 255, 0.22);
+        padding: 3px 12px;
+        border-radius: 999px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        font-family: monospace;
+      }
+
+      .copy-btn-small {
+        background: rgba(255, 255, 255, 0.22);
+        color: #fff;
+        border: none;
+        padding: 3px 12px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform .15s ease;
+      }
+      .copy-btn-small:active { transform: scale(0.93); }
+
+      /* Stats Grid */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      .stat-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        backdrop-filter: var(--blur);
+        -webkit-backdrop-filter: var(--blur);
+        border-radius: 14px;
+        padding: 14px 10px;
+        text-align: center;
+        transition: background .5s ease, border-color .5s ease, box-shadow .5s ease;
+      }
+
+      .stat-item .stat-icon {
+        width: 30px; height: 30px;
+        display: grid; place-items: center;
+        margin: 0 auto 6px;
+        border-radius: 50%;
+        background: rgba(184, 134, 59, 0.14);
+        color: var(--accent);
+      }
+
+      .stat-item .stat-value {
+        font-size: 17px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .stat-item .stat-label {
+        font-size: 10px;
+        color: var(--ink-faint);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-top: 2px;
+      }
+
+      /* Menu Items */
+      .menu-section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        backdrop-filter: var(--blur);
+        -webkit-backdrop-filter: var(--blur);
+        border-radius: 18px;
+        overflow: hidden;
+        margin-bottom: 16px;
+        transition: background .5s ease, border-color .5s ease, box-shadow .5s ease;
+      }
+
+      .menu-item {
+        display: flex;
+        align-items: center;
+        padding: 15px 16px;
+        border-bottom: 1px solid var(--divider);
+        text-decoration: none;
+        color: var(--ink);
+        cursor: pointer;
+      }
+
+      .menu-item:last-child {
+        border-bottom: none;
+      }
+
+      .menu-item .menu-icon {
+        width: 34px; height: 34px;
+        border-radius: 10px;
+        display: grid; place-items: center;
+        margin-right: 13px;
+        flex-shrink: 0;
+        background: rgba(127, 127, 127, 0.1);
+        color: var(--ink-soft);
+      }
+      html[data-theme="liquid"] .menu-item .menu-icon { background: rgba(255,255,255,0.4); }
+
+      .menu-item .menu-text {
+        flex: 1;
+        font-size: 14.5px;
+        font-weight: 600;
+      }
+
+      .menu-item .menu-arrow {
+        color: var(--ink-faint);
+        display: flex;
+      }
+
+      .menu-item .menu-badge {
+        background: var(--down);
+        color: #fff;
+        font-size: 10px;
+        padding: 2px 9px;
+        border-radius: 999px;
+        font-weight: 700;
+        margin-right: 8px;
+        min-width: 18px;
+        text-align: center;
+      }
+
+      /* Logout Button */
+      .logout-btn-full {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, var(--down), #ff6f60);
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform .15s ease;
+        box-shadow: 0 6px 20px rgba(209, 73, 63, 0.28);
+        margin-top: 4px;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .logout-btn-full:active { transform: scale(0.97); }
+    </style>
+  </head>
+  <body>
+    <div class="profile-container">
+      <!-- Header -->
+      <div class="page-header an">
+        <button class="icon-btn" onclick="window.location.href='dashboard.html'" title="Voltar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <h1>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          Minha Conta
+        </h1>
+      </div>
+
+      <!-- Profile Card -->
+      <div class="profile-card an" style="animation-delay:.04s">
+        <svg class="card-watermark" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <div class="user-name" id="userName">Carregando...</div>
+        <div class="user-phone" id="userPhone">---</div>
+        <div class="user-referral">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path></svg>
+          Código:
+          <span class="code" id="referralCode">------</span>
+          <button class="copy-btn-small" id="copyReferralBtn">Copiar</button>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid an" style="animation-delay:.08s">
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
+          </div>
+          <div class="stat-value" id="statBalance">MZN 0.00</div>
+          <div class="stat-label">Saldo</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>
+          </div>
+          <div class="stat-value" id="statStreak">0</div>
+          <div class="stat-label">Streak</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+          <div class="stat-value" id="statReferrals">0</div>
+          <div class="stat-label">Indicações</div>
+        </div>
+      </div>
+
+      <!-- Menu -->
+      <div class="menu-section an" style="animation-delay:.12s">
+        <a href="my-withdrawals.html" class="menu-item">
+          <span class="menu-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"></line><line x1="6" y1="18" x2="6" y2="11"></line><line x1="10" y1="18" x2="10" y2="11"></line><line x1="14" y1="18" x2="14" y2="11"></line><line x1="18" y1="18" x2="18" y2="11"></line><polygon points="12 2 21 7 3 7 12 2"></polygon></svg>
+          </span>
+          <span class="menu-text">Meus Saques</span>
+          <span class="menu-badge" id="withdrawalsBadge" style="display: none">0</span>
+          <span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </a>
+        <a href="referrals.html" class="menu-item">
+          <span class="menu-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </span>
+          <span class="menu-text">Indicações</span>
+          <span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </a>
+        <a href="bankaccount.html" class="menu-item">
+          <span class="menu-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V9l7-5 7 5v12"></path><path d="M9 21v-6h6v6"></path></svg>
+          </span>
+          <span class="menu-text">Conta Bancária</span>
+          <span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </a>
+        <a href="password.html" class="menu-item">
+          <span class="menu-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </span>
+          <span class="menu-text">Alterar Palavra-passe</span>
+          <span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </a>
+        <a href="balance-details.html" class="menu-item">
+          <span class="menu-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          </span>
+          <span class="menu-text">Detalhes de Saldo</span>
+          <span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </a>
+        <a href="help.html" class="menu-item">
+          <span class="menu-icon">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          </span>
+          <span class="menu-text">Ajuda / Suporte</span>
+          <span class="menu-arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></span>
+        </a>
+      </div>
+
+      <!-- Logout -->
+      <button class="logout-btn-full an" id="logoutBtn" style="animation-delay:.16s">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+        Sair da Conta
+      </button>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script>
+      // ============================================
+      // MINHA CONTA - PÁGINA COMPLETA
+      // ============================================
+
+      let currentUser = null;
+      let currentWallet = null;
+
+      document.addEventListener("DOMContentLoaded", async function () {
+        try {
+          // Verificar autenticação
+          const auth = await fetch(`${API_BASE}/auth/me`, {
+            credentials: "include",
+          });
+
+          if (!auth.ok) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          const data = await auth.json();
+          if (!data.authenticated) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          currentUser = data.user;
+
+          // Carregar dados
+          await Promise.all([
+            loadProfile(),
+            loadWallet(),
+            loadBonusStatus(),
+            loadReferrals(),
+            loadWithdrawalsBadge(),
+          ]);
+
+          // Configurar eventos
+          setupEvents();
+
+          // Auto-refresh do badge de saques
+          setInterval(loadWithdrawalsBadge, 1000);
+        } catch (error) {
+          console.error("Erro:", error);
+          showToast("Erro ao carregar perfil", "error");
+        }
+      });
+
+      // ============================================
+      // CARREGAR PERFIL
+      // ============================================
+
+      function loadProfile() {
+        if (currentUser) {
+          document.getElementById("userName").textContent =
+            currentUser.name || "Usuário";
+          document.getElementById("userPhone").textContent =
+            currentUser.phone_number || "---";
+          document.getElementById("referralCode").textContent =
+            currentUser.referral_code || "------";
+        }
+      }
+
+      // ============================================
+      // CARREGAR WALLET
+      // ============================================
+
+      async function loadWallet() {
+        try {
+          const response = await fetch(`${API_BASE}/wallet`, {
+            credentials: "include",
+          });
+
+          if (!response.ok) return;
+
+          const data = await response.json();
+          if (data.ok && data.wallet) {
+            currentWallet = data.wallet;
+            const balance = parseFloat(data.wallet.balance) || 0;
+            document.getElementById(
+              "statBalance"
+            ).textContent = `MZN ${balance.toFixed(2)}`;
+          }
+        } catch (error) {
+          console.error("Erro ao carregar wallet:", error);
+        }
+      }
+
+      // ============================================
+      // CARREGAR STATUS DO BÓNUS
+      // ============================================
+
+      async function loadBonusStatus() {
+        try {
+          const response = await fetch(`${API_BASE}/bonus/status`, {
+            credentials: "include",
+          });
+
+          if (!response.ok) return;
+
+          const data = await response.json();
+          if (data.ok) {
+            document.getElementById("statStreak").textContent =
+              data.streak || 0;
+          }
+        } catch (error) {
+          console.error("Erro ao carregar status do bónus:", error);
+        }
+      }
+
+      // ============================================
+      // CARREGAR REFERRALS
+      // ============================================
+
+      async function loadReferrals() {
+        try {
+          const response = await fetch(`${API_BASE}/referrals`, {
+            credentials: "include",
+          });
+
+          if (!response.ok) return;
+
+          const data = await response.json();
+          if (data.ok && data.stats) {
+            document.getElementById("statReferrals").textContent =
+              data.stats.total || 0;
+          }
+        } catch (error) {
+          console.error("Erro ao carregar referrals:", error);
+        }
+      }
+
+      // ============================================
+      // VERIFICAR NOTIFICAÇÕES DE SAQUES
+      // (agora usa o popup personalizado Luminary.showAlert,
+      //  em vez do overlay feito à mão / alert nativo)
+      // ============================================
+
+      async function checkWithdrawalNotifications() {
+        try {
+          const response = await fetch(`${API_BASE}/my-withdrawals`, {
+            credentials: "include",
+          });
+
+          if (!response.ok) return;
+
+          const data = await response.json();
+          if (!data.ok || !data.withdrawals) return;
+
+          // Buscar saques processados recentemente (últimas 24h)
+          const recentProcessed = data.withdrawals.filter((w) => {
+            if (w.status === "PENDING") return false;
+            if (!w.processed_at) return false;
+
+            const processedDate = new Date(w.processed_at);
+            const diffHours =
+              (Date.now() - processedDate.getTime()) / (1000 * 60 * 60);
+            return diffHours < 24;
+          });
+
+          if (recentProcessed.length === 0) return;
+
+          // Verificar se já foi notificado
+          const lastNotified = localStorage.getItem("last_withdrawal_notified");
+          const latest = recentProcessed[0];
+
+          if (lastNotified === latest.id) return;
+
+          localStorage.setItem("last_withdrawal_notified", latest.id);
+
+          // Mostrar notificação
+          if (latest.status === "PAID") {
+            window.Luminary.showAlert({
+              type: "success",
+              title: "Saque aprovado!",
+              message: `O seu saque de <strong>MZN ${parseFloat(
+                latest.total
+              ).toFixed(2)}</strong> foi aprovado e debitado com sucesso.`,
+              confirmText: "Ver detalhes",
+              cancelText: "Fechar",
+              onConfirm: () => (window.location.href = "my-withdrawals.html"),
+            });
+          } else if (latest.status === "REJECTED") {
+            window.Luminary.showAlert({
+              type: "error",
+              title: "Saque rejeitado",
+              message: `O seu saque de <strong>MZN ${parseFloat(
+                latest.amount
+              ).toFixed(2)}</strong> foi rejeitado.<br><br><strong>Motivo:</strong> ${
+                latest.rejection_reason || "Não especificado"
+              }`,
+              confirmText: "Ver detalhes",
+              cancelText: "Fechar",
+              onConfirm: () => (window.location.href = "my-withdrawals.html"),
+            });
+          }
+        } catch (e) {
+          console.error("Erro ao verificar notificações:", e);
+        }
+      }
+
+      // Verificar notificações ao carregar
+      setTimeout(checkWithdrawalNotifications, 1500);
+
+      // Verificar a cada 30 segundos
+      setInterval(checkWithdrawalNotifications, 30000);
+
+      // ============================================
+      // CARREGAR BADGE DE SAQUES PENDENTES
+      // ============================================
+
+      async function loadWithdrawalsBadge() {
+        try {
+          const response = await fetch(`${API_BASE}/my-withdrawals`, {
+            credentials: "include",
+          });
+
+          if (!response.ok) return;
+
+          const data = await response.json();
+          if (data.ok && data.withdrawals) {
+            const pending = data.withdrawals.filter(
+              (w) => w.status === "PENDING"
+            ).length;
+            const badge = document.getElementById("withdrawalsBadge");
+
+            if (pending > 0) {
+              badge.textContent = pending;
+              badge.style.display = "inline-block";
+            } else {
+              badge.style.display = "none";
+            }
+          }
+        } catch (error) {
+          console.error("Erro ao carregar badge de saques:", error);
+        }
+      }
+
+      // ============================================
+      // COPIAR REFERRAL + LOGOUT
+      // ============================================
+
+      function setupEvents() {
+        document
+          .getElementById("copyReferralBtn")
+          .addEventListener("click", function () {
+            const code = document.getElementById("referralCode").textContent;
+            if (code && code !== "------") {
+              navigator.clipboard
+                .writeText(code)
+                .then(() => {
+                  showToast("Código copiado!", "success");
+                })
+                .catch(() => {
+                  const range = document.createRange();
+                  range.selectNode(document.getElementById("referralCode"));
+                  window.getSelection().removeAllRanges();
+                  window.getSelection().addRange(range);
+                  document.execCommand("copy");
+                  showToast("Código copiado!", "success");
+                });
+            }
+          });
+
+        // Logout — agora com popup personalizado em vez de confirm() nativo
+        document
+          .getElementById("logoutBtn")
+          .addEventListener("click", function () {
+            window.Luminary.showAlert({
+              type: "warning",
+              title: "Sair da conta",
+              message: "Tens a certeza que queres terminar a sessão?",
+              cancelText: "Cancelar",
+              confirmText: "Sair",
+              onConfirm: async () => {
+                try {
+                  await fetch(`${API_BASE}/auth/logout`, {
+                    method: "POST",
+                    credentials: "include",
+                  });
+                  localStorage.removeItem("luminary_user");
+                  window.location.href = "index.html";
+                } catch (error) {
+                  console.error("Erro no logout:", error);
+                  window.location.href = "index.html";
+                }
+              },
+            });
+          });
+      }
+
+      // ============================================
+      // TOAST
+      // ============================================
+
+      function showToast(message, type = "") {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.className = "toast " + type;
+        void toast.offsetWidth;
+        toast.classList.add("show");
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

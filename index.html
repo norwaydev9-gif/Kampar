@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="pt-MZ" data-theme="white">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f4f6f9" />
+    <title>Luminary — Entrar</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+      :root {
+        --bg: #f4f6f9;
+        --surface: #ffffff;
+        --surface-strong: #ffffff;
+        --border: rgba(20, 22, 28, 0.07);
+        --shadow: 0 6px 20px rgba(20, 22, 28, 0.06);
+        --shadow-strong: 0 10px 26px rgba(20, 22, 28, 0.09);
+        --blur: none;
+        --blur-strong: none;
+        --ink: #14161c;
+        --ink-soft: #5b6270;
+        --ink-faint: #8c93a1;
+        --accent: #b8863b;
+        --accent-2: #d9a441;
+        --accent-glow: rgba(184, 134, 59, 0.28);
+        --up: #1f9d6b;
+        --down: #d1493f;
+        --divider: rgba(20, 22, 28, 0.08);
+        --radius-lg: 26px;
+        --radius-md: 18px;
+        --radius-sm: 12px;
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      html[data-theme="dark"] {
+        --bg: #000000;
+        --surface: #1c1c1e;
+        --surface-strong: #242426;
+        --border: rgba(255, 255, 255, 0.08);
+        --shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+        --shadow-strong: 0 10px 26px rgba(0, 0, 0, 0.6);
+        --blur: none;
+        --blur-strong: none;
+        --ink: #f2f2f7;
+        --ink-soft: #98989f;
+        --ink-faint: #6e6e73;
+        --accent: #e0ad5f;
+        --accent-2: #f0c47a;
+        --accent-glow: rgba(224, 173, 95, 0.3);
+        --up: #32d74b;
+        --down: #ff453a;
+        --divider: rgba(255, 255, 255, 0.08);
+      }
+
+      html[data-theme="liquid"] {
+        --bg: #efe6f5;
+        --surface: rgba(255, 255, 255, 0.38);
+        --surface-strong: rgba(255, 255, 255, 0.52);
+        --border: rgba(255, 255, 255, 0.65);
+        --shadow: 0 10px 40px rgba(90, 40, 140, 0.22);
+        --shadow-strong: 0 16px 50px rgba(90, 40, 140, 0.3);
+        --blur: blur(30px) saturate(190%);
+        --blur-strong: blur(38px) saturate(200%);
+        --ink: #221a33;
+        --ink-soft: rgba(34, 26, 51, 0.68);
+        --ink-faint: rgba(34, 26, 51, 0.48);
+        --accent: #c9791f;
+        --accent-2: #ff9f4d;
+        --accent-glow: rgba(255, 159, 77, 0.45);
+        --up: #159463;
+        --down: #d43b3b;
+        --divider: rgba(34, 26, 51, 0.12);
+      }
+
+      html,
+      body {
+        height: 100%;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+          "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        min-height: 100%;
+        -webkit-font-smoothing: antialiased;
+        transition: background 0.6s ease, color 0.4s ease;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      html[data-theme="liquid"] body {
+        background: linear-gradient(
+          120deg,
+          #ffb37a,
+          #ff7bd0,
+          #7f8dff,
+          #3fe8c4,
+          #ffb37a
+        ) !important;
+        background-size: 400% 400% !important;
+        animation: liquidShift 16s ease infinite !important;
+      }
+      @keyframes liquidShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .orb {
+        position: fixed;
+        border-radius: 50%;
+        filter: blur(50px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.6s ease;
+        z-index: 0;
+      }
+      html[data-theme="liquid"] .orb {
+        opacity: 0.55;
+      }
+      .orb1 {
+        width: 260px;
+        height: 260px;
+        background: #ffe3a8;
+        top: -60px;
+        left: -60px;
+        animation: floatA 13s ease-in-out infinite;
+      }
+      .orb2 {
+        width: 220px;
+        height: 220px;
+        background: #ff9fe0;
+        bottom: 60px;
+        right: -70px;
+        animation: floatB 15s ease-in-out infinite;
+      }
+      .orb3 {
+        width: 180px;
+        height: 180px;
+        background: #9db8ff;
+        bottom: -60px;
+        left: 40%;
+        animation: floatC 17s ease-in-out infinite;
+      }
+      @keyframes floatA {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(30px, 40px);
+        }
+      }
+      @keyframes floatB {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(-30px, -30px);
+        }
+      }
+      @keyframes floatC {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        50% {
+          transform: translate(20px, -35px);
+        }
+      }
+
+      .surface {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        backdrop-filter: var(--blur);
+        -webkit-backdrop-filter: var(--blur);
+        position: relative;
+        overflow: hidden;
+        transition: background 0.6s ease, border-color 0.6s ease,
+          box-shadow 0.6s ease, backdrop-filter 0.6s ease;
+      }
+      .surface-strong {
+        background: var(--surface-strong);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-strong);
+        backdrop-filter: var(--blur-strong);
+        -webkit-backdrop-filter: var(--blur-strong);
+        transition: background 0.6s ease, border-color 0.6s ease,
+          box-shadow 0.6s ease, backdrop-filter 0.6s ease;
+      }
+      html[data-theme="liquid"] .surface::before {
+        content: "";
+        position: absolute;
+        inset: -60% -120%;
+        background: linear-gradient(
+          100deg,
+          transparent 35%,
+          rgba(255, 255, 255, 0.55) 50%,
+          transparent 65%
+        );
+        transform: translateX(-60%);
+        animation: shimmer 6s ease-in-out infinite;
+        pointer-events: none;
+      }
+      @keyframes shimmer {
+        0%,
+        40% {
+          transform: translateX(-60%);
+        }
+        60%,
+        100% {
+          transform: translateX(60%);
+        }
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .an {
+        animation: fadeUp 0.55s cubic-bezier(0.22, 0.9, 0.32, 1) both;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      .theme-switch-fab {
+        position: fixed;
+        top: calc(16px + env(safe-area-inset-top, 0px));
+        right: 16px;
+        z-index: 5;
+        display: flex;
+        background: rgba(127, 127, 127, 0.14);
+        border-radius: 999px;
+        padding: 3px;
+        gap: 2px;
+      }
+      html[data-theme="liquid"] .theme-switch-fab {
+        background: rgba(255, 255, 255, 0.3);
+      }
+      .ts-btn {
+        border: none;
+        background: transparent;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        color: var(--ink-soft);
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+      .ts-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+      .ts-btn.active {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      .ts-btn:active {
+        transform: scale(0.9);
+      }
+
+      .auth-shell {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        min-height: 100%;
+      }
+
+      .brand-panel {
+        flex: 1 1 46%;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 48px;
+        background: linear-gradient(160deg, var(--accent), var(--accent-2));
+        color: #fff;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.22);
+        font-weight: 800;
+        font-size: 16px;
+      }
+
+      .brand-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 5px;
+      }
+
+      .brand-name span {
+        opacity: 0.7;
+      }
+
+      .brand-copy {
+        max-width: 380px;
+      }
+      .brand-copy .eyebrow {
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        opacity: 0.85;
+      }
+      .brand-copy h1 {
+        font-size: 34px;
+        line-height: 1.2;
+        font-weight: 600;
+        margin: 14px 0 12px;
+        letter-spacing: -0.5px;
+      }
+      .brand-copy h1 strong {
+        font-weight: 800;
+      }
+      .brand-copy p {
+        font-size: 14.5px;
+        opacity: 0.88;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      .visual-orbit {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .orbit {
+        position: absolute;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 50%;
+      }
+      .orbit-a {
+        width: 460px;
+        height: 460px;
+        right: -140px;
+        bottom: -160px;
+        animation: spin 40s linear infinite;
+      }
+      .orbit-b {
+        width: 340px;
+        height: 340px;
+        right: -80px;
+        bottom: -100px;
+        animation: spin 30s linear infinite reverse;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .glow {
+        position: absolute;
+        width: 380px;
+        height: 380px;
+        right: -160px;
+        bottom: -180px;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.28),
+          transparent 70%
+        );
+        filter: blur(10px);
+      }
+      .orb-main {
+        position: absolute;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: #fff;
+        right: 90px;
+        bottom: 210px;
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.7);
+      }
+      .orb-small {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.85);
+      }
+      .orb-one {
+        width: 12px;
+        height: 12px;
+        right: 50px;
+        bottom: 300px;
+      }
+      .orb-two {
+        width: 8px;
+        height: 8px;
+        right: 180px;
+        bottom: 150px;
+      }
+
+      .panel-footer {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        opacity: 0.85;
+        position: relative;
+      }
+      .status-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+      }
+
+      .form-panel {
+        flex: 1 1 54%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 20px;
+        position: relative;
+      }
+      .mobile-brand {
+        display: none;
+        margin-bottom: 16px;
+        color: var(--ink);
+      }
+      .brand-mark img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 5px;
+      }
+
+      .mobile-brand .brand-mark {
+        background: linear-gradient(145deg, var(--accent-2), var(--accent));
+        color: #fff;
+        box-shadow: 0 4px 14px var(--accent-glow);
+      }
+      .mobile-brand .brand-name span {
+        opacity: 0.5;
+        color: var(--ink-faint);
+      }
+
+      .login-card {
+        width: 100%;
+        max-width: 380px;
+        border-radius: var(--radius-lg);
+        padding: 24px 24px 22px;
+      }
+
+      .card-heading {
+        margin-bottom: 16px;
+      }
+      .mini-label {
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        color: var(--accent);
+      }
+      .card-heading h2 {
+        font-size: 20px;
+        font-weight: 700;
+        margin: 6px 0 3px;
+        letter-spacing: -0.3px;
+      }
+      .card-heading p {
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        margin: 0;
+      }
+
+      .field {
+        margin-bottom: 12px;
+      }
+      .field label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        margin-bottom: 6px;
+      }
+      .label-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .muted-link {
+        font-size: 12px;
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .input-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .input-wrap input {
+        width: 100%;
+        padding: 13px 15px;
+        border: 1px solid var(--divider);
+        border-radius: var(--radius-sm);
+        font-size: 15px;
+        background: var(--bg);
+        color: var(--ink);
+        outline: none;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      }
+      html[data-theme="liquid"] .input-wrap input {
+        background: rgba(255, 255, 255, 0.5);
+      }
+      .input-wrap input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px var(--accent-glow);
+      }
+      .input-wrap input::placeholder {
+        color: var(--ink-faint);
+      }
+
+      .phone-wrap .phone-prefix {
+        position: absolute;
+        left: 14px;
+        font-size: 14.5px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        pointer-events: none;
+        z-index: 1;
+      }
+      .phone-wrap input {
+        padding-left: 52px;
+      }
+
+      .input-icon {
+        position: absolute;
+        left: 14px;
+        color: var(--ink-faint);
+        display: flex;
+        z-index: 1;
+        pointer-events: none;
+      }
+      .input-icon svg {
+        width: 15px;
+        height: 15px;
+      }
+      .input-wrap input#password {
+        padding-left: 40px;
+        padding-right: 68px;
+      }
+
+      .toggle-password {
+        position: absolute;
+        right: 8px;
+        border: none;
+        background: transparent;
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        padding: 6px 8px;
+      }
+
+      .error {
+        display: block;
+        font-size: 11.5px;
+        color: var(--down);
+        margin-top: 5px;
+        min-height: 14px;
+      }
+
+      .form-options {
+        margin-bottom: 18px;
+      }
+      .check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12.5px;
+        color: var(--ink-soft);
+        cursor: pointer;
+      }
+      .check input {
+        accent-color: var(--accent);
+        width: 15px;
+        height: 15px;
+      }
+
+      .primary-btn,
+      .primary-btn * {
+        color: #ffffff !important;
+        fill: #ffffff !important;
+        stroke: #ffffff !important;
+      }
+      .primary-btn {
+        width: 100%;
+        padding: 13px;
+        border: none;
+        border-radius: 999px;
+        cursor: pointer;
+        background: linear-gradient(
+          135deg,
+          var(--accent-2),
+          var(--accent)
+        ) !important;
+        font-size: 14.5px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 6px 18px var(--accent-glow);
+        transition: transform 0.15s ease;
+      }
+      .primary-btn:active {
+        transform: scale(0.98);
+      }
+      .primary-btn .arrow svg {
+        width: 15px;
+        height: 15px;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 14px 0;
+        font-size: 11px;
+        color: var(--ink-faint);
+        font-weight: 600;
+      }
+      .divider::before,
+      .divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--divider);
+      }
+
+      .secondary-btn,
+      .secondary-btn * {
+        color: var(--ink-soft) !important;
+      }
+      .secondary-btn {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--divider);
+        border-radius: 999px;
+        cursor: pointer;
+        background: transparent;
+        font-size: 13px;
+        font-weight: 700;
+        transition: all 0.15s ease;
+      }
+      .secondary-btn:active {
+        transform: scale(0.98);
+      }
+
+      .register-text {
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--ink-faint);
+        margin: 14px 0 0;
+      }
+      .register-text a {
+        color: var(--accent);
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .security-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: var(--radius-sm);
+        background: rgba(127, 127, 127, 0.08);
+        font-size: 10.5px;
+        color: var(--ink-faint);
+        line-height: 1.45;
+      }
+      html[data-theme="liquid"] .security-note {
+        background: rgba(255, 255, 255, 0.3);
+      }
+      .security-note svg {
+        width: 14px;
+        height: 14px;
+        color: var(--accent);
+        flex-shrink: 0;
+        margin-top: 1px;
+      }
+
+      .form-footer {
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        max-width: 380px;
+        margin-top: 14px;
+        font-size: 11px;
+        color: var(--ink-faint);
+      }
+      .footer-links {
+        display: flex;
+        gap: 14px;
+      }
+      .footer-links a {
+        color: inherit;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      .toast {
+        position: fixed;
+        bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: var(--ink);
+        color: var(--bg);
+        padding: 13px 22px;
+        border-radius: 999px;
+        font-size: 13.5px;
+        font-weight: 600;
+        opacity: 0;
+        transition: all 0.3s ease;
+        pointer-events: none;
+        max-width: 90%;
+        z-index: 2000;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+      .toast.success {
+        background: var(--up) !important;
+        border-color: var(--up) !important;
+        color: #fff !important;
+      }
+      .toast.error {
+        background: var(--down) !important;
+        border-color: var(--down) !important;
+        color: #fff !important;
+      }
+      .toast svg {
+        width: 15px;
+        height: 15px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+      }
+
+      /* Terms modal */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 10, 14, 0.55);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 4000;
+        padding: 20px;
+      }
+      .modal-overlay.show {
+        display: flex;
+      }
+      .terms-modal {
+        max-width: 560px;
+        width: 100%;
+        max-height: 82vh;
+        border-radius: var(--radius-lg);
+        display: flex;
+        flex-direction: column;
+        animation: slideUp 0.3s ease;
+        overflow: hidden;
+      }
+      @keyframes slideUp {
+        from {
+          transform: translateY(30px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      .terms-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 20px 22px;
+        border-bottom: 1px solid var(--divider);
+        flex-shrink: 0;
+      }
+      .terms-header .th-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: var(--accent-glow);
+        color: var(--accent);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .terms-header .th-title {
+        flex: 1;
+        min-width: 0;
+      }
+      .terms-header .th-title h3 {
+        font-size: 16.5px;
+        font-weight: 700;
+        margin: 0;
+      }
+      .terms-header .th-title span {
+        font-size: 11.5px;
+        color: var(--ink-faint);
+      }
+      .terms-close {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(127, 127, 127, 0.14);
+        color: var(--ink-soft);
+        display: grid;
+        place-items: center;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+      .terms-close:active {
+        transform: scale(0.9);
+      }
+      .terms-body {
+        padding: 4px 22px 22px;
+        overflow-y: auto;
+        font-size: 13px;
+        line-height: 1.7;
+        color: var(--ink-soft);
+      }
+      .terms-body h2 {
+        font-size: 16px;
+        color: var(--ink);
+        margin: 20px 0 4px;
+        letter-spacing: -0.2px;
+      }
+      .terms-body h2:first-child {
+        margin-top: 16px;
+      }
+      .terms-body .version-tag {
+        font-size: 11.5px;
+        color: var(--ink-faint);
+        margin-bottom: 14px;
+        display: block;
+      }
+      .terms-body h3 {
+        font-size: 13.5px;
+        color: var(--ink);
+        margin: 18px 0 8px;
+        font-weight: 700;
+      }
+      .terms-body p {
+        margin: 0 0 10px;
+      }
+      .terms-body ul {
+        margin: 0 0 10px;
+        padding-left: 20px;
+      }
+      .terms-body li {
+        margin-bottom: 5px;
+      }
+      .terms-body strong {
+        color: var(--ink);
+      }
+      .terms-body .closing {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--divider);
+        font-size: 12px;
+        color: var(--ink-faint);
+        text-align: center;
+      }
+      .terms-body .closing strong {
+        display: block;
+        color: var(--ink-soft);
+        margin-bottom: 6px;
+        font-weight: 600;
+      }
+      .terms-footer {
+        padding: 16px 22px;
+        border-top: 1px solid var(--divider);
+        flex-shrink: 0;
+      }
+      .terms-footer button {
+        width: 100%;
+        padding: 13px;
+        border: none;
+        border-radius: 999px;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        box-shadow: 0 6px 16px var(--accent-glow);
+      }
+
+      @media (max-width: 860px) {
+        .brand-panel {
+          display: none;
+        }
+        .mobile-brand {
+          display: flex;
+          align-items: center;
+        }
+        .form-panel {
+          padding: 14px 16px;
+        }
+      }
+      @media (max-height: 700px) {
+        .login-card {
+          padding: 16px 20px 14px;
+        }
+        .card-heading {
+          margin-bottom: 10px;
+        }
+        .field {
+          margin-bottom: 9px;
+        }
+      }
+
+      a {
+        color: inherit;
+      }
+      ::selection {
+        background: var(--accent-glow);
+      }
+
+      /* ===== Hard overrides: assets/css/style.css has fixed light-theme colors with
+     higher specificity than ours, which is why text was staying black. These
+     !important rules guarantee our theme always wins, in every theme. ===== */
+      .brand-panel,
+      .brand-panel * {
+        color: #ffffff !important;
+      }
+      .login-card .mini-label {
+        color: var(--accent) !important;
+      }
+      .login-card .card-heading h2 {
+        color: var(--ink) !important;
+      }
+      .login-card .card-heading p {
+        color: var(--ink-faint) !important;
+      }
+      .login-card .field label {
+        color: var(--ink-soft) !important;
+      }
+      .login-card .input-wrap input {
+        color: var(--ink) !important;
+        background: var(--bg) !important;
+        -webkit-text-fill-color: var(--ink) !important;
+      }
+      .login-card .input-wrap input::placeholder {
+        color: var(--ink-faint) !important;
+        opacity: 1 !important;
+      }
+      /* Kill the white/yellow autofill box the browser paints over dark/glass themes */
+      .login-card input:-webkit-autofill,
+      .login-card input:-webkit-autofill:hover,
+      .login-card input:-webkit-autofill:focus,
+      .login-card input:-webkit-autofill:active {
+        -webkit-text-fill-color: var(--ink) !important;
+        -webkit-box-shadow: 0 0 0 1000px var(--bg) inset !important;
+        box-shadow: 0 0 0 1000px var(--bg) inset !important;
+        caret-color: var(--ink);
+        transition: background-color 999999s ease-in-out 0s;
+      }
+      .login-card input:-internal-autofill-selected {
+        background-color: var(--bg) !important;
+      }
+      .login-card .error {
+        color: var(--down) !important;
+      }
+      .login-card .muted-link {
+        color: var(--accent) !important;
+      }
+      .login-card .check {
+        color: var(--ink-soft) !important;
+      }
+      .login-card .register-text {
+        color: var(--ink-faint) !important;
+      }
+      .login-card .register-text a {
+        color: var(--accent) !important;
+      }
+      .login-card .security-note,
+      .login-card .security-note span {
+        color: var(--ink-faint) !important;
+      }
+      .login-card .security-note svg {
+        color: var(--accent) !important;
+      }
+      .login-card .phone-prefix {
+        color: var(--ink-soft) !important;
+      }
+      .form-footer,
+      .form-footer a {
+        color: var(--ink-faint) !important;
+      }
+      .mobile-brand,
+      .mobile-brand .brand-name {
+        color: var(--ink) !important;
+      }
+
+      /* ===== Mobile responsiveness ===== */
+      html,
+      body {
+        min-height: 100dvh;
+      }
+      .auth-shell {
+        min-height: 100dvh;
+      }
+      @media (max-width: 860px) {
+        .login-card .input-wrap input {
+          font-size: 16px !important;
+        } /* prevents iOS auto-zoom on focus */
+        .theme-switch-fab {
+          top: calc(10px + env(safe-area-inset-top, 0px));
+          right: 10px;
+        }
+        .login-card {
+          max-width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+
+    <div class="theme-switch-fab surface" id="themeSwitch">
+      <button class="ts-btn" data-theme-btn="white" title="Branco">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <path
+            d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+          ></path>
+        </svg>
+      </button>
+      <button class="ts-btn" data-theme-btn="dark" title="Escuro">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path>
+        </svg>
+      </button>
+      <button class="ts-btn" data-theme-btn="liquid" title="Glass">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M6 3h12l4 6-10 12L2 9z"></path>
+          <path d="M11 3 8 9l4 12 4-12-3-6"></path>
+          <path d="M2 9h20"></path>
+        </svg>
+      </button>
+    </div>
+
+    <main class="auth-shell">
+      <section class="brand-panel">
+        <div class="brand">
+          <span class="brand-mark"
+            ><img src="assets\image\luminary_logo.jpg" alt="Luminary"
+          /></span>
+          <span class="brand-name">luminary<span>.</span></span>
+        </div>
+        <div class="brand-copy an" style="animation-delay: 0.06s">
+          <span class="eyebrow">PLATAFORMA DIGITAL</span>
+          <h1>Seu espaço.<br /><strong>Seu próximo nível.</strong></h1>
+          <p>
+            Uma experiência simples, moderna e segura para acompanhar tudo em um
+            só lugar.
+          </p>
+        </div>
+        <div class="visual-orbit" aria-hidden="true">
+          <div class="orbit orbit-a"></div>
+          <div class="orbit orbit-b"></div>
+          <div class="orb-main"></div>
+          <div class="orb-small orb-one"></div>
+          <div class="orb-small orb-two"></div>
+          <div class="glow"></div>
+        </div>
+        <div class="panel-footer">
+          <span class="status-dot"></span> Ambiente protegido
+        </div>
+      </section>
+
+      <section class="form-panel">
+        <div class="mobile-brand brand">
+          <span class="brand-mark"
+            ><img src="assets\image\luminary_logo.jpg" alt="Luminary"
+          /></span>
+          <span class="brand-name">luminary<span>.</span></span>
+        </div>
+
+        <div class="login-card surface an" style="animation-delay: 0.06s">
+          <div class="card-heading">
+            <span class="mini-label">BEM-VINDO DE VOLTA</span>
+            <h2>Entrar na sua conta</h2>
+            <p>Acesse o seu painel para continuar.</p>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="phone">Número de telemóvel</label>
+              <div class="input-wrap phone-wrap">
+                <span class="phone-prefix">+258</span>
+                <input
+                  id="phone"
+                  type="tel"
+                  inputmode="numeric"
+                  autocomplete="tel"
+                  placeholder="84 123 4567"
+                  maxlength="9"
+                  required
+                />
+              </div>
+              <small class="error" id="phoneError"></small>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="password">Palavra-passe</label>
+                <!-- <a href="forgot-password.html" class="muted-link">Esqueci-me</a>
+                    -->
+              </div>
+
+              <div class="input-wrap">
+                <span class="input-icon">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                  </svg>
+                </span>
+                <input
+                  id="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="••••••••"
+                  required
+                  minlength="6"
+                />
+                <button
+                  class="toggle-password"
+                  type="button"
+                  id="togglePassword"
+                >
+                  Mostrar
+                </button>
+              </div>
+              <small class="error" id="passwordError"></small>
+            </div>
+
+            <div class="form-options">
+              <label class="check"
+                ><input type="checkbox" id="remember" /><span></span
+                >Lembrar-me</label
+              >
+            </div>
+
+            <button class="primary-btn" type="submit" id="loginButton">
+              <span>Entrar</span>
+              <span class="arrow"
+                ><svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline></svg
+              ></span>
+            </button>
+
+            <button
+              class="secondary-btn"
+              type="button"
+              id="demoButton"
+              style="display: none"
+            >
+              Entrar em modo demonstração
+            </button>
+          </form>
+
+          <p class="register-text">
+            Ainda não tens uma conta? <a href="register.html">Criar conta</a>
+          </p>
+
+          <div class="security-note">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <span
+              >Os teus dados são tratados com segurança. A palavra-passe nunca é
+              guardada em texto simples.</span
+            >
+          </div>
+        </div>
+
+        <footer class="form-footer">
+          <span>© 2026 Luminary</span>
+          <span class="footer-links"
+            ><a href="#" id="openTermsLink2">Termos</a
+            ><a href="#">Privacidade</a></span
+          >
+        </footer>
+      </section>
+    </main>
+
+    <!-- Terms Modal -->
+    <div class="modal-overlay" id="termsModal">
+      <div class="terms-modal surface-strong">
+        <div class="terms-header">
+          <div class="th-icon">
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+              ></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <div class="th-title">
+            <h3>Termos e Condições</h3>
+            <span>Luminary Moçambique</span>
+          </div>
+          <button class="terms-close" onclick="closeTerms()">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <div class="terms-body">
+          <h2>Termos e Condições — Luminary Moçambique</h2>
+          <span class="version-tag">Versão 1.0 — Última atualização: 2026</span>
+
+          <h3>1. Objeto e Aceitação</h3>
+          <p>
+            Estes Termos e Condições regulam a utilização da plataforma
+            <strong>Luminary</strong> ("Plataforma"), disponibilizada em
+            Moçambique, e todos os serviços associados de investimento, recarga
+            de carteira, indicação de novos utilizadores e respetivos
+            rendimentos.
+          </p>
+          <p>
+            Ao criar uma conta, o utilizador ("<strong>Investidor</strong>")
+            declara ser maior de 18 (dezoito) anos, ter capacidade legal para
+            contratar e aceitar, de forma livre e esclarecida, a totalidade
+            destes Termos.
+          </p>
+
+          <h3>2. Definições</h3>
+          <ul>
+            <li>
+              <strong>Investidor:</strong> utilizador registado que aplica
+              fundos na Plataforma.
+            </li>
+            <li>
+              <strong>Plataforma:</strong> Luminary e todos os seus serviços
+              digitais.
+            </li>
+            <li>
+              <strong>Produto:</strong> plano de investimento com preço, lucro
+              diário e duração definidos.
+            </li>
+            <li>
+              <strong>Recarga:</strong> carregamento de saldo na carteira do
+              Investidor.
+            </li>
+            <li>
+              <strong>Rendimento:</strong> valor diário creditado enquanto o
+              Produto estiver ativo.
+            </li>
+            <li>
+              <strong>Indicação:</strong> convite de novos utilizadores através
+              do código de referral.
+            </li>
+          </ul>
+
+          <h3>3. Registo e Conta</h3>
+          <p>
+            O Investidor é responsável pela veracidade dos dados fornecidos no
+            registo, em especial o número de telefone, e pela segurança das suas
+            credenciais de acesso.
+          </p>
+          <p>
+            É proibida a criação de múltiplas contas por um mesmo titular com o
+            objetivo de obter vantagens indevidas, nomeadamente bónus de
+            indicação. A deteção de tal prática poderá levar ao bloqueio
+            imediato da conta e ao cancelamento de rendimentos.
+          </p>
+
+          <h3>4. Investimentos e Rendimentos</h3>
+          <p>
+            Os rendimentos são creditados diariamente na carteira do Investidor,
+            de acordo com o Produto adquirido, durante o período de duração
+            definido.
+          </p>
+          <p>
+            Os valores apresentados são estimativas e podem ser ajustados em
+            função de fatores operacionais, técnicos ou regulatórios, sem que
+            tal constitua incumprimento destes Termos.
+          </p>
+
+          <h3>5. Recargas e Levantamentos</h3>
+          <p>
+            As recargas são efetuadas pelos meios disponibilizados na Plataforma
+            (e-Mola, M-Pesa ou outros). O crédito é confirmado após validação do
+            pagamento.
+          </p>
+          <p>
+            Os levantamentos estão sujeitos a um prazo de processamento e a
+            verificação de segurança. O Investidor é o único responsável pela
+            exatidão dos dados de destino fornecidos.
+          </p>
+
+          <h3>6. Sistema de Indicações</h3>
+          <p>
+            O bónus de indicação é creditado ao Investidor quando o utilizador
+            indicado efetua a sua primeira recarga válida. O valor do bónus é
+            definido na Plataforma e pode ser alterado sem aviso prévio.
+          </p>
+          <p>
+            A utilização de meios fraudulentos para obtenção de bónus de
+            indicação implica a perda do direito ao bónus e poderá determinar o
+            encerramento da conta.
+          </p>
+
+          <h3>7. Obrigações do Investidor</h3>
+          <ul>
+            <li>Fornecer informações verdadeiras, completas e atualizadas.</li>
+            <li>
+              Não utilizar a Plataforma para fins ilícitos, fraudulentos ou de
+              branqueamento.
+            </li>
+            <li>Manter as credenciais de acesso em segurança.</li>
+            <li>
+              Cumprir estes Termos e a legislação aplicável em Moçambique.
+            </li>
+          </ul>
+
+          <h3>8. Suspensão e Encerramento</h3>
+          <p>
+            A Luminary reserva-se o direito de suspender ou encerrar qualquer
+            conta que viole estes Termos, sem prejuízo de outras medidas legais
+            que se mostrem adequadas.
+          </p>
+
+          <h3>9. Limitação de Responsabilidade</h3>
+          <p>
+            A Plataforma não é responsável por falhas de rede, indisponibilidade
+            de serviços de terceiros, atrasos de operadoras móveis ou por
+            prejuízos indiretos decorrentes da utilização da Plataforma.
+          </p>
+
+          <h3>10. Resolução de Litígios e Arbitragem</h3>
+          <p>
+            O Investidor aceita que qualquer disputa legal decorrente da
+            utilização da Plataforma tem o prazo de
+            <strong>até 72 (setenta e duas) horas</strong>, contado a partir da
+            ocorrência dos factos, para que seja aberto o competente processo
+            judicial.
+          </p>
+          <p>
+            O Investidor está ciente de que, após o decurso do prazo de
+            <strong>72 (setenta e duas) horas</strong> contadas da ocorrência
+            dos factos, a <strong>Luminary em Moçambique</strong> reserva-se o
+            direito de instituir <strong>arbitragem privada</strong>, de acordo
+            com o seu regulamento interno em vigor à data de início da
+            arbitragem, prevalecendo essa via para a resolução do litígio.
+          </p>
+          <p>
+            A arbitragem será conduzida nos termos do regulamento interno da
+            Luminary em vigor à data do seu início, sendo a decisão final e
+            vinculativa para ambas as partes, nos limites permitidos pela lei
+            moçambicana.
+          </p>
+
+          <h3>11. Alterações aos Termos</h3>
+          <p>
+            A Luminary pode atualizar estes Termos a qualquer momento. As
+            alterações entram em vigor na data da sua publicação na Plataforma,
+            sendo o uso continuado considerado como aceitação das mesmas.
+          </p>
+
+          <h3>12. Lei Aplicável e Foro</h3>
+          <p>
+            Estes Termos regem-se pela lei da
+            <strong>República de Moçambique</strong>. Sem prejuízo da cláusula
+            de arbitragem acima, fica eleito o foro da comarca de Maputo para
+            quaisquer questões não abrangidas pela arbitragem.
+          </p>
+
+          <div class="closing">
+            <strong
+              >Ao continuar a utilizar a Luminary, confirma que leu e aceitou
+              integralmente estes Termos e Condições.</strong
+            >
+            © 2026 Luminary Moçambique. Todos os direitos reservados.
+          </div>
+        </div>
+
+        <div class="terms-footer">
+          <button onclick="closeTerms()">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            Entendi
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <script src="assets/js/config.js"></script>
+    <script>
+      (function () {
+        var buttons = document.querySelectorAll(".ts-btn");
+        var theme = "white";
+        try {
+          theme = localStorage.getItem("luminary-theme") || "white";
+        } catch (e) {}
+
+        function applyTheme(t) {
+          document.documentElement.setAttribute("data-theme", t);
+          buttons.forEach(function (b) {
+            b.classList.toggle(
+              "active",
+              b.getAttribute("data-theme-btn") === t
+            );
+          });
+          try {
+            localStorage.setItem("luminary-theme", t);
+          } catch (e) {}
+        }
+
+        buttons.forEach(function (b) {
+          b.addEventListener("click", function () {
+            applyTheme(b.getAttribute("data-theme-btn"));
+          });
+        });
+
+        applyTheme(theme);
+      })();
+
+      function openTerms() {
+        document.getElementById("termsModal").classList.add("show");
+      }
+      function closeTerms() {
+        document.getElementById("termsModal").classList.remove("show");
+      }
+      document
+        .getElementById("openTermsLink2")
+        .addEventListener("click", function (e) {
+          e.preventDefault();
+          openTerms();
+        });
+      document
+        .getElementById("termsModal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeTerms();
+        });
+    </script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

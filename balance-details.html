@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-MZ" data-theme="white">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f4f6f9" />
+<title>Luminary — Detalhes de Saldo</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/dashboard.css" />
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-strong: #ffffff;
+    --border: rgba(20, 22, 28, 0.07);
+    --shadow: 0 6px 20px rgba(20, 22, 28, 0.06);
+    --shadow-strong: 0 10px 26px rgba(20, 22, 28, 0.09);
+    --blur: none;
+    --blur-strong: none;
+    --ink: #14161c;
+    --ink-soft: #5b6270;
+    --ink-faint: #8c93a1;
+    --accent: #b8863b;
+    --accent-2: #d9a441;
+    --accent-glow: rgba(184, 134, 59, 0.28);
+    --up: #1f9d6b;
+    --down: #d1493f;
+    --divider: rgba(20, 22, 28, 0.08);
+    --radius-lg: 26px;
+    --radius-md: 18px;
+    --radius-sm: 12px;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html[data-theme="dark"] {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --surface-strong: #242426;
+    --border: rgba(255, 255, 255, 0.08);
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    --shadow-strong: 0 10px 26px rgba(0, 0, 0, 0.6);
+    --blur: none;
+    --blur-strong: none;
+    --ink: #f2f2f7;
+    --ink-soft: #98989f;
+    --ink-faint: #6e6e73;
+    --accent: #e0ad5f;
+    --accent-2: #f0c47a;
+    --accent-glow: rgba(224, 173, 95, 0.3);
+    --up: #32d74b;
+    --down: #ff453a;
+    --divider: rgba(255, 255, 255, 0.08);
+  }
+
+  html[data-theme="liquid"] {
+    --bg: #efe6f5;
+    --surface: rgba(255, 255, 255, 0.38);
+    --surface-strong: rgba(255, 255, 255, 0.52);
+    --border: rgba(255, 255, 255, 0.65);
+    --shadow: 0 10px 40px rgba(90, 40, 140, 0.22);
+    --shadow-strong: 0 16px 50px rgba(90, 40, 140, 0.3);
+    --blur: blur(30px) saturate(190%);
+    --blur-strong: blur(38px) saturate(200%);
+    --ink: #221a33;
+    --ink-soft: rgba(34, 26, 51, 0.68);
+    --ink-faint: rgba(34, 26, 51, 0.48);
+    --accent: #c9791f;
+    --accent-2: #ff9f4d;
+    --accent-glow: rgba(255, 159, 77, 0.45);
+    --up: #159463;
+    --down: #d43b3b;
+    --divider: rgba(34, 26, 51, 0.12);
+  }
+
+  html, body { height: 100%; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    min-height: 100%;
+    -webkit-font-smoothing: antialiased;
+    transition: background .6s ease, color .4s ease;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  html[data-theme="liquid"] body {
+    background: linear-gradient(120deg, #ffb37a, #ff7bd0, #7f8dff, #3fe8c4, #ffb37a);
+    background-size: 400% 400%;
+    animation: liquidShift 16s ease infinite;
+  }
+  @keyframes liquidShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  .orb {
+    position: fixed; border-radius: 50%; filter: blur(50px); opacity: 0;
+    pointer-events: none; transition: opacity .6s ease; z-index: 0;
+  }
+  html[data-theme="liquid"] .orb { opacity: 0.55; }
+  .orb1 { width: 260px; height: 260px; background: #ffe3a8; top: -60px; left: -60px; animation: floatA 13s ease-in-out infinite; }
+  .orb2 { width: 220px; height: 220px; background: #ff9fe0; bottom: 60px; right: -70px; animation: floatB 15s ease-in-out infinite; }
+  .orb3 { width: 180px; height: 180px; background: #9db8ff; bottom: -60px; left: 40%; animation: floatC 17s ease-in-out infinite; }
+  @keyframes floatA { 0%,100% { transform: translate(0,0); } 50% { transform: translate(30px, 40px); } }
+  @keyframes floatB { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-30px, -30px); } }
+  @keyframes floatC { 0%,100% { transform: translate(0,0); } 50% { transform: translate(20px, -35px); } }
+
+  .app { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 18px 18px 110px; min-height: 100%; }
+
+  .surface {
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+    backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    position: relative; overflow: hidden;
+    transition: background .6s ease, border-color .6s ease, box-shadow .6s ease, backdrop-filter .6s ease, transform .2s cubic-bezier(.34,1.56,.64,1);
+  }
+  .surface-strong {
+    background: var(--surface-strong); border: 1px solid var(--border); box-shadow: var(--shadow-strong);
+    backdrop-filter: var(--blur-strong); -webkit-backdrop-filter: var(--blur-strong);
+    transition: background .6s ease, border-color .6s ease, box-shadow .6s ease, backdrop-filter .6s ease;
+  }
+
+  html[data-theme="liquid"] .surface::before {
+    content: ""; position: absolute; inset: -60% -120%;
+    background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,0.55) 50%, transparent 65%);
+    transform: translateX(-60%); animation: shimmer 6s ease-in-out infinite; pointer-events: none;
+  }
+  @keyframes shimmer { 0%, 40% { transform: translateX(-60%); } 60%, 100% { transform: translateX(60%); } }
+
+  html[data-theme="liquid"] .balance-card-large { animation: glowPulse 3.2s ease-in-out infinite; }
+  @keyframes glowPulse {
+    0%, 100% { box-shadow: var(--shadow-strong), 0 0 0 rgba(255,159,77,0); }
+    50% { box-shadow: var(--shadow-strong), 0 0 26px var(--accent-glow); }
+  }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .an { animation: fadeUp .55s cubic-bezier(.22,.9,.32,1) both; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  .page-header { display: flex; align-items: center; gap: 12px; padding: env(safe-area-inset-top, 0px) 0 0; margin-bottom: 20px; }
+  .back-btn {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+    border: none; color: var(--ink-soft); cursor: pointer; transition: transform .15s ease;
+  }
+  .back-btn:active { transform: scale(0.9); }
+  .page-header h1 { font-size: 19px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 9px; letter-spacing: -0.2px; }
+  .page-header h1 svg { color: var(--accent); }
+
+  /* Balance Card */
+  .balance-card-large {
+    border-radius: var(--radius-lg); padding: 22px; margin-bottom: 18px; color: #fff;
+    background: linear-gradient(150deg, var(--accent-2), var(--accent));
+    box-shadow: var(--shadow-strong), 0 10px 26px var(--accent-glow);
+    display: flex; align-items: center; gap: 16px;
+  }
+  .balance-card-large .bcl-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.22); display: grid; place-items: center; flex-shrink: 0; }
+  .balance-card-large .label { font-size: 12.5px; opacity: 0.88; font-weight: 600; }
+  .balance-card-large .amount { font-size: 28px; font-weight: 700; margin-top: 3px; letter-spacing: -0.3px; }
+
+  /* Filters */
+  .filters { display: flex; gap: 8px; margin-bottom: 16px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filter-btn {
+    display: flex; align-items: center; gap: 6px; padding: 9px 15px; border: 1px solid var(--divider); border-radius: 999px;
+    background: var(--surface); font-size: 12.5px; font-weight: 600; color: var(--ink-soft); cursor: pointer;
+    transition: all 0.2s; white-space: nowrap; flex-shrink: 0;
+  }
+  .filter-btn svg { width: 13px; height: 13px; }
+  .filter-btn.active { border-color: var(--accent); background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; }
+
+  /* Transactions List */
+  .transactions-list { border-radius: var(--radius-lg); overflow: hidden; }
+
+  .transaction-item { display: flex; align-items: center; padding: 14px 16px; border-bottom: 1px solid var(--divider); transition: background 0.2s; }
+  .transaction-item:last-child { border-bottom: none; }
+
+  .tx-icon { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-right: 12px; }
+  .tx-icon.deposit { background: rgba(31, 157, 107, 0.14); color: var(--up); }
+  .tx-icon.withdrawal { background: rgba(209, 73, 63, 0.14); color: var(--down); }
+  .tx-icon.investment { background: var(--accent-glow); color: var(--accent); }
+  .tx-icon.profit { background: rgba(31, 157, 107, 0.14); color: var(--up); }
+  .tx-icon.bonus { background: var(--accent-glow); color: var(--accent); }
+  .tx-icon.referral { background: rgba(31, 157, 107, 0.14); color: var(--up); }
+
+  .tx-info { flex: 1; min-width: 0; }
+  .tx-title { font-size: 14px; font-weight: 600; }
+  .tx-date { font-size: 12px; color: var(--ink-faint); margin-top: 1px; }
+
+  .tx-amount { font-size: 15.5px; font-weight: 700; text-align: right; }
+  .tx-amount.positive { color: var(--up); }
+  .tx-amount.negative { color: var(--down); }
+
+  .tx-status { font-size: 10px; padding: 2px 10px; border-radius: 999px; font-weight: 700; margin-top: 3px; text-align: right; display: inline-block; letter-spacing: .3px; }
+  .tx-status.completed { background: rgba(31, 157, 107, 0.14); color: var(--up); }
+  .tx-status.pending { background: rgba(224, 173, 95, 0.18); color: var(--accent); }
+  .tx-status.failed { background: rgba(209, 73, 63, 0.14); color: var(--down); }
+
+  /* Empty / Error State */
+  .empty-state { text-align: center; padding: 44px 20px; }
+  .empty-state .empty-icon { width: 46px; height: 46px; margin: 0 auto 14px; color: var(--ink-faint); }
+  .empty-state .empty-title { font-size: 16px; font-weight: 700; }
+  .empty-state .empty-subtitle { font-size: 13px; color: var(--ink-faint); margin-top: 4px; }
+
+  /* Loading */
+  .loading-state { text-align: center; padding: 44px 20px; }
+  .loading-spinner-lg {
+    display: inline-block; width: 30px; height: 30px; border: 3px solid var(--divider);
+    border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-state p { color: var(--ink-faint); margin-top: 10px; font-size: 13px; }
+
+  .toast {
+    position: fixed; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); left: 50%;
+    transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--bg);
+    padding: 13px 22px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    opacity: 0; transition: all .3s ease; pointer-events: none; max-width: 90%; z-index: 2000;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.success { background: var(--up); color: #fff; }
+  .toast.error { background: var(--down); color: #fff; }
+
+  a { color: inherit; }
+  ::selection { background: var(--accent-glow); }
+</style>
+</head>
+<body>
+
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="app">
+
+    <div class="page-header an" style="animation-delay:.02s">
+      <button class="back-btn surface" onclick="window.location.href='profile.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <h1>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        Detalhes de Saldo
+      </h1>
+    </div>
+
+    <div class="balance-card-large an" style="animation-delay:.06s">
+      <div class="bcl-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
+      </div>
+      <div>
+        <div class="label">Saldo Atual</div>
+        <div class="amount" id="balanceDisplay">MZN 0.00</div>
+      </div>
+    </div>
+
+    <div class="filters an" id="filters" style="animation-delay:.1s">
+      <button class="filter-btn active" data-filter="all">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+        Todos
+      </button>
+      <button class="filter-btn" data-filter="deposit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+        Depósitos
+      </button>
+      <button class="filter-btn" data-filter="withdrawal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+        Saques
+      </button>
+      <button class="filter-btn" data-filter="investment">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"></path><path d="M11 3 8 9l4 12 4-12-3-6"></path><path d="M2 9h20"></path></svg>
+        Investimentos
+      </button>
+      <button class="filter-btn" data-filter="profit">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+        Lucros
+      </button>
+      <button class="filter-btn" data-filter="bonus">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+        Bónus
+      </button>
+      <button class="filter-btn" data-filter="referral">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        Indicações
+      </button>
+    </div>
+
+    <div class="transactions-list surface an" id="transactionsContainer" style="animation-delay:.14s">
+      <div class="loading-state">
+        <div class="loading-spinner-lg"></div>
+        <p>Carregando transações...</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script>
+    (function () {
+      var theme = 'white';
+      try { theme = localStorage.getItem('luminary-theme') || 'white'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+
+    let allTransactions = [];
+    let currentFilter = "all";
+
+    document.addEventListener("DOMContentLoaded", async function () {
+      try {
+        const auth = await fetch(`${API_BASE}/auth/me`, { credentials: "include" });
+        if (!auth.ok) { window.location.href = "index.html"; return; }
+
+        const data = await auth.json();
+        if (!data.authenticated) { window.location.href = "index.html"; return; }
+
+        await loadData();
+        setupEvents();
+      } catch (error) {
+        console.error("Erro:", error);
+        window.location.href = "index.html";
+      }
+    });
+
+    async function loadData() {
+      try {
+        const walletRes = await fetch(`${API_BASE}/wallet`, { credentials: "include" });
+        if (walletRes.ok) {
+          const walletData = await walletRes.json();
+          if (walletData.ok && walletData.wallet) {
+            const balance = parseFloat(walletData.wallet.balance) || 0;
+            document.getElementById("balanceDisplay").textContent = `MZN ${balance.toFixed(2)}`;
+          }
+        }
+
+        const txRes = await fetch(`${API_BASE}/transactions`, { credentials: "include" });
+        if (!txRes.ok) throw new Error("Erro ao carregar transações");
+
+        const txData = await txRes.json();
+        if (txData.ok && txData.transactions) {
+          allTransactions = txData.transactions;
+          renderTransactions(allTransactions);
+        } else {
+          showEmptyState();
+        }
+      } catch (error) {
+        console.error("Erro ao carregar dados:", error);
+        showErrorState();
+      }
+    }
+
+    const txIcons = {
+      DEPOSIT: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>',
+      WITHDRAWAL: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>',
+      INVESTMENT: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"></path><path d="M11 3 8 9l4 12 4-12-3-6"></path><path d="M2 9h20"></path></svg>',
+      PROFIT: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>',
+      BONUS: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>',
+      REFERRAL: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>',
+    };
+    const txFallbackIcon = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>';
+
+    const txLabels = {
+      DEPOSIT: "Depósito",
+      WITHDRAWAL: "Levantamento",
+      INVESTMENT: "Investimento",
+      PROFIT: "Lucro",
+      BONUS: "Bónus",
+      REFERRAL: "Indicação",
+    };
+
+    function renderTransactions(transactions) {
+      const container = document.getElementById("transactionsContainer");
+
+      if (!transactions || transactions.length === 0) { showEmptyState(); return; }
+
+      container.innerHTML = transactions
+        .map((tx) => {
+          const isPositive = tx.type === "DEPOSIT" || tx.type === "PROFIT" || tx.type === "BONUS" || tx.type === "REFERRAL";
+          const amount = parseFloat(tx.amount) || 0;
+          const date = new Date(tx.created_at);
+          const dateStr = date.toLocaleDateString("pt-MZ", { day: "2-digit", month: "short", year: "numeric" });
+          const timeStr = date.toLocaleTimeString("pt-MZ", { hour: "2-digit", minute: "2-digit" });
+
+          return `
+            <div class="transaction-item">
+                <div class="tx-icon ${tx.type.toLowerCase()}">
+                    ${txIcons[tx.type] || txFallbackIcon}
+                </div>
+                <div class="tx-info">
+                    <div class="tx-title">${txLabels[tx.type] || tx.type}</div>
+                    <div class="tx-date">${dateStr} • ${timeStr}</div>
+                </div>
+                <div style="text-align:right;">
+                    <div class="tx-amount ${isPositive ? "positive" : "negative"}">
+                        ${isPositive ? "+" : "−"} MZN ${amount.toFixed(2)}
+                    </div>
+                    <div class="tx-status ${(tx.status || "completed").toLowerCase()}">
+                        ${(tx.status || "COMPLETED").toUpperCase()}
+                    </div>
+                </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function filterTransactions(filter) {
+      currentFilter = filter;
+      if (filter === "all") { renderTransactions(allTransactions); return; }
+      const filtered = allTransactions.filter((tx) => tx.type.toLowerCase() === filter.toLowerCase());
+      renderTransactions(filtered);
+    }
+
+    function showEmptyState() {
+      const container = document.getElementById("transactionsContainer");
+      container.innerHTML = `
+        <div class="empty-state">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"></path><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+            <div class="empty-title">Nenhuma transação</div>
+            <div class="empty-subtitle">Suas transações aparecerão aqui</div>
+        </div>
+      `;
+    }
+
+    function showErrorState() {
+      const container = document.getElementById("transactionsContainer");
+      container.innerHTML = `
+        <div class="empty-state">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+            <div class="empty-title">Erro ao carregar</div>
+            <div class="empty-subtitle">Tente novamente mais tarde</div>
+        </div>
+      `;
+    }
+
+    function setupEvents() {
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+          this.classList.add("active");
+          filterTransactions(this.dataset.filter);
+        });
+      });
+    }
+
+    function showToast(message, type = "") {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.className = "toast " + type;
+      void toast.offsetWidth;
+      toast.classList.add("show");
+      clearTimeout(toast._timeout);
+      toast._timeout = setTimeout(() => { toast.classList.remove("show"); }, 3000);
+    }
+  </script>
+</body>
+</html>

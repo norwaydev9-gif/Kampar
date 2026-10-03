@@ -1,0 +1,2173 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#0a0e1a" />
+    <title>Luminary Admin — Saques</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "DM Sans", -apple-system, sans-serif;
+        background: #0a0e1a;
+        color: #fff;
+        min-height: 100vh;
+      }
+
+      /* ========== LAYOUT ========== */
+      .admin-layout {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* ========== SIDEBAR ========== */
+      .sidebar {
+        width: 260px;
+        background: #151b2e;
+        border-right: 1px solid #2a3350;
+        padding: 24px 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        overflow-y: auto;
+        z-index: 100;
+        transition: transform 0.3s;
+      }
+
+      .sidebar-brand {
+        padding: 0 24px 24px;
+        border-bottom: 1px solid #2a3350;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .sidebar-brand .logo-mark {
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, #13a877, #1fe3a2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 800;
+        color: #fff;
+        flex-shrink: 0;
+      }
+
+      .sidebar-brand .brand-text h2 {
+        font-family: "Manrope", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .sidebar-brand .brand-text span {
+        font-size: 10px;
+        color: #ff6f60;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      .sidebar-nav {
+        padding: 8px 12px;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        color: #8a9bb0;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s;
+        margin-bottom: 4px;
+        cursor: pointer;
+      }
+
+      .nav-item:hover {
+        background: #1f2740;
+        color: #fff;
+      }
+
+      .nav-item.active {
+        background: linear-gradient(
+          135deg,
+          rgba(19, 168, 119, 0.15),
+          rgba(31, 227, 162, 0.08)
+        );
+        color: #13a877;
+        border-left: 3px solid #13a877;
+      }
+
+      .nav-item .nav-icon {
+        font-size: 18px;
+        width: 24px;
+        text-align: center;
+      }
+
+      .nav-item .nav-badge {
+        margin-left: auto;
+        background: #e53935;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 10px;
+      }
+
+      .sidebar-footer {
+        padding: 16px 24px;
+        border-top: 1px solid #2a3350;
+        margin-top: auto;
+      }
+
+      .admin-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .admin-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #13a877, #1fe3a2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 16px;
+        color: #fff;
+        flex-shrink: 0;
+      }
+
+      .admin-details {
+        flex: 1;
+        min-width: 0;
+      }
+      .admin-details .name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .admin-details .role {
+        font-size: 11px;
+        color: #6b7f94;
+      }
+
+      .logout-btn {
+        width: 100%;
+        padding: 10px;
+        background: rgba(229, 57, 53, 0.1);
+        border: 1px solid rgba(229, 57, 53, 0.3);
+        border-radius: 10px;
+        color: #ff6f60;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: inherit;
+      }
+      .logout-btn:hover {
+        background: rgba(229, 57, 53, 0.2);
+      }
+
+      /* ========== MAIN ========== */
+      .main-content {
+        flex: 1;
+        margin-left: 260px;
+        padding: 24px;
+        min-width: 0;
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .page-title h1 {
+        font-family: "Manrope", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.5px;
+      }
+      .page-title p {
+        color: #6b7f94;
+        font-size: 13px;
+        margin-top: 4px;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: #151b2e;
+        border: 1px solid #2a3350;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 20px;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+
+      /* ========== STATS MINI ========== */
+      .stats-mini {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .stat-mini {
+        background: #151b2e;
+        border: 1px solid #2a3350;
+        border-radius: 12px;
+        padding: 16px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stat-mini.warning::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #ff9800, #ffb74d);
+      }
+
+      .stat-mini.danger::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #e53935, #ff6f60);
+      }
+
+      .stat-mini.success::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #13a877, #1fe3a2);
+      }
+
+      .stat-mini .label {
+        font-size: 11px;
+        color: #6b7f94;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+      .stat-mini .value {
+        font-family: "Manrope", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .stat-mini .value.green {
+        color: #13a877;
+      }
+      .stat-mini .value.red {
+        color: #ff6f60;
+      }
+      .stat-mini .value.orange {
+        color: #ff9800;
+      }
+
+      /* ========== FILTERS ========== */
+      .filters-bar {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .filter-btn {
+        padding: 10px 16px;
+        background: #151b2e;
+        border: 1px solid #2a3350;
+        border-radius: 10px;
+        color: #b0b8c4;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: inherit;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .filter-btn:hover {
+        border-color: #13a877;
+        color: #fff;
+      }
+
+      .filter-btn.active {
+        background: #13a877;
+        border-color: #13a877;
+        color: #fff;
+      }
+
+      .filter-btn.pending.active {
+        background: #ff9800;
+        border-color: #ff9800;
+      }
+
+      .filter-btn.approved.active {
+        background: #13a877;
+        border-color: #13a877;
+      }
+
+      .filter-btn.rejected.active {
+        background: #e53935;
+        border-color: #e53935;
+      }
+
+      .filter-btn .count-badge {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 1px 7px;
+        border-radius: 10px;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .refresh-btn {
+        padding: 10px 18px;
+        background: #151b2e;
+        border: 1px solid #2a3350;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: inherit;
+        margin-left: auto;
+      }
+      .refresh-btn:hover {
+        background: #1f2740;
+        border-color: #13a877;
+      }
+
+      /* ========== TABLE ========== */
+      .table-card {
+        background: #151b2e;
+        border: 1px solid #2a3350;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      .table-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid #2a3350;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .table-header h2 {
+        font-family: "Manrope", sans-serif;
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .table-header .count {
+        color: #6b7f94;
+        font-size: 13px;
+      }
+
+      .table-wrapper {
+        overflow-x: auto;
+      }
+
+      .data-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 1000px;
+      }
+
+      .data-table th {
+        text-align: left;
+        padding: 12px 16px;
+        font-size: 11px;
+        color: #6b7f94;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        border-bottom: 1px solid #2a3350;
+        background: #1a2138;
+        white-space: nowrap;
+      }
+
+      .data-table td {
+        padding: 14px 16px;
+        font-size: 13px;
+        color: #b0b8c4;
+        border-bottom: 1px solid #1f2740;
+        white-space: nowrap;
+      }
+
+      .data-table tr:last-child td {
+        border-bottom: none;
+      }
+      .data-table tr:hover td {
+        background: #1a2138;
+      }
+
+      .data-table tr.pending-row {
+        background: rgba(255, 152, 0, 0.03);
+      }
+
+      .user-cell {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .user-avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #13a877, #1fe3a2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 14px;
+        color: #fff;
+        flex-shrink: 0;
+      }
+
+      .user-info .name {
+        color: #fff;
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .user-info .phone {
+        color: #6b7f94;
+        font-size: 11px;
+      }
+
+      .amount-cell {
+        font-family: "Manrope", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: #ff6f60;
+      }
+
+      .amount-detail {
+        font-size: 11px;
+        color: #6b7f94;
+        margin-top: 2px;
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .badge.pending {
+        background: rgba(255, 152, 0, 0.15);
+        color: #ff9800;
+      }
+      .badge.approved,
+      .badge.paid {
+        background: rgba(19, 168, 119, 0.15);
+        color: #13a877;
+      }
+      .badge.rejected {
+        background: rgba(229, 57, 53, 0.15);
+        color: #ff6f60;
+      }
+
+      .actions {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .action-btn {
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: inherit;
+        border: 1px solid;
+        white-space: nowrap;
+      }
+
+      .action-btn.approve {
+        background: rgba(19, 168, 119, 0.1);
+        border-color: rgba(19, 168, 119, 0.3);
+        color: #13a877;
+      }
+      .action-btn.approve:hover {
+        background: #13a877;
+        color: #fff;
+      }
+
+      .action-btn.reject {
+        background: rgba(229, 57, 53, 0.1);
+        border-color: rgba(229, 57, 53, 0.3);
+        color: #ff6f60;
+      }
+      .action-btn.reject:hover {
+        background: #e53935;
+        color: #fff;
+      }
+
+      .action-btn.details {
+        background: #1f2740;
+        border-color: #2a3350;
+        color: #b0b8c4;
+      }
+      .action-btn.details:hover {
+        background: #2a3350;
+        color: #fff;
+      }
+
+      /* ========== MODAL ========== */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+        padding: 20px;
+      }
+      .modal-overlay.show {
+        display: flex;
+      }
+
+      .modal {
+        background: #151b2e;
+        border: 1px solid #2a3350;
+        border-radius: 20px;
+        max-width: 520px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: modalIn 0.3s ease;
+      }
+
+      @keyframes modalIn {
+        from {
+          transform: scale(0.95);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(30px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      .modal-header {
+        padding: 20px 24px;
+        border-bottom: 1px solid #2a3350;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .modal-header h3 {
+        font-family: "Manrope", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .modal-close {
+        background: none;
+        border: none;
+        color: #6b7f94;
+        font-size: 24px;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 8px;
+        transition: all 0.2s;
+      }
+      .modal-close:hover {
+        background: #1f2740;
+        color: #fff;
+      }
+
+      .modal-body {
+        padding: 24px;
+      }
+
+      .modal-footer {
+        padding: 16px 24px;
+        border-top: 1px solid #2a3350;
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+      }
+
+      .detail-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #1f2740;
+        font-size: 13px;
+      }
+      .detail-row:last-child {
+        border-bottom: none;
+      }
+
+      .detail-row .label {
+        color: #6b7f94;
+      }
+      .detail-row .value {
+        color: #fff;
+        font-weight: 600;
+        text-align: right;
+      }
+
+      .detail-row .value.green {
+        color: #13a877;
+      }
+      .detail-row .value.red {
+        color: #ff6f60;
+      }
+
+      .detail-section {
+        background: #1a2138;
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+      }
+
+      .detail-section h4 {
+        color: #6b7f94;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+
+      .form-field {
+        margin-bottom: 16px;
+      }
+
+      .form-field label {
+        display: block;
+        color: #b0b8c4;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 6px;
+      }
+
+      .form-field textarea,
+      .form-field input {
+        width: 100%;
+        padding: 12px 14px;
+        background: #0a0e1a;
+        border: 2px solid #2a3350;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 14px;
+        outline: none;
+        transition: all 0.2s;
+        font-family: inherit;
+        resize: vertical;
+      }
+
+      .form-field textarea:focus,
+      .form-field input:focus {
+        border-color: #13a877;
+        box-shadow: 0 0 0 3px rgba(19, 168, 119, 0.1);
+      }
+
+      .btn {
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: inherit;
+        border: none;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #13a877, #1fe3a2);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(19, 168, 119, 0.3);
+      }
+
+      .btn-danger {
+        background: linear-gradient(135deg, #e53935, #ff6f60);
+        color: #fff;
+      }
+      .btn-danger:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(229, 57, 53, 0.3);
+      }
+
+      .btn-secondary {
+        background: #1f2740;
+        color: #b0b8c4;
+        border: 1px solid #2a3350;
+      }
+      .btn-secondary:hover {
+        background: #2a3350;
+        color: #fff;
+      }
+
+      /* ========== LOADING ========== */
+      .loading {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6b7f94;
+      }
+
+      .loading-spinner {
+        display: inline-block;
+        width: 32px;
+        height: 32px;
+        border: 3px solid #2a3350;
+        border-top-color: #13a877;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ========== TOAST ========== */
+      .toast {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #101a26;
+        color: #fff;
+        padding: 14px 24px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 500;
+        opacity: 0;
+        transition: all 0.3s;
+        pointer-events: none;
+        max-width: 90%;
+        z-index: 3000;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        border: 1px solid #2a3350;
+        transform: translateY(20px);
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .toast.success {
+        background: #13a877;
+        border-color: #13a877;
+      }
+      .toast.error {
+        background: #e53935;
+        border-color: #e53935;
+      }
+
+      /* ========== RESPONSIVE ========== */
+      @media (max-width: 900px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .main-content {
+          margin-left: 0;
+          padding: 16px;
+        }
+        .mobile-menu-btn {
+          display: block;
+        }
+      }
+
+      .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 99;
+      }
+      .sidebar-overlay.show {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="toggleSidebar()"
+    ></div>
+
+    <div class="admin-layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="logo-mark">L</div>
+          <div class="brand-text">
+            <h2>Luminary</h2>
+            <span>Admin Panel</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="users.html" class="nav-item">
+            <span class="nav-icon">👥</span>
+            <span>Usuários</span>
+          </a>
+          <a href="deposits.html" class="nav-item">
+            <span class="nav-icon">💰</span>
+            <span>Depósitos</span>
+            <span class="nav-badge" id="depositsBadge" style="display: none"
+              >0</span
+            >
+          </a>
+          <a href="withdrawals.html" class="nav-item active">
+            <span class="nav-icon">🏦</span>
+            <span>Saques</span>
+            <span class="nav-badge" id="withdrawalBadge" style="display: none"
+              >0</span
+            >
+          </a>
+          <a href="products.html" class="nav-item">
+            <span class="nav-icon">📦</span>
+            <span>Produtos</span>
+          </a>
+          <a href="transactions.html" class="nav-item">
+            <span class="nav-icon">💳</span>
+            <span>Transações</span>
+          </a>
+          <a href="settings.html" class="nav-item">
+            <span class="nav-icon">⚙️</span>
+            <span>Configurações</span>
+          </a>
+          <a href="logs.html" class="nav-item">
+            <span class="nav-icon">📋</span>
+            <span>Logs</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="admin-info">
+            <div class="admin-avatar" id="adminAvatar">A</div>
+            <div class="admin-details">
+              <div class="name" id="adminName">Admin</div>
+              <div class="role" id="adminRole">SUPER_ADMIN</div>
+            </div>
+          </div>
+          <button class="logout-btn" onclick="logout()">🚪 Sair</button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div class="top-bar">
+          <div style="display: flex; align-items: center; gap: 12px">
+            <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+            <div class="page-title">
+              <h1>🏦 Gestão de Saques</h1>
+              <p>Aprovar ou rejeitar pedidos de levantamento</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-mini">
+          <div class="stat-mini warning">
+            <div class="label">⏳ Pendentes</div>
+            <div class="value orange" id="pendingCount">0</div>
+            <div
+              style="font-size: 11px; color: #6b7f94; margin-top: 4px"
+              id="pendingTotal"
+            >
+              MZN 0.00
+            </div>
+          </div>
+          <div class="stat-mini success">
+            <div class="label">✅ Aprovados</div>
+            <div class="value green" id="approvedCount">0</div>
+            <div
+              style="font-size: 11px; color: #6b7f94; margin-top: 4px"
+              id="approvedTotal"
+            >
+              MZN 0.00
+            </div>
+          </div>
+          <div class="stat-mini danger">
+            <div class="label">❌ Rejeitados</div>
+            <div class="value red" id="rejectedCount">0</div>
+          </div>
+          <div class="stat-mini">
+            <div class="label">💰 Total Processado</div>
+            <div class="value" id="totalProcessed">MZN 0.00</div>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-bar">
+          <button
+            class="filter-btn active"
+            data-filter="all"
+            onclick="setFilter(this, 'all')"
+          >
+            📋 Todos <span class="count-badge" id="countAll">0</span>
+          </button>
+          <button
+            class="filter-btn pending"
+            data-filter="pending"
+            onclick="setFilter(this, 'pending')"
+          >
+            ⏳ Pendentes <span class="count-badge" id="countPending">0</span>
+          </button>
+          <button
+            class="filter-btn approved"
+            data-filter="approved"
+            onclick="setFilter(this, 'approved')"
+          >
+            ✅ Aprovados <span class="count-badge" id="countApproved">0</span>
+          </button>
+          <button
+            class="filter-btn rejected"
+            data-filter="rejected"
+            onclick="setFilter(this, 'rejected')"
+          >
+            ❌ Rejeitados <span class="count-badge" id="countRejected">0</span>
+          </button>
+          <button class="refresh-btn" onclick="loadWithdrawals()">
+            🔄 Atualizar
+          </button>
+        </div>
+
+        <!-- Table -->
+        <div class="table-card">
+          <div class="table-header">
+            <h2>Pedidos de Saque</h2>
+            <span class="count" id="withdrawalsCount">0 pedidos</span>
+          </div>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Usuário</th>
+                  <th>Valor</th>
+                  <th>Taxa</th>
+                  <th>Total</th>
+                  <th>Conta Bancária</th>
+                  <th>Data</th>
+                  <th>Status</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="withdrawalsTableBody">
+                <tr>
+                  <td colspan="8">
+                    <div class="loading">
+                      <div class="loading-spinner"></div>
+                      <p style="margin-top: 12px">A carregar saques...</p>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal: Detalhes + Ação -->
+    <div class="modal-overlay" id="detailsModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="modalTitle">Detalhes do Saque</h3>
+          <button class="modal-close" onclick="closeModal('detailsModal')">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body" id="detailsBody"></div>
+        <div class="modal-footer" id="detailsFooter"></div>
+      </div>
+    </div>
+
+    <!-- Modal: Rejeitar -->
+    <div class="modal-overlay" id="rejectModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3>❌ Rejeitar Saque</h3>
+          <button class="modal-close" onclick="closeModal('rejectModal')">
+            ✕
+          </button>
+        </div>
+        <div class="modal-body">
+          <p style="color: #b0b8c4; font-size: 13px; margin-bottom: 16px">
+            Ao rejeitar, o usuário será notificado e o valor não será debitado.
+            Por favor, informe o motivo:
+          </p>
+          <div class="form-field">
+            <label>Motivo da rejeição</label>
+            <textarea
+              id="rejectReason"
+              rows="3"
+              placeholder="Ex: Dados bancários incorretos, conta não corresponde ao titular..."
+            ></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('rejectModal')">
+            Cancelar
+          </button>
+          <button class="btn btn-danger" onclick="confirmReject()">
+            ❌ Confirmar Rejeição
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      // ============================================
+      // ADMIN WITHDRAWALS
+      // ============================================
+
+      const API_BASE = "https://luminary-api.tonnymetagamer.workers.dev";
+
+      let allWithdrawals = [];
+      let filteredWithdrawals = [];
+      let currentFilter = "all";
+      let selectedWithdrawal = null;
+
+      // ============================================
+      // INICIALIZAÇÃO
+      // ============================================
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        try {
+          const response = await fetch(`${API_BASE}/admin/auth/me`, {
+            credentials: "include",
+          });
+
+          if (!response.ok) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          const data = await response.json();
+          if (!data.ok || !data.authenticated) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          displayAdmin(data.admin);
+          await loadWithdrawals();
+          startAutoRefresh();
+        } catch (error) {
+          console.error("Erro:", error);
+          window.location.href = "index.html";
+        }
+      });
+
+      function displayAdmin(admin) {
+        document.getElementById("adminName").textContent =
+          admin.name || "Admin";
+        document.getElementById("adminRole").textContent =
+          admin.role || "ADMIN";
+        document.getElementById("adminAvatar").textContent = (admin.name || "A")
+          .charAt(0)
+          .toUpperCase();
+      }
+
+      // ============================================
+      // CARREGAR SAQUES
+      // ============================================
+
+      async function loadWithdrawals() {
+        try {
+          const response = await fetch(`${API_BASE}/admin/withdrawals`, {
+            credentials: "include",
+          });
+
+          if (!response.ok) throw new Error("Erro");
+
+          const data = await response.json();
+
+          if (!data.ok) throw new Error(data.error);
+
+          allWithdrawals = data.withdrawals || [];
+          applyFilters();
+          updateStats();
+          updateBadge();
+        } catch (error) {
+          console.error("Erro:", error);
+          document.getElementById("withdrawalsTableBody").innerHTML = `
+                    <tr><td colspan="8"><div class="loading"><p style="color:#ff6f60;">❌ Erro ao carregar saques</p></div></td></tr>
+                `;
+        }
+      }
+
+      // ============================================
+      // FILTROS
+      // ============================================
+
+      function setFilter(btn, filter) {
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = filter;
+        applyFilters();
+      }
+
+      function applyFilters() {
+        if (currentFilter === "all") {
+          filteredWithdrawals = allWithdrawals;
+        } else {
+          filteredWithdrawals = allWithdrawals.filter(
+            (w) => w.status.toLowerCase() === currentFilter
+          );
+        }
+        renderWithdrawals();
+      }
+
+      // ============================================
+      // RENDERIZAR
+      // ============================================
+
+      function renderWithdrawals() {
+        const tbody = document.getElementById("withdrawalsTableBody");
+
+        if (filteredWithdrawals.length === 0) {
+          tbody.innerHTML = `
+            <tr><td colspan="8">
+                <div class="loading">
+                    <p>📭 Nenhum saque encontrado</p>
+                </div>
+            </td></tr>
+        `;
+          document.getElementById("withdrawalsCount").textContent = "0 pedidos";
+          return;
+        }
+
+        tbody.innerHTML = filteredWithdrawals
+          .map((w) => {
+            const isPending = w.status === "PENDING";
+
+            return `
+            <tr class="${isPending ? "pending-row" : ""}">
+                <td>
+                    <div class="user-cell">
+                        <div class="user-avatar">${(w.user_name || "U")
+                          .charAt(0)
+                          .toUpperCase()}</div>
+                        <div class="user-info">
+                            <div class="name">${
+                              w.user_name || "Desconhecido"
+                            }</div>
+                            <div class="phone">${w.phone_number || "-"}</div>
+                        </div>
+                    </div>
+                </td>
+                <td>
+                    <div class="amount-cell">MZN ${formatNumber(w.amount)}</div>
+                </td>
+                <td>
+                    <span style="color:#ff9800;font-weight:600;">MZN ${formatNumber(
+                      w.fee || 0
+                    )}</span>
+                </td>
+                <td>
+                    <span style="color:#ff6f60;font-weight:700;font-size:14px;">MZN ${formatNumber(
+                      w.total || w.amount
+                    )}</span>
+                </td>
+                <td>
+                    <div style="font-size:12px;">
+                        <div style="color:#13a877;font-weight:600;font-size:12px;">${getBankName(
+                          w.bank_name || w.bank_code
+                        )}</div>
+                        <div style="color:#fff;font-family:monospace;font-size:11px;margin-top:2px;">${
+                          w.bank_account || w.account_number || "-"
+                        }</div>
+                    </div>
+                </td>
+                <td style="font-size:12px;color:#6b7f94;">${formatDate(
+                  w.created_at
+                )}</td>
+                <td>
+                    <span class="badge ${w.status.toLowerCase()}">${
+              w.status
+            }</span>
+                </td>
+                <td>
+                    <div class="actions">
+                        ${
+                          isPending
+                            ? `
+                            <button class="action-btn approve" onclick="approveWithdrawal('${w.id}')">✅ Aprovar</button>
+                            <button class="action-btn reject" onclick="openRejectModal('${w.id}')">❌ Rejeitar</button>
+                        `
+                            : `
+                            <button class="action-btn details" onclick="openDetails('${w.id}')">👁️ Detalhes</button>
+                        `
+                        }
+                    </div>
+                </td>
+            </tr>
+        `;
+          })
+          .join("");
+
+        document.getElementById(
+          "withdrawalsCount"
+        ).textContent = `${filteredWithdrawals.length} pedidos`;
+      }
+
+      // ============================================
+      // STATS
+      // ============================================
+
+      function updateStats() {
+        const pending = allWithdrawals.filter((w) => w.status === "PENDING");
+        const approved = allWithdrawals.filter(
+          (w) => w.status === "APPROVED" || w.status === "PAID"
+        );
+        const rejected = allWithdrawals.filter((w) => w.status === "REJECTED");
+
+        const pendingTotal = pending.reduce(
+          (sum, w) => sum + parseFloat(w.total || w.amount || 0),
+          0
+        );
+        const approvedTotal = approved.reduce(
+          (sum, w) => sum + parseFloat(w.total || w.amount || 0),
+          0
+        );
+        const totalProcessed = approvedTotal;
+
+        document.getElementById("pendingCount").textContent = pending.length;
+        document.getElementById(
+          "pendingTotal"
+        ).textContent = `MZN ${formatNumber(pendingTotal)}`;
+        document.getElementById("approvedCount").textContent = approved.length;
+        document.getElementById(
+          "approvedTotal"
+        ).textContent = `MZN ${formatNumber(approvedTotal)}`;
+        document.getElementById("rejectedCount").textContent = rejected.length;
+        document.getElementById(
+          "totalProcessed"
+        ).textContent = `MZN ${formatNumber(totalProcessed)}`;
+
+        // Count badges nos filtros
+        document.getElementById("countAll").textContent = allWithdrawals.length;
+        document.getElementById("countPending").textContent = pending.length;
+        document.getElementById("countApproved").textContent = approved.length;
+        document.getElementById("countRejected").textContent = rejected.length;
+      }
+
+      function updateBadge() {
+        const pending = allWithdrawals.filter(
+          (w) => w.status === "PENDING"
+        ).length;
+        const badge = document.getElementById("withdrawalBadge");
+        if (pending > 0) {
+          badge.textContent = pending;
+          badge.style.display = "inline-block";
+        } else {
+          badge.style.display = "none";
+        }
+      }
+
+      // ============================================
+      // APROVAR
+      // ============================================
+
+      async function approveWithdrawal(id) {
+        const withdrawal = allWithdrawals.find((w) => w.id === id);
+        if (!withdrawal) return;
+
+        // Abrir modal bonito de confirmação
+        openApproveModal(withdrawal);
+      }
+
+      function openApproveModal(withdrawal) {
+        const overlay = document.createElement("div");
+        overlay.id = "approveModal";
+        overlay.style.cssText = `
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.75);
+        backdrop-filter: blur(8px);
+        display: flex; align-items: center; justify-content: center;
+        z-index: 5000; padding: 16px;
+        animation: fadeIn 0.2s ease;
+    `;
+
+        overlay.innerHTML = `
+        <div style="
+            background: #151b2e;
+            border: 1px solid #2a3350;
+            border-radius: 20px;
+            max-width: 400px; width: 100%;
+            overflow: hidden;
+            animation: slideUp 0.25s ease;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+        ">
+            <!-- Header -->
+            <div style="
+                background: linear-gradient(135deg, #13a877, #1fe3a2);
+                padding: 20px; text-align: center; color: #fff;
+                position: relative;
+            ">
+                <div style="font-size: 40px; margin-bottom: 4px;">✅</div>
+                <h3 style="margin: 0; font-size: 18px; font-weight: 700;">
+                    Aprovar Saque
+                </h3>
+            </div>
+
+            <!-- Body -->
+            <div style="padding: 20px;">
+                <!-- Usuário + Banco (linha única) -->
+                <div style="
+                    background: #1a2138;
+                    border-radius: 10px;
+                    padding: 12px 14px;
+                    margin-bottom: 12px;
+                ">
+                    <div style="display: flex; justify-content: space-between; padding: 4px 0; font-size: 13px;">
+                        <span style="color: #6b7f94;">👤 Usuário</span>
+                        <span style="color: #fff; font-weight: 600;">${
+                          withdrawal.user_name || "-"
+                        }</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 4px 0; font-size: 13px;">
+                        <span style="color: #6b7f94;">📱 Telefone</span>
+                        <span style="color: #fff; font-weight: 600;">${
+                          withdrawal.phone_number || "-"
+                        }</span>
+                    </div>
+                </div>
+
+                <!-- Conta (compacto) -->
+                <div style="
+                    background: linear-gradient(135deg, rgba(19,168,119,0.1), rgba(31,227,162,0.05));
+                    border: 1px solid rgba(19,168,119,0.3);
+                    border-radius: 10px;
+                    padding: 12px 14px;
+                    margin-bottom: 12px;
+                ">
+                    <div style="font-size: 10px; color: #13a877; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; margin-bottom: 6px;">
+                        🏦 Conta para Transferência
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 3px 0; font-size: 13px;">
+                        <span style="color: #6b7f94;">Banco</span>
+                        <span style="color: #13a877; font-weight: 700;">${getBankName(
+                          withdrawal.bank_name || withdrawal.bank_code
+                        )}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 3px 0; font-size: 13px;">
+                        <span style="color: #6b7f94;">Conta</span>
+                        <span style="color: #fff; font-weight: 700; font-family: monospace; letter-spacing: 1px;">${
+                          withdrawal.bank_account ||
+                          withdrawal.account_number ||
+                          "-"
+                        }</span>
+                    </div>
+                </div>
+
+                <!-- Valores (linha única) -->
+                <div style="
+                    background: #1a2138;
+                    border-radius: 10px;
+                    padding: 12px 14px;
+                    margin-bottom: 16px;
+                ">
+                    <div style="display: flex; justify-content: space-between; padding: 3px 0; font-size: 12px;">
+                        <span style="color: #6b7f94;">Valor</span>
+                        <span style="color: #fff;">MZN ${formatNumber(
+                          withdrawal.amount
+                        )}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 3px 0; font-size: 12px;">
+                        <span style="color: #6b7f94;">Taxa (10%)</span>
+                        <span style="color: #ff9800;">MZN ${formatNumber(
+                          withdrawal.fee
+                        )}</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0 0; margin-top: 4px; border-top: 1px solid #2a3350;">
+                        <span style="color: #fff; font-weight: 700; font-size: 13px;">Total</span>
+                        <span style="color: #13a877; font-weight: 700; font-size: 18px;">MZN ${formatNumber(
+                          withdrawal.total
+                        )}</span>
+                    </div>
+                </div>
+
+                <!-- Botões -->
+                <div style="display: flex; gap: 8px;">
+                    <button onclick="closeApproveModal()" style="
+                        flex: 1; padding: 12px;
+                        background: #1f2740;
+                        border: 1px solid #2a3350;
+                        color: #b0b8c4; border-radius: 10px;
+                        font-size: 13px; font-weight: 600;
+                        cursor: pointer; font-family: inherit;
+                    ">Cancelar</button>
+                    <button onclick="confirmApprove('${withdrawal.id}')" style="
+                        flex: 2; padding: 12px;
+                        background: linear-gradient(135deg, #13a877, #1fe3a2);
+                        color: #fff; border: none; border-radius: 10px;
+                        font-size: 14px; font-weight: 700;
+                        cursor: pointer; font-family: inherit;
+                        box-shadow: 0 4px 12px rgba(19,168,119,0.3);
+                    ">✅ Confirmar</button>
+                </div>
+            </div>
+        </div>
+    `;
+
+        document.body.appendChild(overlay);
+
+        overlay.addEventListener("click", (e) => {
+          if (e.target === overlay) closeApproveModal();
+        });
+      }
+      function closeApproveModal() {
+        const modal = document.getElementById("approveModal");
+        if (modal) modal.remove();
+      }
+
+      async function confirmApprove(id) {
+        const btn = event.target;
+        btn.disabled = true;
+        btn.innerHTML = "⏳ A processar...";
+
+        try {
+          const response = await fetch(
+            `${API_BASE}/admin/withdrawals/process`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "include",
+              body: JSON.stringify({
+                withdrawal_id: id,
+                action: "approve",
+              }),
+            }
+          );
+
+          const text = await response.text();
+          let data;
+
+          try {
+            data = JSON.parse(text);
+          } catch (e) {
+            throw new Error("Erro ao processar resposta");
+          }
+
+          if (!response.ok || !data.ok) {
+            throw new Error(data.error || "Erro ao aprovar");
+          }
+
+          // Fechar modal
+          closeApproveModal();
+
+          // Toast de sucesso
+          showToast("✅ Saque aprovado com sucesso!", "success");
+
+          // Recarregar lista
+          await loadWithdrawals();
+        } catch (error) {
+          console.error("Erro:", error);
+          showToast(`❌ ${error.message}`, "error");
+          btn.disabled = false;
+          btn.innerHTML = "✅ Aprovar Saque";
+        }
+      }
+
+      // ============================================
+      // REJEITAR
+      // ============================================
+
+      function openRejectModal(id) {
+        const withdrawal = allWithdrawals.find((w) => w.id === id);
+        if (!withdrawal) return;
+
+        // Motivos pré-definidos profissionais
+        const rejectionReasons = [
+          {
+            icon: "🏦",
+            title: "Dados bancários incorretos",
+            text: "Os dados bancários fornecidos estão incorretos ou incompletos. Por favor, verifique o número da conta e o nome do titular e volte a submeter o pedido de levantamento.",
+          },
+          {
+            icon: "👤",
+            title: "Conta não corresponde ao titular",
+            text: "A conta bancária indicada não corresponde ao titular da conta Luminary. Por motivos de segurança, apenas são permitidos levantamentos para contas cujo titular seja o próprio usuário registado.",
+          },
+          {
+            icon: "📱",
+            title: "Número M-Pesa/e-Mola inválido",
+            text: "O número de telefone associado à conta M-Pesa/e-Mola é inválido ou não está ativo. Por favor, verifique se o número está correto e ativo e volte a submeter o pedido.",
+          },
+          {
+            icon: "💳",
+            title: "Saldo insuficiente no momento",
+            text: "O seu saldo é insuficiente para cobrir o valor do levantamento mais a taxa aplicável. Por favor, verifique o seu saldo disponível e ajuste o valor do pedido.",
+          },
+          {
+            icon: "⚠️",
+            title: "Atividade suspeita detetada",
+            text: "Detetámos atividade invulgar na sua conta. Por motivos de segurança, o seu pedido foi rejeitado temporariamente. Contacte o suporte para mais informações.",
+          },
+          {
+            icon: "🔒",
+            title: "Conta temporariamente suspensa",
+            text: "A sua conta encontra-se temporariamente suspensa para verificação. Não é possível processar levantamentos neste momento. Contacte o suporte para regularizar a situação.",
+          },
+          {
+            icon: "📋",
+            title: "Documentação pendente",
+            text: "É necessário completar a verificação de identidade antes de processar levantamentos. Por favor, envie os documentos solicitados para o suporte.",
+          },
+          {
+            icon: "⏰",
+            title: "Fora do horário de processamento",
+            text: "Os levantamentos são processados apenas em horário laboral (Segunda a Sexta, 08:00 - 17:00). O seu pedido será processado no próximo dia útil.",
+          },
+          {
+            icon: "💰",
+            title: "Limite diário excedido",
+            text: "Atingiu o limite diário de levantamento permitido. Por favor, aguarde 24 horas ou contacte o suporte para aumentar o seu limite.",
+          },
+          {
+            icon: "🔍",
+            title: "Verificação de segurança em curso",
+            text: "O seu pedido está em processo de verificação de segurança. Por favor, aguarde até 24 horas. Se necessário, contacte o suporte.",
+          },
+          {
+            icon: "✏️",
+            title: "Outro motivo",
+            text: "",
+          },
+        ];
+
+        const overlay = document.createElement("div");
+        overlay.id = "rejectModalCustom";
+        overlay.style.cssText = `
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.75);
+        backdrop-filter: blur(8px);
+        display: flex; align-items: center; justify-content: center;
+        z-index: 5000; padding: 16px;
+        animation: fadeIn 0.2s ease;
+    `;
+
+        overlay.innerHTML = `
+        <div style="
+            background: #151b2e;
+            border: 1px solid #2a3350;
+            border-radius: 20px;
+            max-width: 520px; width: 100%;
+            max-height: 90vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: slideUp 0.25s ease;
+            box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+        ">
+            <!-- Header -->
+            <div style="
+                background: linear-gradient(135deg, #e53935, #ff6f60);
+                padding: 20px; text-align: center; color: #fff;
+                flex-shrink: 0;
+            ">
+                <div style="font-size: 40px; margin-bottom: 4px;">❌</div>
+                <h3 style="margin: 0; font-size: 18px; font-weight: 700;">
+                    Rejeitar Saque
+                </h3>
+                <p style="margin: 6px 0 0; opacity: 0.9; font-size: 12px;">
+                    Selecione ou escreva o motivo da rejeição
+                </p>
+            </div>
+
+            <!-- Info do pedido -->
+            <div style="
+                padding: 14px 20px;
+                background: #1a2138;
+                border-bottom: 1px solid #2a3350;
+                flex-shrink: 0;
+            ">
+                <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
+                    <span style="color: #6b7f94;">👤 ${
+                      withdrawal.user_name || "-"
+                    }</span>
+                    <span style="color: #ff6f60; font-weight: 700;">MZN ${formatNumber(
+                      withdrawal.total || withdrawal.amount
+                    )}</span>
+                </div>
+                <div style="font-size: 11px; color: #6b7f94;">
+                    🏦 ${getBankName(
+                      withdrawal.bank_name || withdrawal.bank_code
+                    )} • ${
+          withdrawal.bank_account || withdrawal.account_number || "-"
+        }
+                </div>
+            </div>
+
+            <!-- Motivos (scroll) -->
+            <div style="
+                padding: 16px 20px;
+                overflow-y: auto;
+                flex: 1;
+                min-height: 0;
+            ">
+                <div style="
+                    font-size: 11px; color: #6b7f94;
+                    text-transform: uppercase; letter-spacing: 0.5px;
+                    font-weight: 700; margin-bottom: 10px;
+                ">
+                    📋 Motivos frequentes
+                </div>
+
+                <div id="reasonsList" style="display: grid; gap: 8px; margin-bottom: 16px;">
+                    ${rejectionReasons
+                      .map(
+                        (r, i) => `
+                        <div class="reason-item" data-index="${i}" onclick="selectReason(${i}, '${r.title.replace(
+                          /'/g,
+                          "\\'"
+                        )}', \`${r.text
+                          .replace(/`/g, "\\`")
+                          .replace(/\\/g, "\\\\")}\`)" style="
+                            background: #1a2138;
+                            border: 2px solid #2a3350;
+                            border-radius: 12px;
+                            padding: 12px 14px;
+                            cursor: pointer;
+                            transition: all 0.2s;
+                            display: flex;
+                            align-items: flex-start;
+                            gap: 12px;
+                        ">
+                            <div style="font-size: 20px; flex-shrink: 0;">${
+                              r.icon
+                            }</div>
+                            <div style="flex: 1; min-width: 0;">
+                                <div style="color: #fff; font-weight: 600; font-size: 13px; margin-bottom: 3px;">
+                                    ${r.title}
+                                </div>
+                                ${
+                                  r.text
+                                    ? `<div style="color: #6b7f94; font-size: 11px; line-height: 1.5;">${r.text.substring(
+                                        0,
+                                        80
+                                      )}...</div>`
+                                    : ""
+                                }
+                            </div>
+                            <div class="check-icon" style="
+                                width: 20px; height: 20px;
+                                border: 2px solid #2a3350;
+                                border-radius: 50%;
+                                flex-shrink: 0;
+                                display: flex; align-items: center; justify-content: center;
+                                font-size: 12px;
+                                color: transparent;
+                                transition: all 0.2s;
+                            ">✓</div>
+                        </div>
+                    `
+                      )
+                      .join("")}
+                </div>
+
+                <!-- Motivo personalizado -->
+                <div style="
+                    font-size: 11px; color: #6b7f94;
+                    text-transform: uppercase; letter-spacing: 0.5px;
+                    font-weight: 700; margin-bottom: 8px;
+                ">
+                    ✏️ Motivo (editável)
+                </div>
+                <textarea id="rejectReasonCustom" rows="4" placeholder="O motivo selecionado aparecerá aqui. Pode editar ou escrever um personalizado..." style="
+                    width: 100%; padding: 12px 14px;
+                    background: #0a0e1a;
+                    border: 2px solid #2a3350;
+                    border-radius: 12px;
+                    color: #fff; font-size: 13px;
+                    outline: none; font-family: inherit;
+                    resize: vertical;
+                    line-height: 1.6;
+                    min-height: 100px;
+                " onfocus="this.style.borderColor='#e53935'" onblur="this.style.borderColor='#2a3350'"></textarea>
+            </div>
+
+            <!-- Botões -->
+            <div style="
+                padding: 16px 20px;
+                border-top: 1px solid #2a3350;
+                display: flex; gap: 10px;
+                flex-shrink: 0;
+                background: #151b2e;
+            ">
+                <button onclick="closeRejectModalCustom()" style="
+                    flex: 1; padding: 12px;
+                    background: #1f2740;
+                    border: 1px solid #2a3350;
+                    color: #b0b8c4; border-radius: 10px;
+                    font-size: 13px; font-weight: 600;
+                    cursor: pointer; font-family: inherit;
+                ">Cancelar</button>
+                <button id="confirmRejectBtn" onclick="confirmRejectCustom('${
+                  withdrawal.id
+                }')" disabled style="
+                    flex: 2; padding: 12px;
+                    background: linear-gradient(135deg, #e53935, #ff6f60);
+                    color: #fff; border: none; border-radius: 10px;
+                    font-size: 14px; font-weight: 700;
+                    cursor: not-allowed; font-family: inherit;
+                    box-shadow: 0 4px 12px rgba(229,57,53,0.3);
+                    opacity: 0.5;
+                ">❌ Confirmar Rejeição</button>
+            </div>
+        </div>
+    `;
+
+        document.body.appendChild(overlay);
+
+        overlay.addEventListener("click", (e) => {
+          if (e.target === overlay) closeRejectModalCustom();
+        });
+
+        // Adicionar estilo de hover nos motivos
+        document.querySelectorAll(".reason-item").forEach((item) => {
+          item.addEventListener("mouseenter", function () {
+            if (!this.classList.contains("selected")) {
+              this.style.borderColor = "#e53935";
+              this.style.background = "#1f2740";
+            }
+          });
+          item.addEventListener("mouseleave", function () {
+            if (!this.classList.contains("selected")) {
+              this.style.borderColor = "#2a3350";
+              this.style.background = "#1a2138";
+            }
+          });
+        });
+      }
+
+      // ============================================
+      // SELECIONAR MOTIVO
+      // ============================================
+
+      function selectReason(index, title, text) {
+        // Remover seleção de todos
+        document.querySelectorAll(".reason-item").forEach((item) => {
+          item.classList.remove("selected");
+          item.style.borderColor = "#2a3350";
+          item.style.background = "#1a2138";
+          const check = item.querySelector(".check-icon");
+          check.style.borderColor = "#2a3350";
+          check.style.background = "transparent";
+          check.style.color = "transparent";
+        });
+
+        // Marcar o selecionado
+        const selected = document.querySelector(
+          `.reason-item[data-index="${index}"]`
+        );
+        if (selected) {
+          selected.classList.add("selected");
+          selected.style.borderColor = "#e53935";
+          selected.style.background = "rgba(229, 57, 53, 0.1)";
+          const check = selected.querySelector(".check-icon");
+          check.style.borderColor = "#e53935";
+          check.style.background = "#e53935";
+          check.style.color = "#fff";
+        }
+
+        // Preencher textarea
+        const textarea = document.getElementById("rejectReasonCustom");
+        if (title === "Outro motivo") {
+          textarea.value = "";
+          textarea.placeholder =
+            "Escreva o motivo personalizado da rejeição...";
+          textarea.focus();
+        } else {
+          textarea.value = text;
+        }
+
+        // Habilitar botão
+        updateConfirmButton();
+      }
+
+      // ============================================
+      // ATUALIZAR ESTADO DO BOTÃO
+      // ============================================
+
+      function updateConfirmButton() {
+        const textarea = document.getElementById("rejectReasonCustom");
+        const btn = document.getElementById("confirmRejectBtn");
+
+        if (!btn || !textarea) return;
+
+        if (textarea.value.trim().length > 0) {
+          btn.disabled = false;
+          btn.style.cursor = "pointer";
+          btn.style.opacity = "1";
+        } else {
+          btn.disabled = true;
+          btn.style.cursor = "not-allowed";
+          btn.style.opacity = "0.5";
+        }
+      }
+
+      // Detectar alteração no textarea
+      document.addEventListener("input", function (e) {
+        if (e.target && e.target.id === "rejectReasonCustom") {
+          updateConfirmButton();
+        }
+      });
+
+      // ============================================
+      // CONFIRMAR REJEIÇÃO
+      // ============================================
+
+      async function confirmRejectCustom(id) {
+        const reason = document
+          .getElementById("rejectReasonCustom")
+          .value.trim();
+
+        if (!reason) {
+          showToast("❌ Informe o motivo da rejeição", "error");
+          return;
+        }
+
+        const btn = document.getElementById("confirmRejectBtn");
+        btn.disabled = true;
+        btn.innerHTML = "⏳ A processar...";
+
+        try {
+          const response = await fetch(
+            `${API_BASE}/admin/withdrawals/process`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "include",
+              body: JSON.stringify({
+                withdrawal_id: id,
+                action: "reject",
+                reason: reason,
+              }),
+            }
+          );
+
+          const text = await response.text();
+          let data;
+
+          try {
+            data = JSON.parse(text);
+          } catch (e) {
+            throw new Error("Erro ao processar resposta");
+          }
+
+          if (!response.ok || !data.ok) {
+            throw new Error(data.error || "Erro ao rejeitar");
+          }
+
+          closeRejectModalCustom();
+          showToast("❌ Saque rejeitado com sucesso", "success");
+          await loadWithdrawals();
+        } catch (error) {
+          console.error("Erro:", error);
+          showToast(`❌ ${error.message}`, "error");
+          btn.disabled = false;
+          btn.innerHTML = "❌ Confirmar Rejeição";
+        }
+      }
+
+      // ============================================
+      // FECHAR MODAL
+      // ============================================
+
+      function closeRejectModalCustom() {
+        const modal = document.getElementById("rejectModalCustom");
+        if (modal) modal.remove();
+      }
+
+      // ============================================
+      // DETALHES
+      // ============================================
+
+      function openDetails(id) {
+        const w = allWithdrawals.find((x) => x.id === id);
+        if (!w) return;
+
+        document.getElementById("modalTitle").textContent = "Detalhes do Saque";
+
+        document.getElementById("detailsBody").innerHTML = `
+                <div class="detail-section">
+                    <h4>👤 Usuário</h4>
+                    <div class="detail-row">
+                        <span class="label">Nome:</span>
+                        <span class="value">${w.user_name || "-"}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Telefone:</span>
+                        <span class="value">${w.phone_number || "-"}</span>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h4>💰 Valores</h4>
+                    <div class="detail-row">
+                        <span class="label">Valor Solicitado:</span>
+                        <span class="value">MZN ${formatNumber(w.amount)}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Taxa:</span>
+                        <span class="value" style="color:#ff9800;">MZN ${formatNumber(
+                          w.fee || 0
+                        )}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Total Debitado:</span>
+                        <span class="value red">MZN ${formatNumber(
+                          w.total || w.amount
+                        )}</span>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h4>🏦 Conta Bancária</h4>
+                    <div class="detail-row">
+                        <span class="label">Titular:</span>
+                        <span class="value">${w.account_name || "-"}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Banco:</span>
+                        <span class="value">${
+                          w.bank_name || w.bank_code || "-"
+                        }</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Número:</span>
+                        <span class="value">${
+                          w.bank_account || w.account_number || "-"
+                        }</span>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h4>📋 Status</h4>
+                    <div class="detail-row">
+                        <span class="label">Status:</span>
+                        <span class="value"><span class="badge ${w.status.toLowerCase()}">${
+          w.status
+        }</span></span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Solicitado:</span>
+                        <span class="value">${formatDate(w.created_at)}</span>
+                    </div>
+                    ${
+                      w.processed_at
+                        ? `
+                    <div class="detail-row">
+                        <span class="label">Processado:</span>
+                        <span class="value">${formatDate(w.processed_at)}</span>
+                    </div>
+                    `
+                        : ""
+                    }
+                    ${
+                      w.rejection_reason
+                        ? `
+                    <div class="detail-row">
+                        <span class="label">Motivo da Rejeição:</span>
+                        <span class="value red">${w.rejection_reason}</span>
+                    </div>
+                    `
+                        : ""
+                    }
+                </div>
+            `;
+
+        document.getElementById("detailsFooter").innerHTML = `
+                <button class="btn btn-secondary" onclick="closeModal('detailsModal')">Fechar</button>
+            `;
+
+        document.getElementById("detailsModal").classList.add("show");
+      }
+
+      // ============================================
+      // UTILITÁRIOS
+      // ============================================
+
+      function formatNumber(n) {
+        if (!n && n !== 0) return "0.00";
+        return parseFloat(n).toLocaleString("pt-MZ", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      }
+
+      function formatDate(dateStr) {
+        if (!dateStr) return "-";
+        const date = new Date(dateStr);
+
+        // Verificar se a data é válida
+        if (isNaN(date.getTime())) return "-";
+
+        // Formato: 19/09/2026 14:35:22
+        const day = String(date.getDate()).padStart(2, "0");
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const year = date.getFullYear();
+        const hours = String(date.getHours()).padStart(2, "0");
+        const minutes = String(date.getMinutes()).padStart(2, "0");
+        const seconds = String(date.getSeconds()).padStart(2, "0");
+
+        return `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("show");
+      }
+
+      document.querySelectorAll(".modal-overlay").forEach((modal) => {
+        modal.addEventListener("click", function (e) {
+          if (e.target === this) this.classList.remove("show");
+        });
+      });
+
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("open");
+        document.getElementById("sidebarOverlay").classList.toggle("show");
+      }
+
+      async function logout() {
+        if (!confirm("Tem certeza que deseja sair?")) return;
+        try {
+          await fetch(`${API_BASE}/admin/auth/logout`, {
+            method: "POST",
+            credentials: "include",
+          });
+          window.location.href = "index.html";
+        } catch (e) {
+          window.location.href = "index.html";
+        }
+      }
+
+      function showToast(message, type = "") {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.className = "toast " + type;
+        toast.style.color = "#ffffff";
+        void toast.offsetWidth;
+        toast.classList.add("show");
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+
+      // Auto-refresh a cada 15 segundos
+      let autoRefreshInterval;
+
+      function startAutoRefresh() {
+        if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+        autoRefreshInterval = setInterval(() => {
+          console.log("🔄 Auto-refresh saques...");
+          loadWithdrawals();
+        }, 15000);
+      }
+
+      window.addEventListener("beforeunload", () => {
+        if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+      });
+
+      // ============================================
+      // TRADUZIR CÓDIGO DO BANCO (apenas M-Pesa e e-Mola)
+      // ============================================
+
+      function getBankName(code) {
+        const banks = {
+          MZ0001: "📱 M-Pesa",
+          MZ0002: "💳 e-Mola",
+        };
+        return banks[code] || code || "-";
+      }
+    </script>
+  </body>
+</html>

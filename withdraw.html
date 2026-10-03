@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var cfg = JSON.parse(localStorage.getItem('luminary-admin-config')) || { allowUserChoice: true, defaultTheme: 'white' };
+          var theme = cfg.defaultTheme || 'white';
+          if (cfg.allowUserChoice) {
+            var saved = localStorage.getItem('luminary-theme');
+            if (saved) theme = saved;
+          }
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#f5f8fc" />
+    <title>Luminary — Levantamento</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/dashboard.css" />
+    <link rel="stylesheet" href="assets/css/theme.css" />
+    <style>
+      .withdraw-container {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 0 16px 80px;
+      }
+
+      .balance-card-large {
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        border-radius: 20px;
+        padding: 22px;
+        margin-bottom: 20px;
+        color: #fff;
+        box-shadow: 0 8px 26px var(--accent-glow);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .balance-card-large .icn {
+        width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+        display: grid; place-items: center;
+        background: rgba(255,255,255,0.22);
+      }
+      .balance-card-large .label { font-size: 13px; opacity: 0.85; font-weight: 600; }
+      .balance-card-large .amount { font-size: 27px; font-weight: 700; margin-top: 2px; }
+
+      .amount-options {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .amount-option {
+        padding: 13px 8px;
+        text-align: center;
+        border: 1.5px solid var(--border);
+        border-radius: 13px;
+        background: var(--surface);
+        backdrop-filter: var(--blur);
+        -webkit-backdrop-filter: var(--blur);
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink);
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .amount-option.active {
+        border-color: var(--accent);
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        color: #fff;
+        box-shadow: 0 6px 16px var(--accent-glow);
+      }
+
+      .input-group { margin-bottom: 16px; }
+      .input-group label {
+        display: block; font-size: 13.5px; font-weight: 600; color: var(--ink); margin-bottom: 7px;
+      }
+      .input-group input {
+        width: 100%;
+        padding: 13px 16px;
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        font-size: 15px;
+        background: var(--bg);
+        color: var(--ink);
+        transition: all 0.2s;
+        outline: none;
+      }
+      .input-group input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px var(--accent-glow);
+      }
+      .input-group input::placeholder { color: var(--ink-faint); }
+
+      .bank-info {
+        border-radius: 14px;
+        padding: 15px 16px;
+        margin-bottom: 16px;
+        background: rgba(184, 134, 59, 0.08);
+        border-left: 3px solid var(--accent);
+      }
+      html[data-theme="liquid"] .bank-info { background: rgba(255,255,255,0.3); }
+      .bank-info .label {
+        font-size: 11px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.5px;
+        display: flex; align-items: center; gap: 5px;
+      }
+      .bank-info .value { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+
+      .fee-info {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        backdrop-filter: var(--blur);
+        -webkit-backdrop-filter: var(--blur);
+        border-radius: 14px;
+        padding: 15px 16px;
+        margin-bottom: 16px;
+      }
+      .fee-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; }
+      .fee-row.total { border-top: 2px solid var(--up); margin-top: 6px; padding-top: 12px; }
+      .fee-label { font-size: 13px; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
+      .fee-value { font-size: 14px; font-weight: 700; color: var(--ink); }
+      .fee-value.down { color: var(--down); }
+      .fee-value.up { color: var(--up); font-size: 18px; }
+
+      .confirm-btn {
+        width: 100%;
+        padding: 15px;
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.15s ease;
+        box-shadow: 0 6px 20px var(--accent-glow);
+        margin-top: 8px;
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+      }
+      .confirm-btn:active { transform: scale(0.97); }
+      .confirm-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+      .instructions {
+        border-radius: 14px;
+        padding: 16px;
+        margin-top: 20px;
+        background: rgba(184, 134, 59, 0.08);
+        border-left: 3px solid var(--accent);
+      }
+      html[data-theme="liquid"] .instructions { background: rgba(255,255,255,0.3); }
+      .instructions h4 { font-size: 13.5px; color: var(--ink); margin: 0 0 10px; display: flex; align-items: center; gap: 7px; }
+      .instructions p {
+        font-size: 12.5px; color: var(--ink-soft); line-height: 1.6; margin: 0 0 7px;
+        display: flex; align-items: flex-start; gap: 7px;
+      }
+      .instructions p svg { flex-shrink: 0; margin-top: 1px; color: var(--accent); }
+      .instructions .highlight { color: var(--ink); font-weight: 700; }
+      .instructions .fine { font-size: 11.5px; color: var(--ink-faint); margin-top: 4px; }
+
+      .loading-spinner-btn {
+        display: inline-block; width: 16px; height: 16px;
+        border: 2px solid rgba(255,255,255,0.4); border-top-color: #fff;
+        border-radius: 50%; animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+
+      /* ---- modais próprios (confirmação + sucesso) — mesmo vidro/blur do resto do site ---- */
+      .wd-overlay {
+        position: fixed; inset: 0; background: rgba(10,10,14,0.45);
+        display: flex; align-items: center; justify-content: center;
+        opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 999; padding: 20px;
+      }
+      .wd-overlay.open { opacity: 1; pointer-events: auto; }
+      .wd-card {
+        width: 100%; max-width: 400px;
+        background: var(--surface-strong); border: 1px solid var(--border);
+        backdrop-filter: var(--blur-strong); -webkit-backdrop-filter: var(--blur-strong);
+        border-radius: 26px; overflow: hidden;
+        transform: scale(.92) translateY(10px); transition: transform .32s cubic-bezier(.34,1.56,.64,1);
+        color: var(--ink);
+      }
+      .wd-overlay.open .wd-card { transform: scale(1) translateY(0); }
+      .wd-head {
+        padding: 24px 22px 20px; text-align: center; color: #fff;
+      }
+      .wd-head.brand { background: linear-gradient(135deg, var(--accent-2), var(--accent)); }
+      .wd-head.success { background: linear-gradient(135deg, var(--up), #33c98a); }
+      .wd-head .wd-icon {
+        width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 10px;
+        background: rgba(255,255,255,0.22); display: grid; place-items: center;
+      }
+      .wd-head h3 { margin: 0; font-size: 17px; font-weight: 700; }
+      .wd-head p { margin: 6px 0 0; font-size: 12.5px; opacity: 0.92; }
+      .wd-body { padding: 22px; }
+      .wd-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--divider); font-size: 13.5px; }
+      .wd-line:last-of-type { border-bottom: none; }
+      .wd-line.total { border-top: 2px solid var(--up); margin-top: 4px; padding-top: 12px; font-size: 15px; }
+      .wd-line .l { color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
+      .wd-line .v { font-weight: 700; color: var(--ink); }
+      .wd-line .v.down { color: var(--down); }
+      .wd-line .v.up { color: var(--up); }
+      .wd-note {
+        border-radius: 12px; padding: 13px; margin-top: 16px; font-size: 12px;
+        line-height: 1.6; color: var(--ink-soft);
+        background: rgba(127,127,127,0.07);
+      }
+      html[data-theme="liquid"] .wd-note { background: rgba(255,255,255,0.3); }
+      .wd-note strong { color: var(--ink); }
+      .wd-steps { font-size: 12.5px; color: var(--ink-soft); line-height: 1.9; }
+      .wd-steps div { display: flex; align-items: center; gap: 7px; }
+      .wd-steps svg { color: var(--up); flex-shrink: 0; }
+      .wd-actions { display: flex; gap: 10px; margin-top: 20px; }
+      .wd-btn {
+        border: none; border-radius: 999px; font-size: 14px; font-weight: 700;
+        padding: 13px; cursor: pointer; transition: transform .15s ease; font-family: inherit;
+      }
+      .wd-btn:active { transform: scale(0.96); }
+      .wd-btn.ghost { flex: 1; background: rgba(127,127,127,0.12); color: var(--ink); }
+      .wd-btn.primary { flex: 2; background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; }
+      .wd-btn.full { width: 100%; margin-bottom: 8px; background: linear-gradient(135deg, var(--up), #33c98a); color: #fff; display: flex; align-items: center; justify-content: center; gap: 7px; }
+      .wd-btn.subtle { width: 100%; background: rgba(127,127,127,0.1); color: var(--ink-soft); }
+    </style>
+  </head>
+  <body>
+    <div class="withdraw-container">
+      <div class="page-header an">
+        <button class="icon-btn" onclick="window.location.href='dashboard.html'" title="Voltar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+        </button>
+        <h1>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"></line><line x1="6" y1="18" x2="6" y2="11"></line><line x1="10" y1="18" x2="10" y2="11"></line><line x1="14" y1="18" x2="14" y2="11"></line><line x1="18" y1="18" x2="18" y2="11"></line><polygon points="12 2 21 7 3 7 12 2"></polygon></svg>
+          Levantamento
+        </h1>
+      </div>
+
+      <div class="balance-card-large an" style="animation-delay:.04s">
+        <div class="icn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
+        </div>
+        <div>
+          <div class="label">Saldo Disponível</div>
+          <div class="amount" id="balanceDisplay">MZN 0.00</div>
+        </div>
+      </div>
+
+      <div class="amount-options an" id="amountOptions" style="animation-delay:.08s">
+        <div class="amount-option" data-value="100">100</div>
+        <div class="amount-option active" data-value="200">200</div>
+        <div class="amount-option" data-value="500">500</div>
+        <div class="amount-option" data-value="1000">1000</div>
+        <div class="amount-option" data-value="2000">2000</div>
+        <div class="amount-option" data-value="5000">5000</div>
+      </div>
+
+      <div class="input-group an" style="animation-delay:.1s">
+        <label for="amountInput">Valor do levantamento (MZN)</label>
+        <input
+          type="number"
+          id="amountInput"
+          placeholder="Digite o valor"
+          min="1"
+          step="1"
+        />
+      </div>
+
+      <div class="fee-info an" style="animation-delay:.12s">
+        <div class="fee-row">
+          <span class="fee-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
+            Valor solicitado
+          </span>
+          <span class="fee-value" id="requestedDisplay">MZN 0.00</span>
+        </div>
+        <div class="fee-row">
+          <span class="fee-label">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+            Taxa de levantamento (10%)
+          </span>
+          <span class="fee-value down" id="feeDisplay">- MZN 0.00</span>
+        </div>
+        <div class="fee-row total">
+          <span class="fee-label" style="font-weight: 700; color: var(--ink)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l3 3 5-6"></path></svg>
+            Vais receber
+          </span>
+          <span class="fee-value up" id="receivedDisplay">MZN 0.00</span>
+        </div>
+      </div>
+
+      <div class="bank-info an" style="animation-delay:.14s">
+        <div class="label">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"></line><line x1="6" y1="18" x2="6" y2="11"></line><line x1="10" y1="18" x2="10" y2="11"></line><line x1="14" y1="18" x2="14" y2="11"></line><line x1="18" y1="18" x2="18" y2="11"></line><polygon points="12 2 21 7 3 7 12 2"></polygon></svg>
+          Titular da conta
+        </div>
+        <div class="value" id="accountName">Carregando...</div>
+        <div class="label" style="margin-top: 10px">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"></line><line x1="4" y1="15" x2="20" y2="15"></line><line x1="10" y1="3" x2="8" y2="21"></line><line x1="16" y1="3" x2="14" y2="21"></line></svg>
+          Número da conta
+        </div>
+        <div class="value" id="accountNumber">Carregando...</div>
+      </div>
+
+      <button class="confirm-btn an" id="confirmBtn" style="animation-delay:.16s">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"></line><line x1="6" y1="18" x2="6" y2="11"></line><line x1="10" y1="18" x2="10" y2="11"></line><line x1="14" y1="18" x2="14" y2="11"></line><line x1="18" y1="18" x2="18" y2="11"></line><polygon points="12 2 21 7 3 7 12 2"></polygon></svg>
+        Confirmar Levantamento
+      </button>
+
+      <div class="instructions an" style="animation-delay:.2s">
+        <h4>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect></svg>
+          Informações importantes
+        </h4>
+        <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg><span><span class="highlight">Valor mínimo:</span> 100 MZN</span></p>
+        <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg><span><span class="highlight">Taxa:</span> 10% sobre o valor solicitado</span></p>
+        <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span><span class="highlight">Prazo:</span> 5 minutos a 3 horas</span></p>
+        <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span><span class="highlight">Segurança:</span> Use apenas canais oficiais</span></p>
+        <p class="fine"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg><span>Em caso de atraso, contacte o suporte</span></p>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script>
+      // ============================================
+      // LEVANTAMENTO - TAXA DEDUZIDA
+      // ============================================
+
+      let currentBalance = 0;
+      let selectedAmount = 200;
+      const WITHDRAW_FEE_PERCENT = 10; // 10%
+
+      const ICN = {
+        bank: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"></line><line x1="6" y1="18" x2="6" y2="11"></line><line x1="10" y1="18" x2="10" y2="11"></line><line x1="14" y1="18" x2="14" y2="11"></line><line x1="18" y1="18" x2="18" y2="11"></line><polygon points="12 2 21 7 3 7 12 2"></polygon></svg>',
+        bankSm: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"></line><line x1="6" y1="18" x2="6" y2="11"></line><line x1="10" y1="18" x2="10" y2="11"></line><line x1="14" y1="18" x2="14" y2="11"></line><line x1="18" y1="18" x2="18" y2="11"></line><polygon points="12 2 21 7 3 7 12 2"></polygon></svg>',
+        clock: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+        check: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l3 3 5-6"></path></svg>',
+        clockSm: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>',
+        bell: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>',
+        list: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>'
+      };
+
+      document.addEventListener("DOMContentLoaded", async function () {
+        try {
+          const auth = await fetch(`${API_BASE}/auth/me`, {
+            credentials: "include",
+          });
+          if (!auth.ok) {
+            window.location.href = "index.html";
+            return;
+          }
+          const data = await auth.json();
+          if (!data.authenticated) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          await loadBalance();
+          await loadBankAccount();
+          setupEvents();
+          updateFee(selectedAmount);
+        } catch (error) {
+          console.error("Erro:", error);
+          window.location.href = "index.html";
+        }
+      });
+
+      async function loadBalance() {
+        try {
+          const response = await fetch(`${API_BASE}/wallet`, {
+            credentials: "include",
+          });
+          if (!response.ok) throw new Error("Erro ao carregar saldo");
+          const data = await response.json();
+          if (data.ok && data.wallet) {
+            currentBalance = parseFloat(data.wallet.balance) || 0;
+            document.getElementById(
+              "balanceDisplay"
+            ).textContent = `MZN ${currentBalance.toFixed(2)}`;
+          }
+        } catch (error) {
+          console.error("Erro ao carregar saldo:", error);
+        }
+      }
+
+      async function loadBankAccount() {
+        try {
+          const response = await fetch(`${API_BASE}/user/account`, {
+            credentials: "include",
+          });
+          if (response.ok) {
+            const data = await response.json();
+            if (data.ok && data.account) {
+              document.getElementById("accountName").textContent =
+                data.account.account_name;
+              document.getElementById("accountNumber").textContent =
+                data.account.account_number;
+              return;
+            }
+          }
+
+          const authResponse = await fetch(`${API_BASE}/auth/me`, {
+            credentials: "include",
+          });
+          if (authResponse.ok) {
+            const authData = await authResponse.json();
+            if (authData.ok && authData.user) {
+              document.getElementById("accountName").textContent =
+                authData.user.name || "Não definido";
+              document.getElementById("accountNumber").textContent =
+                authData.user.phone_number || "Não definido";
+            }
+          }
+        } catch (error) {
+          console.error("Erro ao carregar dados bancários:", error);
+          document.getElementById("accountName").textContent = "Não definido";
+          document.getElementById("accountNumber").textContent = "Não definido";
+        }
+      }
+
+      function setupEvents() {
+        const options = document.querySelectorAll(".amount-option");
+        const amountInput = document.getElementById("amountInput");
+
+        options.forEach((opt) => {
+          opt.addEventListener("click", function () {
+            options.forEach((o) => o.classList.remove("active"));
+            this.classList.add("active");
+            selectedAmount = parseInt(this.dataset.value);
+            amountInput.value = selectedAmount;
+            updateFee(selectedAmount);
+          });
+        });
+
+        amountInput.addEventListener("input", function () {
+          const val = parseFloat(this.value) || 0;
+          options.forEach((o) => {
+            o.classList.remove("active");
+            if (parseInt(o.dataset.value) === val) {
+              o.classList.add("active");
+            }
+          });
+          selectedAmount = val;
+          updateFee(val);
+        });
+
+        document
+          .getElementById("confirmBtn")
+          .addEventListener("click", doWithdraw);
+      }
+
+      function updateFee(amount) {
+        amount = parseFloat(amount) || 0;
+        const fee = amount * (WITHDRAW_FEE_PERCENT / 100);
+        const amountReceived = amount - fee;
+
+        document.getElementById("requestedDisplay").textContent = `MZN ${amount.toFixed(2)}`;
+        document.getElementById("feeDisplay").textContent = `- MZN ${fee.toFixed(2)}`;
+        document.getElementById("receivedDisplay").textContent = `MZN ${amountReceived.toFixed(2)}`;
+      }
+
+      async function doWithdraw() {
+        const amount =
+          selectedAmount ||
+          parseFloat(document.getElementById("amountInput").value) ||
+          0;
+
+        if (!amount || amount < 100) {
+          showToast("Valor mínimo de levantamento: 100 MZN", "error");
+          return;
+        }
+
+        if (amount > currentBalance) {
+          showToast(`Saldo insuficiente! Saldo: MZN ${currentBalance.toFixed(2)}`, "error");
+          return;
+        }
+
+        const fee = amount * (WITHDRAW_FEE_PERCENT / 100);
+        const amountReceived = amount - fee;
+
+        openConfirmModal(amount, fee, amountReceived);
+      }
+
+      // ============================================
+      // MODAL DE CONFIRMAÇÃO (popup próprio, mesmo vidro do resto do site)
+      // ============================================
+
+      function openConfirmModal(amount, fee, amountReceived) {
+        const overlay = document.createElement("div");
+        overlay.className = "wd-overlay";
+        overlay.id = "confirmModal";
+
+        overlay.innerHTML = `
+          <div class="wd-card">
+            <div class="wd-head brand">
+              <div class="wd-icon">${ICN.bank}</div>
+              <h3>Confirmar Levantamento</h3>
+            </div>
+            <div class="wd-body">
+              <div class="wd-line">
+                <span class="l">${ICN.check} Valor solicitado</span>
+                <span class="v">MZN ${amount.toFixed(2)}</span>
+              </div>
+              <div class="wd-line">
+                <span class="l">Taxa (${WITHDRAW_FEE_PERCENT}%)</span>
+                <span class="v down">- MZN ${fee.toFixed(2)}</span>
+              </div>
+              <div class="wd-line total">
+                <span class="l" style="color:var(--ink); font-weight:700;">Vais receber</span>
+                <span class="v up">MZN ${amountReceived.toFixed(2)}</span>
+              </div>
+              <div class="wd-note">
+                O valor total de <strong>MZN ${amount.toFixed(2)}</strong> será debitado da tua carteira.<br>
+                A taxa de <strong>MZN ${fee.toFixed(2)}</strong> é cobrada pela plataforma.<br>
+                Vais receber <strong>MZN ${amountReceived.toFixed(2)}</strong> na tua conta.
+              </div>
+              <div class="wd-actions">
+                <button class="wd-btn ghost" onclick="closeConfirmModal()">Cancelar</button>
+                <button class="wd-btn primary" onclick="confirmWithdraw(${amount})">Confirmar</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        document.body.appendChild(overlay);
+        requestAnimationFrame(() => overlay.classList.add("open"));
+
+        overlay.addEventListener("click", function (e) {
+          if (e.target === this) closeConfirmModal();
+        });
+      }
+
+      function closeConfirmModal() {
+        const modal = document.getElementById("confirmModal");
+        if (modal) {
+          modal.classList.remove("open");
+          setTimeout(() => modal.remove(), 300);
+        }
+      }
+
+      async function confirmWithdraw(amount) {
+        closeConfirmModal();
+
+        const btn = document.getElementById("confirmBtn");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="loading-spinner-btn"></span> A enviar pedido...';
+
+        try {
+          const response = await fetch(`${API_BASE}/wallet/withdraw`, {
+            method: "POST",
+            credentials: "include",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ amount }),
+          });
+
+          const text = await response.text();
+          let data;
+
+          try {
+            data = JSON.parse(text);
+          } catch (parseError) {
+            console.error("Resposta não é JSON:", text);
+            throw new Error("Erro ao processar resposta do servidor");
+          }
+
+          if (!response.ok || !data.ok) {
+            throw new Error(data.error || "Erro ao processar levantamento");
+          }
+
+          showSuccessModal(data.withdrawal);
+        } catch (error) {
+          console.error("Erro no levantamento:", error);
+          showToast(`${error.message}`, "error");
+          btn.disabled = false;
+          btn.innerHTML = ICN.bankSm + ' Confirmar Levantamento';
+        }
+      }
+
+      // ============================================
+      // MODAL DE SUCESSO
+      // ============================================
+
+      function showSuccessModal(withdrawal) {
+        const amount = parseFloat(withdrawal.amount) || 0;
+        const fee = parseFloat(withdrawal.fee) || 0;
+        const amountReceived = amount - fee;
+
+        const overlay = document.createElement("div");
+        overlay.className = "wd-overlay";
+
+        overlay.innerHTML = `
+          <div class="wd-card">
+            <div class="wd-head success">
+              <div class="wd-icon">${ICN.clock}</div>
+              <h3>Pedido Enviado!</h3>
+              <p>Aguarde até 10 minutos para a confirmação</p>
+            </div>
+            <div class="wd-body">
+              <div class="wd-line">
+                <span class="l">Valor solicitado</span>
+                <span class="v">MZN ${amount.toFixed(2)}</span>
+              </div>
+              <div class="wd-line">
+                <span class="l">Taxa (${WITHDRAW_FEE_PERCENT}%)</span>
+                <span class="v down">- MZN ${fee.toFixed(2)}</span>
+              </div>
+              <div class="wd-line total">
+                <span class="l" style="color:var(--ink); font-weight:700;">Vais receber</span>
+                <span class="v up">MZN ${amountReceived.toFixed(2)}</span>
+              </div>
+
+              <div class="wd-note" style="margin-top:16px;">
+                <strong style="display:block; margin-bottom:8px; color:var(--up);">O que acontece agora?</strong>
+                <div class="wd-steps">
+                  <div>${ICN.check} Pedido recebido pelo sistema</div>
+                  <div>${ICN.clockSm} Aguarde <strong>até 10 minutos</strong> para aprovação</div>
+                  <div>${ICN.bell} Serás notificado no perfil</div>
+                  <div>${ICN.list} Acompanha em <strong>"Meus Saques"</strong></div>
+                </div>
+              </div>
+
+              <button class="wd-btn full" style="margin-top:18px;" onclick="window.location.href='my-withdrawals.html'">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                Ver Meus Saques
+              </button>
+              <button class="wd-btn subtle" onclick="window.location.href='dashboard.html'">Voltar ao Início</button>
+            </div>
+          </div>
+        `;
+
+        document.body.appendChild(overlay);
+        requestAnimationFrame(() => overlay.classList.add("open"));
+      }
+
+      // ============================================
+      // TOAST
+      // ============================================
+
+      function showToast(message, type = "") {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.className = "toast " + type;
+        void toast.offsetWidth;
+        toast.classList.add("show");
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

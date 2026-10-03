@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="pt-MZ" data-theme="white">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f4f6f9" />
+<title>Luminary — Meus Investimentos</title>
+<link rel="stylesheet" href="assets/css/style.css" />
+<link rel="stylesheet" href="assets/css/dashboard.css" />
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --surface-strong: #ffffff;
+    --border: rgba(20, 22, 28, 0.07);
+    --shadow: 0 6px 20px rgba(20, 22, 28, 0.06);
+    --shadow-strong: 0 10px 26px rgba(20, 22, 28, 0.09);
+    --blur: none;
+    --blur-strong: none;
+    --ink: #14161c;
+    --ink-soft: #5b6270;
+    --ink-faint: #8c93a1;
+    --accent: #b8863b;
+    --accent-2: #d9a441;
+    --accent-glow: rgba(184, 134, 59, 0.28);
+    --up: #1f9d6b;
+    --down: #d1493f;
+    --info: #2b8fd6;
+    --divider: rgba(20, 22, 28, 0.08);
+    --radius-lg: 26px;
+    --radius-md: 18px;
+    --radius-sm: 12px;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  html[data-theme="dark"] {
+    --bg: #000000;
+    --surface: #1c1c1e;
+    --surface-strong: #242426;
+    --border: rgba(255, 255, 255, 0.08);
+    --shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    --shadow-strong: 0 10px 26px rgba(0, 0, 0, 0.6);
+    --blur: none;
+    --blur-strong: none;
+    --ink: #f2f2f7;
+    --ink-soft: #98989f;
+    --ink-faint: #6e6e73;
+    --accent: #e0ad5f;
+    --accent-2: #f0c47a;
+    --accent-glow: rgba(224, 173, 95, 0.3);
+    --up: #32d74b;
+    --down: #ff453a;
+    --info: #64b5f6;
+    --divider: rgba(255, 255, 255, 0.08);
+  }
+
+  html[data-theme="liquid"] {
+    --bg: #efe6f5;
+    --surface: rgba(255, 255, 255, 0.38);
+    --surface-strong: rgba(255, 255, 255, 0.52);
+    --border: rgba(255, 255, 255, 0.65);
+    --shadow: 0 10px 40px rgba(90, 40, 140, 0.22);
+    --shadow-strong: 0 16px 50px rgba(90, 40, 140, 0.3);
+    --blur: blur(30px) saturate(190%);
+    --blur-strong: blur(38px) saturate(200%);
+    --ink: #221a33;
+    --ink-soft: rgba(34, 26, 51, 0.68);
+    --ink-faint: rgba(34, 26, 51, 0.48);
+    --accent: #c9791f;
+    --accent-2: #ff9f4d;
+    --accent-glow: rgba(255, 159, 77, 0.45);
+    --up: #159463;
+    --down: #d43b3b;
+    --info: #4f7fd6;
+    --divider: rgba(34, 26, 51, 0.12);
+  }
+
+  html, body { height: 100%; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    min-height: 100%;
+    -webkit-font-smoothing: antialiased;
+    transition: background .6s ease, color .4s ease;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  html[data-theme="liquid"] body {
+    background: linear-gradient(120deg, #ffb37a, #ff7bd0, #7f8dff, #3fe8c4, #ffb37a);
+    background-size: 400% 400%;
+    animation: liquidShift 16s ease infinite;
+  }
+  @keyframes liquidShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+  .orb { position: fixed; border-radius: 50%; filter: blur(50px); opacity: 0; pointer-events: none; transition: opacity .6s ease; z-index: 0; }
+  html[data-theme="liquid"] .orb { opacity: 0.55; }
+  .orb1 { width: 260px; height: 260px; background: #ffe3a8; top: -60px; left: -60px; animation: floatA 13s ease-in-out infinite; }
+  .orb2 { width: 220px; height: 220px; background: #ff9fe0; bottom: 60px; right: -70px; animation: floatB 15s ease-in-out infinite; }
+  .orb3 { width: 180px; height: 180px; background: #9db8ff; bottom: -60px; left: 40%; animation: floatC 17s ease-in-out infinite; }
+  @keyframes floatA { 0%,100% { transform: translate(0,0); } 50% { transform: translate(30px, 40px); } }
+  @keyframes floatB { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-30px, -30px); } }
+  @keyframes floatC { 0%,100% { transform: translate(0,0); } 50% { transform: translate(20px, -35px); } }
+
+  .app { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 18px 18px 110px; min-height: 100%; }
+
+  .surface {
+    background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+    backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+    position: relative; overflow: hidden;
+    transition: background .6s ease, border-color .6s ease, box-shadow .6s ease, backdrop-filter .6s ease, transform .2s cubic-bezier(.34,1.56,.64,1);
+  }
+  .surface-strong {
+    background: var(--surface-strong); border: 1px solid var(--border); box-shadow: var(--shadow-strong);
+    backdrop-filter: var(--blur-strong); -webkit-backdrop-filter: var(--blur-strong);
+    transition: background .6s ease, border-color .6s ease, box-shadow .6s ease, backdrop-filter .6s ease;
+  }
+  html[data-theme="liquid"] .surface::before {
+    content: ""; position: absolute; inset: -60% -120%;
+    background: linear-gradient(100deg, transparent 35%, rgba(255,255,255,0.55) 50%, transparent 65%);
+    transform: translateX(-60%); animation: shimmer 6s ease-in-out infinite; pointer-events: none;
+  }
+  @keyframes shimmer { 0%, 40% { transform: translateX(-60%); } 60%, 100% { transform: translateX(60%); } }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  .an { animation: fadeUp .55s cubic-bezier(.22,.9,.32,1) both; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+  .page-header { display: flex; align-items: center; gap: 12px; padding: env(safe-area-inset-top, 0px) 0 0; margin-bottom: 20px; }
+  .back-btn {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+    border: none; color: var(--ink-soft); cursor: pointer; transition: transform .15s ease;
+  }
+  .back-btn:active { transform: scale(0.9); }
+  .page-header h1 { font-size: 18px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 9px; letter-spacing: -0.2px; }
+  .page-header h1 svg { color: var(--accent); }
+
+  .live-indicator { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; color: var(--up); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-left: auto; }
+  .live-dot { width: 6px; height: 6px; background: var(--up); border-radius: 50%; animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
+
+  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+  .stat-item { border-radius: var(--radius-md); padding: 16px; }
+  .stat-item .label { font-size: 10.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; margin-bottom: 7px; display: flex; align-items: center; gap: 5px; }
+  .stat-item .label svg { width: 12px; height: 12px; }
+  .stat-item .value { font-size: 19px; font-weight: 700; letter-spacing: -0.2px; }
+  .stat-item .value.green { color: var(--up); }
+  .stat-item .value.blue { color: var(--info); }
+
+  .investment-card { border-radius: var(--radius-lg); padding: 18px; margin-bottom: 14px; border-left: 3px solid var(--accent); transition: all 0.3s; }
+  .investment-card.completed-style { border-left-color: var(--up); }
+
+  .inv-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+  .inv-name { font-size: 15.5px; font-weight: 700; }
+  .inv-status { font-size: 10px; padding: 4px 11px; border-radius: 999px; font-weight: 700; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .inv-status svg { width: 10px; height: 10px; }
+  .inv-status.active { background: rgba(43, 143, 214, 0.14); color: var(--info); }
+  .inv-status.completed-style { background: rgba(31, 157, 107, 0.14); color: var(--up); }
+  .inv-status.withdrawn { background: rgba(127,127,127,0.14); color: var(--ink-faint); }
+
+  .inv-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; padding: 12px; border-radius: var(--radius-sm); background: rgba(127,127,127,0.06); }
+  html[data-theme="liquid"] .inv-details { background: rgba(255,255,255,0.3); }
+  .inv-detail-item .label { font-size: 10px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+  .inv-detail-item .label svg { width: 10px; height: 10px; }
+  .inv-detail-item .value { font-size: 13.5px; font-weight: 700; }
+  .inv-detail-item .value.green { color: var(--up); }
+
+  .progress-section { margin-bottom: 14px; }
+  .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+  .progress-label { font-size: 10.5px; color: var(--ink-faint); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+  .progress-percent { font-size: 13.5px; font-weight: 700; color: var(--up); }
+  .progress-bar-container { width: 100%; height: 10px; border-radius: 999px; overflow: hidden; position: relative; margin-bottom: 8px; background: rgba(127,127,127,0.14); }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--up)); border-radius: 999px; transition: width 1s linear; position: relative; overflow: hidden; }
+  .progress-bar-fill::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    animation: barShimmer 2s infinite;
+  }
+  @keyframes barShimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .progress-info { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-faint); }
+  .progress-info strong { color: var(--ink); }
+
+  .current-value { border-radius: var(--radius-sm); padding: 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; background: rgba(31, 157, 107, 0.1); }
+  .current-value .label { font-size: 10.5px; color: var(--up); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+  .current-value .label svg { width: 12px; height: 12px; }
+  .current-value .amount { font-size: 17px; font-weight: 700; color: var(--up); }
+  .current-value .amount small { font-size: 11.5px; color: var(--ink-faint); font-weight: 500; }
+
+  .withdraw-btn {
+    width: 100%; padding: 14px; border: none; border-radius: 999px; cursor: pointer;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff;
+    font-size: 14.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 6px 16px var(--accent-glow); transition: transform .15s ease;
+  }
+  .withdraw-btn:active { transform: scale(0.97); }
+
+  .waiting-info { border-radius: var(--radius-sm); padding: 12px; font-size: 12px; color: var(--accent); text-align: center; font-weight: 600; background: var(--accent-glow); display: flex; align-items: center; justify-content: center; gap: 7px; }
+  .waiting-info svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+  .empty-state { text-align: center; padding: 44px 20px; }
+  .empty-state .icon { width: 56px; height: 56px; margin: 0 auto 16px; color: var(--ink-faint); }
+  .empty-state h3 { font-size: 17px; margin-bottom: 6px; font-weight: 700; }
+  .empty-state p { font-size: 13.5px; color: var(--ink-faint); margin-bottom: 20px; }
+  .empty-state .btn {
+    display: inline-flex; align-items: center; gap: 7px; padding: 12px 22px;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff;
+    border-radius: 999px; text-decoration: none; font-weight: 700; font-size: 13.5px;
+  }
+
+  .loading { text-align: center; padding: 44px 20px; color: var(--ink-faint); }
+  .loading-spinner { display: inline-block; width: 30px; height: 30px; border: 3px solid var(--divider); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .toast {
+    position: fixed; bottom: calc(30px + env(safe-area-inset-bottom, 0px)); left: 50%;
+    transform: translateX(-50%) translateY(20px); background: var(--ink); color: var(--bg);
+    padding: 13px 22px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    opacity: 0; transition: all .3s ease; pointer-events: none; max-width: 90%; z-index: 3000;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .toast.success { background: var(--up); color: #fff; }
+  .toast.error { background: var(--down); color: #fff; }
+
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(10,10,14,0.5); backdrop-filter: blur(8px);
+    display: none; align-items: center; justify-content: center; z-index: 4000; padding: 20px;
+  }
+  .modal-overlay.show { display: flex; }
+  .modal {
+    max-width: 380px; width: 100%; padding: 26px; text-align: center;
+    animation: slideUp 0.3s ease; border-radius: var(--radius-lg);
+  }
+  @keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .modal .modal-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--accent-glow); color: var(--accent); display: grid; place-items: center; margin: 0 auto 14px; }
+  .modal h3 { font-size: 18px; margin-bottom: 8px; font-weight: 700; }
+  .modal p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 18px; }
+  .modal .modal-amount { font-size: 30px; font-weight: 700; color: var(--up); margin-bottom: 20px; }
+  .modal-buttons { display: flex; gap: 10px; }
+  .modal-btn { flex: 1; padding: 13px; border-radius: 999px; font-size: 13.5px; font-weight: 700; cursor: pointer; border: none; transition: transform .15s ease; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .modal-btn:active { transform: scale(0.96); }
+  .modal-btn-cancel { background: rgba(127,127,127,0.16); color: var(--ink-soft); }
+  .modal-btn-confirm { background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff; box-shadow: 0 6px 16px var(--accent-glow); }
+
+  a { color: inherit; }
+  ::selection { background: var(--accent-glow); }
+</style>
+</head>
+<body>
+
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+
+  <div class="app">
+
+    <div class="page-header an" style="animation-delay:.02s">
+      <button class="back-btn surface" onclick="window.location.href='dashboard.html'">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <h1>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"></path><path d="M11 3 8 9l4 12 4-12-3-6"></path><path d="M2 9h20"></path></svg>
+        Meus Investimentos
+      </h1>
+      <span class="live-indicator">
+        <span class="live-dot"></span>
+        Ao vivo
+      </span>
+    </div>
+
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-item surface an" style="animation-delay:.06s">
+        <div class="label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+          Total Investido
+        </div>
+        <div class="value" id="statTotalInvested">MZN 0.00</div>
+      </div>
+      <div class="stat-item surface an" style="animation-delay:.09s">
+        <div class="label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+          Rendimento
+        </div>
+        <div class="value green" id="statAccumulated">MZN 0.00</div>
+      </div>
+      <div class="stat-item surface an" style="animation-delay:.12s">
+        <div class="label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
+          Disponível
+        </div>
+        <div class="value blue" id="statAvailable">MZN 0.00</div>
+      </div>
+      <div class="stat-item surface an" style="animation-delay:.15s">
+        <div class="label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          Ativos
+        </div>
+        <div class="value" id="statActive">0</div>
+      </div>
+    </div>
+
+    <div id="investmentsContainer">
+      <div class="loading">
+        <div class="loading-spinner"></div>
+        <p style="margin-top: 12px">A carregar investimentos...</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal surface-strong">
+      <div class="modal-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
+      </div>
+      <h3>Retirar Rendimento</h3>
+      <p>Deseja retirar o rendimento deste investimento para a sua carteira?</p>
+      <div class="modal-amount" id="modalAmount">MZN 0.00</div>
+      <div class="modal-buttons">
+        <button class="modal-btn modal-btn-cancel" onclick="closeConfirmModal()">Cancelar</button>
+        <button class="modal-btn modal-btn-confirm" onclick="confirmWithdraw()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/js/config.js"></script>
+  <script>
+    (function () {
+      var theme = 'white';
+      try { theme = localStorage.getItem('luminary-theme') || 'white'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+
+    let investments = [];
+    let selectedInvestment = null;
+    let countdownInterval = null;
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      try {
+        const auth = await fetch(`${API_BASE}/auth/me`, { credentials: "include" });
+        if (!auth.ok) { window.location.href = "index.html"; return; }
+        const data = await auth.json();
+        if (!data.authenticated) { window.location.href = "index.html"; return; }
+
+        await loadInvestments();
+        countdownInterval = setInterval(() => { updateProgressLive(); }, 1000);
+        setInterval(loadInvestments, 5000);
+      } catch (error) {
+        console.error("Erro:", error);
+        window.location.href = "index.html";
+      }
+    });
+
+    async function loadInvestments() {
+      try {
+        const response = await fetch(`${API_BASE}/investments`, { credentials: "include" });
+        if (!response.ok) throw new Error("Erro");
+
+        const data = await response.json();
+        if (!data.ok) throw new Error(data.error);
+
+        investments = data.investments || [];
+        renderInvestments();
+        updateStats();
+      } catch (error) {
+        console.error("Erro:", error);
+      }
+    }
+
+    const icoClock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>';
+    const icoCheck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+    const icoParty = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path><circle cx="12" cy="12" r="4"></circle></svg>';
+    const icoWallet = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>';
+    const icoGem = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"></path><path d="M11 3 8 9l4 12 4-12-3-6"></path><path d="M2 9h20"></path></svg>';
+    const icoRocket = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>';
+
+    function renderInvestments() {
+      const container = document.getElementById("investmentsContainer");
+
+      if (investments.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state surface">
+              <div class="icon">${icoGem}</div>
+              <h3>Nenhum investimento</h3>
+              <p>Invista num produto para começar a lucrar</p>
+              <a href="dashboard.html" class="btn">${icoRocket} Ver Produtos</a>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = investments
+        .map((inv) => `
+          <div class="investment-card surface an" id="card-${inv.id}">
+              ${renderCardContent(inv)}
+          </div>
+        `)
+        .join("");
+    }
+
+    function renderCardContent(inv) {
+      const amount = parseFloat(inv.amount) || 0;
+      const dailyProfit = parseFloat(inv.daily_profit) || 0;
+      const totalProfit = parseFloat(inv.total_profit) || 0;
+      const alreadyWithdrawn = inv.status === "COMPLETED" && inv.total_received > 0;
+
+      const progress = calculateProgressLive(inv);
+
+      let statusClass = "active";
+      let statusLabel = icoClock + " Ativo";
+
+      if (alreadyWithdrawn) {
+        statusClass = "withdrawn";
+        statusLabel = icoCheck + " Retirado";
+      } else if (progress.isCompleted) {
+        statusClass = "completed-style";
+        statusLabel = icoParty + " Completo!";
+      }
+
+      let actionBtn = "";
+      if (alreadyWithdrawn) {
+        actionBtn = `
+          <div class="waiting-info">
+              ${icoCheck} Rendimento de MZN ${totalProfit.toFixed(2)} já foi retirado
+          </div>
+        `;
+      } else if (progress.isCompleted) {
+        actionBtn = `
+          <button class="withdraw-btn" onclick="openConfirmModal('${inv.id}', ${totalProfit})">
+              ${icoWallet} Retirar MZN ${totalProfit.toFixed(2)}
+          </button>
+        `;
+      } else {
+        actionBtn = `
+          <div class="waiting-info">
+              ${icoClock} Faltam <strong>${progress.daysLeft} dias</strong> (${progress.daysElapsed}/${progress.totalDays} dias passados)
+          </div>
+        `;
+      }
+
+      return `
+      <div class="inv-header">
+          <span class="inv-name">${inv.product_name || "Investimento"}</span>
+          <span class="inv-status ${statusClass}">${statusLabel}</span>
+      </div>
+
+      <div class="inv-details">
+          <div class="inv-detail-item">
+              <div class="label">${icoWallet} Investido</div>
+              <div class="value">MZN ${amount.toFixed(2)}</div>
+          </div>
+          <div class="inv-detail-item">
+              <div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg> Lucro/dia</div>
+              <div class="value green">+ MZN ${dailyProfit.toFixed(2)}</div>
+          </div>
+          <div class="inv-detail-item">
+              <div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> Recebido</div>
+              <div class="value green" id="received-${inv.id}">MZN ${progress.accumulated.toFixed(2)}</div>
+          </div>
+          <div class="inv-detail-item">
+              <div class="label">${icoClock} Dias restantes</div>
+              <div class="value" id="daysleft-${inv.id}">${progress.daysLeft}</div>
+          </div>
+      </div>
+
+      <div class="progress-section">
+          <div class="progress-header">
+              <span class="progress-label">Progresso</span>
+              <span class="progress-percent" id="percent-${inv.id}">${progress.percent.toFixed(2)}%</span>
+          </div>
+          <div class="progress-bar-container">
+              <div class="progress-bar-fill" id="bar-${inv.id}"
+                   style="width: ${Math.min(progress.percent, 100)}%"></div>
+          </div>
+          <div class="progress-info">
+              <span>Acumulado: <strong id="accum-${inv.id}">MZN ${progress.accumulated.toFixed(2)}</strong></span>
+              <span id="status-text-${inv.id}">${progress.isCompleted ? (icoCheck + " Completo") : (icoClock + " " + progress.daysLeft + " dias restantes")}</span>
+          </div>
+      </div>
+
+      <div class="current-value">
+          <div class="label">${icoWallet} Rendimento Acumulado</div>
+          <div class="amount" id="current-${inv.id}">
+              MZN ${progress.accumulated.toFixed(2)}
+              <small>/ ${totalProfit.toFixed(2)}</small>
+          </div>
+      </div>
+
+      ${actionBtn}
+      `;
+    }
+
+    function calculateProgressLive(inv) {
+      const startDate = new Date(inv.start_date);
+      const endDate = new Date(inv.end_date);
+      const now = new Date();
+
+      const totalMs = endDate.getTime() - startDate.getTime();
+      const elapsedMs = Math.max(0, now.getTime() - startDate.getTime());
+      const remainingMs = Math.max(0, endDate.getTime() - now.getTime());
+
+      const progressRatio = totalMs > 0 ? Math.min(1, elapsedMs / totalMs) : 0;
+      const percent = progressRatio * 100;
+
+      const totalProfit = parseFloat(inv.total_profit) || 0;
+      const accumulated = totalProfit * progressRatio;
+
+      const daysLeft = Math.max(0, Math.ceil(remainingMs / (1000 * 60 * 60 * 24)));
+      const totalDays = Math.ceil(totalMs / (1000 * 60 * 60 * 24));
+      const daysElapsed = Math.min(totalDays, Math.floor(elapsedMs / (1000 * 60 * 60 * 24)));
+
+      const isCompleted = now >= endDate;
+
+      return { percent, accumulated, daysLeft, daysElapsed, totalDays, isCompleted };
+    }
+
+    function updateProgressLive() {
+      investments.forEach((inv) => {
+        if (inv.status === "COMPLETED" && inv.total_received > 0) return;
+
+        const progress = calculateProgressLive(inv);
+        const totalProfit = parseFloat(inv.total_profit) || 0;
+
+        const bar = document.getElementById(`bar-${inv.id}`);
+        if (bar) bar.style.width = `${Math.min(progress.percent, 100)}%`;
+
+        const percentEl = document.getElementById(`percent-${inv.id}`);
+        if (percentEl) percentEl.textContent = `${progress.percent.toFixed(2)}%`;
+
+        const accumEl = document.getElementById(`accum-${inv.id}`);
+        if (accumEl) accumEl.textContent = `MZN ${progress.accumulated.toFixed(2)}`;
+
+        const receivedEl = document.getElementById(`received-${inv.id}`);
+        if (receivedEl) receivedEl.textContent = `MZN ${progress.accumulated.toFixed(2)}`;
+
+        const currentEl = document.getElementById(`current-${inv.id}`);
+        if (currentEl) {
+          currentEl.innerHTML = `MZN ${progress.accumulated.toFixed(2)} <small>/ ${totalProfit.toFixed(2)}</small>`;
+        }
+
+        const daysEl = document.getElementById(`daysleft-${inv.id}`);
+        if (daysEl) daysEl.textContent = progress.daysLeft;
+
+        const statusEl = document.getElementById(`status-text-${inv.id}`);
+        if (statusEl) {
+          statusEl.innerHTML = progress.isCompleted ? (icoCheck + " Completo") : (icoClock + " " + progress.daysLeft + " dias restantes");
+        }
+      });
+
+      updateStatsLive();
+    }
+
+    function updateStatsLive() {
+      let totalInvested = 0;
+      let totalAccumulated = 0;
+      let totalAvailable = 0;
+      let activeCount = 0;
+
+      investments.forEach((inv) => {
+        const amount = parseFloat(inv.amount) || 0;
+        totalInvested += amount;
+
+        const progress = calculateProgressLive(inv);
+        totalAccumulated += progress.accumulated;
+
+        if (progress.isCompleted && inv.status !== "COMPLETED") {
+          totalAvailable += parseFloat(inv.total_profit) || 0;
+        }
+
+        if (inv.status === "ACTIVE") activeCount++;
+      });
+
+      document.getElementById("statTotalInvested").textContent = `MZN ${totalInvested.toFixed(2)}`;
+      document.getElementById("statAccumulated").textContent = `MZN ${totalAccumulated.toFixed(2)}`;
+      document.getElementById("statAvailable").textContent = `MZN ${totalAvailable.toFixed(2)}`;
+      document.getElementById("statActive").textContent = activeCount;
+    }
+
+    function updateStats() { updateStatsLive(); }
+
+    function openConfirmModal(investmentId, amount) {
+      selectedInvestment = investmentId;
+      document.getElementById("modalAmount").textContent = `MZN ${amount.toFixed(2)}`;
+      document.getElementById("confirmModal").classList.add("show");
+    }
+
+    function closeConfirmModal() {
+      document.getElementById("confirmModal").classList.remove("show");
+      selectedInvestment = null;
+    }
+
+    async function confirmWithdraw() {
+      if (!selectedInvestment) return;
+      closeConfirmModal();
+
+      try {
+        const response = await fetch(`${API_BASE}/investments/withdraw`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ investment_id: selectedInvestment }),
+        });
+
+        const data = await response.json();
+        if (!response.ok || !data.ok) throw new Error(data.error || "Erro ao retirar");
+
+        showToast(data.message || "Retirado com sucesso!", "success");
+        await loadInvestments();
+      } catch (error) {
+        console.error("Erro:", error);
+        showToast(error.message, "error");
+      }
+    }
+
+    function showToast(message, type = "") {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.className = "toast " + type;
+      void toast.offsetWidth;
+      toast.classList.add("show");
+      clearTimeout(toast._timeout);
+      toast._timeout = setTimeout(() => { toast.classList.remove("show"); }, 3000);
+    }
+
+    document.getElementById("confirmModal").addEventListener("click", function (e) {
+      if (e.target === this) closeConfirmModal();
+    });
+  </script>
+</body>
+</html>

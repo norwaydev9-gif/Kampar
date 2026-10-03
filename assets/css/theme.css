@@ -1,0 +1,179 @@
+/* =========================================================
+   Luminary — theme.css
+   Tokens dos 3 temas (Branco / Escuro / Liquid Glass) +
+   componentes partilhados (botões de ícone, popups, toast).
+   Incluir DEPOIS de style.css e dashboard.css em cada página.
+   ========================================================= */
+
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --border: rgba(20, 22, 28, 0.07);
+  --shadow: 0 6px 20px rgba(20, 22, 28, 0.06);
+  --shadow-strong: 0 10px 26px rgba(20, 22, 28, 0.09);
+  --blur: none;
+  --blur-strong: none;
+  --ink: #14161c;
+  --ink-soft: #5b6270;
+  --ink-faint: #8c93a1;
+  --accent: #b8863b;
+  --accent-2: #d9a441;
+  --accent-glow: rgba(184, 134, 59, 0.28);
+  --up: #1f9d6b;
+  --down: #d1493f;
+  --warn: #c98a1c;
+  --divider: rgba(20, 22, 28, 0.08);
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+}
+
+html[data-theme="dark"] {
+  --bg: #000000;
+  --surface: #1c1c1e;
+  --surface-strong: #242426;
+  --border: rgba(255, 255, 255, 0.08);
+  --shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  --shadow-strong: 0 10px 26px rgba(0, 0, 0, 0.6);
+  --blur: none;
+  --blur-strong: none;
+  --ink: #f2f2f7;
+  --ink-soft: #98989f;
+  --ink-faint: #6e6e73;
+  --accent: #e0ad5f;
+  --accent-2: #f0c47a;
+  --accent-glow: rgba(224, 173, 95, 0.3);
+  --up: #32d74b;
+  --down: #ff453a;
+  --divider: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="liquid"] {
+  --bg: #efe6f5;
+  --surface: rgba(255, 255, 255, 0.4);
+  --surface-strong: rgba(255, 255, 255, 0.55);
+  --border: rgba(255, 255, 255, 0.65);
+  --shadow: 0 10px 36px rgba(90, 40, 140, 0.2);
+  --shadow-strong: 0 14px 44px rgba(90, 40, 140, 0.28);
+  --blur: blur(28px) saturate(190%);
+  --blur-strong: blur(34px) saturate(200%);
+  --ink: #221a33;
+  --ink-soft: rgba(34, 26, 51, 0.68);
+  --ink-faint: rgba(34, 26, 51, 0.48);
+  --accent: #c9791f;
+  --accent-2: #ff9f4d;
+  --accent-glow: rgba(255, 159, 77, 0.45);
+  --up: #159463;
+  --down: #d43b3b;
+  --divider: rgba(34, 26, 51, 0.12);
+}
+
+html[data-theme="liquid"] body {
+  background: linear-gradient(120deg, #ffb37a, #ff7bd0, #7f8dff, #3fe8c4, #ffb37a);
+  background-size: 400% 400%;
+  animation: luminaryLiquidShift 18s ease infinite;
+}
+@keyframes luminaryLiquidShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  transition: background .5s ease, color .4s ease;
+}
+
+/* ---------- entrada suave, uma única vez ao carregar ---------- */
+@keyframes luminaryFadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.an { animation: luminaryFadeUp .5s cubic-bezier(.22,.9,.32,1) both; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- superfícies (cartões, listas, header) — usar em vez de background:#fff fixo ---------- */
+.surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  transition: background .5s ease, border-color .5s ease, box-shadow .5s ease, backdrop-filter .5s ease;
+}
+.surface-strong {
+  background: var(--surface-strong);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-strong);
+  backdrop-filter: var(--blur-strong);
+  -webkit-backdrop-filter: var(--blur-strong);
+  transition: background .5s ease, border-color .5s ease, box-shadow .5s ease, backdrop-filter .5s ease;
+}
+
+/* ---------- cabeçalho de página + botão voltar (ícone SVG, não texto "‹") ---------- */
+.page-header { display: flex; align-items: center; gap: 12px; padding: 16px 0; margin-bottom: 8px; }
+.page-header h1 { font-size: 19px; font-weight: 700; margin: 0; flex: 1; display: flex; align-items: center; gap: 8px; color: var(--ink); }
+.page-header h1 svg { color: var(--accent); flex-shrink: 0; }
+
+.icon-btn {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: grid; place-items: center; flex-shrink: 0;
+  background: rgba(127,127,127,0.1);
+  border: none; color: var(--ink); cursor: pointer;
+  transition: transform .15s ease, background .2s ease;
+}
+html[data-theme="liquid"] .icon-btn { background: rgba(255,255,255,0.4); }
+.icon-btn:active { transform: scale(0.9); }
+
+/* ---------- popups personalizados (substituem alert()/confirm()) ---------- */
+.alert-overlay {
+  position: fixed; inset: 0; background: rgba(10,10,14,0.45);
+  display: flex; align-items: flex-end; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 999;
+}
+.alert-overlay.open { opacity: 1; pointer-events: auto; }
+.alert-card {
+  width: 100%; max-width: 420px; background: var(--surface-strong);
+  border: 1px solid var(--border); backdrop-filter: var(--blur-strong); -webkit-backdrop-filter: var(--blur-strong);
+  border-radius: 26px 26px 0 0; padding: 26px 22px calc(20px + env(safe-area-inset-bottom,0px));
+  transform: translateY(100%) scale(.98); transition: transform .38s cubic-bezier(.34,1.56,.64,1);
+  color: var(--ink); text-align: center;
+}
+@media (min-width: 520px) {
+  .alert-overlay { align-items: center; }
+  .alert-card { border-radius: 26px; margin-bottom: 40px; }
+}
+.alert-overlay.open .alert-card { transform: translateY(0) scale(1); }
+.alert-icon { width: 52px; height: 52px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center; }
+.alert-icon.success { background: rgba(31,157,107,0.15); color: var(--up); }
+.alert-icon.error { background: rgba(209,73,63,0.15); color: var(--down); }
+.alert-icon.warning { background: rgba(224,168,45,0.16); color: var(--warn); }
+.alert-icon.info { background: rgba(184,134,59,0.15); color: var(--accent); }
+.alert-title { font-size: 16.5px; font-weight: 700; margin-bottom: 5px; }
+.alert-msg { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; margin-bottom: 20px; }
+.alert-actions { display: flex; gap: 10px; }
+.alert-btn { flex: 1; border: none; padding: 12px; border-radius: 999px; font-size: 13.5px; font-weight: 700; cursor: pointer; transition: transform .15s ease; font-family: inherit; }
+.alert-btn:active { transform: scale(0.95); }
+.alert-btn.primary { background: var(--ink); color: var(--bg); }
+.alert-btn.ghost { background: rgba(127,127,127,0.12); color: var(--ink); }
+
+/* ---------- toast (mesmo #toast / showToast() já usado nas páginas, só restilizado) ---------- */
+.toast {
+  position: fixed; bottom: calc(30px + env(safe-area-inset-bottom,0px)); left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: var(--surface-strong); border: 1px solid var(--border);
+  backdrop-filter: var(--blur-strong); -webkit-backdrop-filter: var(--blur-strong);
+  color: var(--ink); padding: 13px 22px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 600;
+  opacity: 0; transition: opacity .3s ease, transform .3s ease;
+  pointer-events: none; max-width: 90%; z-index: 998;
+  box-shadow: var(--shadow-strong);
+  display: flex; align-items: center; gap: 8px;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.success { color: var(--up); }
+.toast.error { color: var(--down); }

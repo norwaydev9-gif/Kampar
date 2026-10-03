@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      (function () {
+        try {
+          var cfg = JSON.parse(
+            localStorage.getItem("luminary-admin-config")
+          ) || { allowUserChoice: true, defaultTheme: "white" };
+          var theme = cfg.defaultTheme || "white";
+          if (cfg.allowUserChoice) {
+            var saved = localStorage.getItem("luminary-theme");
+            if (saved) theme = saved;
+          }
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#f5f8fc" />
+    <title>Luminary — Indicações</title>
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/dashboard.css" />
+    <link rel="stylesheet" href="assets/css/theme.css" />
+    <style>
+      .ref-container {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 0 16px 80px;
+      }
+
+      /* ---- Hero ---- */
+      .ref-hero {
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        border-radius: 22px;
+        padding: 24px;
+        margin-bottom: 18px;
+        color: #fff;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .ref-hero .rh-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.22);
+        display: grid;
+        place-items: center;
+        margin: 0 auto 12px;
+      }
+      .ref-hero h2 {
+        margin: 0 0 4px;
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .ref-hero p {
+        margin: 0;
+        font-size: 13px;
+        opacity: 0.92;
+      }
+      .ref-hero .rh-amount {
+        font-size: 30px;
+        font-weight: 800;
+        margin: 6px 0 2px;
+      }
+
+      .code-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        backdrop-filter: var(--blur);
+        -webkit-backdrop-filter: var(--blur);
+        border-radius: 14px;
+        padding: 13px 14px;
+        margin-bottom: 18px;
+        transition: background 0.5s ease, border-color 0.5s ease;
+      }
+      .code-box svg {
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+      .code-box .label {
+        font-size: 12.5px;
+        color: var(--ink-soft);
+      }
+      .code-box .code {
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        font-family: monospace;
+        margin-left: auto;
+        margin-right: 4px;
+        font-size: 14px;
+      }
+      .code-box .copy-btn {
+        border: none;
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 7px 13px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: transform 0.15s ease;
+        flex-shrink: 0;
+      }
+      .code-box .copy-btn:active {
+        transform: scale(0.93);
+      }
+
+      .share-btn {
+        width: 100%;
+        padding: 14px;
+        margin-bottom: 20px;
+        border: none;
+        border-radius: 999px;
+        cursor: pointer;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        backdrop-filter: var(--blur);
+        -webkit-backdrop-filter: var(--blur);
+        color: var(--ink);
+        font-size: 13.5px;
+        font-weight: 700;
+        font-family: inherit;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: transform 0.15s ease;
+      }
+      .share-btn:active {
+        transform: scale(0.97);
+      }
+
+      /* ---- Stats + lista (mesmo cartão compacto) ---- */
+      .ref-card {
+        border-radius: var(--radius-lg, 22px);
+        overflow: hidden;
+      }
+      .ref-stats {
+        display: flex;
+        border-bottom: 1px solid var(--divider);
+      }
+      .ref-stat {
+        flex: 1;
+        text-align: center;
+        padding: 14px 6px;
+        border-right: 1px solid var(--divider);
+      }
+      .ref-stat:last-child {
+        border-right: none;
+      }
+      .ref-stat .rs-value {
+        display: block;
+        font-size: 16px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .ref-stat .rs-value.accent {
+        color: var(--accent);
+      }
+      .ref-stat .rs-value.up {
+        color: var(--up);
+      }
+      .ref-stat .rs-label {
+        display: block;
+        font-size: 10px;
+        color: var(--ink-faint);
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+        margin-top: 3px;
+      }
+
+      .ref-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 15px;
+        border-bottom: 1px solid var(--divider);
+      }
+      .ref-row:last-child {
+        border-bottom: none;
+      }
+      .ref-avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(184, 134, 59, 0.14);
+        color: var(--accent);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 12.5px;
+        flex-shrink: 0;
+      }
+      .ref-info {
+        flex: 1;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .ref-name {
+        font-size: 13.5px;
+        font-weight: 600;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .ref-status {
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 999px;
+        flex-shrink: 0;
+      }
+      .ref-status.completed {
+        color: var(--up);
+        background: rgba(31, 157, 107, 0.12);
+      }
+      .ref-status.pending {
+        color: var(--accent);
+        background: rgba(184, 134, 59, 0.12);
+      }
+      .ref-amount {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--up);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .ref-empty {
+        padding: 26px 16px;
+        text-align: center;
+        color: var(--ink-faint);
+        font-size: 12.5px;
+        line-height: 1.6;
+      }
+
+      .how-it-works {
+        margin-top: 20px;
+      }
+      .how-it-works h3 {
+        font-size: 13.5px;
+        font-weight: 700;
+        margin: 0 0 10px;
+      }
+      .hiw-step {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-bottom: 10px;
+      }
+      .hiw-step .num {
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        background: rgba(184, 134, 59, 0.14);
+        color: var(--accent);
+        display: grid;
+        place-items: center;
+        font-size: 11px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .hiw-step p {
+        margin: 0;
+        font-size: 12.5px;
+        color: var(--ink-soft);
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ref-container">
+      <div class="page-header an">
+        <button
+          class="icon-btn"
+          onclick="window.location.href='profile.html'"
+          title="Voltar"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+        </button>
+        <h1>
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          Indicações
+        </h1>
+      </div>
+
+      <div class="ref-hero an" style="animation-delay: 0.04s">
+        <div class="rh-icon">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <p>Convida amigos e ganha</p>
+        <div class="rh-amount">MZN 50</div>
+        <p>por cada amigo que se juntar</p>
+      </div>
+
+      <div class="code-box an" style="animation-delay: 0.08s">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path
+            d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"
+          ></path>
+        </svg>
+        <span class="label">O teu código:</span>
+        <span class="code" id="referralCode">------</span>
+        <button class="copy-btn" id="copyCodeBtn">Copiar</button>
+      </div>
+
+      <button class="share-btn an" id="shareBtn" style="animation-delay: 0.1s">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+          <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+        </svg>
+        Partilhar link de convite
+      </button>
+
+      <div class="ref-card surface an" style="animation-delay: 0.14s">
+        <div class="ref-stats">
+          <div class="ref-stat">
+            <span class="rs-value" id="refTotal">0</span>
+            <span class="rs-label">Total</span>
+          </div>
+          <div class="ref-stat">
+            <span class="rs-value up" id="refCompleted">0</span>
+            <span class="rs-label">Concluídos</span>
+          </div>
+          <div class="ref-stat">
+            <span class="rs-value accent" id="refEarned">MZN 0.00</span>
+            <span class="rs-label">Ganho</span>
+          </div>
+        </div>
+        <div id="referralsList">
+          <div class="ref-empty">A carregar...</div>
+        </div>
+      </div>
+
+      <div class="how-it-works an" style="animation-delay: 0.18s">
+        <h3>Como funciona</h3>
+        <div class="hiw-step">
+          <span class="num">1</span>
+          <p>Partilha o teu código ou link de convite com um amigo.</p>
+        </div>
+        <div class="hiw-step">
+          <span class="num">2</span>
+          <p>O teu amigo regista-se usando o teu código.</p>
+        </div>
+        <div class="hiw-step">
+          <span class="num">3</span>
+          <p>
+            Assim que ele fizer a primeira recarga, recebes MZN 50 na tua
+            carteira.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="assets/js/config.js"></script>
+    <script src="assets/js/theme.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", async () => {
+        try {
+          const auth = await fetch(`${API_BASE}/auth/me`, {
+            credentials: "include",
+          });
+          if (!auth.ok) {
+            window.location.href = "index.html";
+            return;
+          }
+          const data = await auth.json();
+          if (!data.authenticated) {
+            window.location.href = "index.html";
+            return;
+          }
+
+          document.getElementById("referralCode").textContent =
+            data.user.referral_code || "------";
+
+          setupEvents();
+          await loadReferrals();
+        } catch (e) {
+          window.location.href = "index.html";
+        }
+      });
+
+      function setupEvents() {
+        document
+          .getElementById("copyCodeBtn")
+          .addEventListener("click", function () {
+            const code = document.getElementById("referralCode").textContent;
+            if (code && code !== "------") {
+              navigator.clipboard
+                .writeText(code)
+                .then(() => showToast("Código copiado!", "success"));
+            }
+          });
+
+        document
+          .getElementById("shareBtn")
+          .addEventListener("click", async function () {
+            const code = document.getElementById("referralCode").textContent;
+            const link = `${window.location.origin}/register.html?ref=${code}`;
+            if (navigator.share) {
+              try {
+                await navigator.share({
+                  title: "Luminary",
+                  text: `Usa o meu código ${code} e ganha bónus ao registares-te na Luminary!`,
+                  url: link,
+                });
+              } catch (e) {
+                /* utilizador cancelou — ignorar */
+              }
+            } else {
+              navigator.clipboard
+                .writeText(link)
+                .then(() => showToast("Link copiado!", "success"));
+            }
+          });
+      }
+      async function loadReferrals() {
+        const list = document.getElementById("referralsList");
+
+        try {
+          const res = await fetch(`${API_BASE}/referrals`, {
+            credentials: "include",
+          });
+          if (!res.ok) {
+            list.innerHTML = `<div class="ref-empty">Erro ao carregar</div>`;
+            return;
+          }
+
+          const data = await res.json();
+          if (!data.ok) return;
+
+          const { referrals, stats } = data;
+
+          // ✅ O backend devolve stats.paid, não stats.completed
+          document.getElementById("refTotal").textContent = stats?.total || 0;
+          document.getElementById("refCompleted").textContent =
+            stats?.paid || 0;
+          document.getElementById("refEarned").textContent = `MZN ${parseFloat(
+            stats?.total_earned || 0
+          ).toFixed(2)}`;
+
+          if (!referrals || referrals.length === 0) {
+            list.innerHTML = `<div class="ref-empty">Ainda não convidaste ninguém.<br>Partilha o teu código acima.</div>`;
+            return;
+          }
+
+          list.innerHTML = referrals
+            .map((r) => {
+              const initial = (r.referred_name || "?").charAt(0).toUpperCase();
+
+              // ✅ O status real é "PAID" (não "COMPLETED").
+              //    Aceita também paid_at preenchido como reforço.
+              const isDone = r.status === "PAID" || !!r.paid_at;
+
+              const statusClass = isDone ? "completed" : "pending";
+              const statusText = isDone ? "Concluído" : "Pendente";
+
+              // ✅ O campo correto é bonus_amount (não reward_referrer)
+              const reward = parseFloat(r.bonus_amount || 0);
+
+              return `
+          <div class="ref-row">
+            <div class="ref-avatar">${initial}</div>
+            <div class="ref-info">
+              <span class="ref-name">${r.referred_name || "Utilizador"}</span>
+              <span class="ref-status ${statusClass}">${statusText}</span>
+            </div>
+            <div class="ref-amount">+MZN ${reward.toFixed(2)}</div>
+          </div>
+        `;
+            })
+            .join("");
+        } catch (e) {
+          console.error("Referrals error:", e);
+          list.innerHTML = `<div class="ref-empty">Erro ao carregar convites</div>`;
+        }
+      }
+      function showToast(message, type = "") {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.className = "toast " + type;
+        void toast.offsetWidth;
+        toast.classList.add("show");
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => toast.classList.remove("show"), 3000);
+      }
+    </script>
+  </body>
+</html>

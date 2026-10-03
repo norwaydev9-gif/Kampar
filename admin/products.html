@@ -1,0 +1,2200 @@
+﻿<!DOCTYPE html>
+<html lang="pt-MZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#0a0e1a" />
+    <title>Luminary Admin — Produtos</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "DM Sans", -apple-system, sans-serif;
+        background: #0a0e1a;
+        color: #fff;
+        min-height: 100vh;
+      }
+
+      .admin-layout {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* ========== SIDEBAR ========== */
+      .sidebar {
+        width: 260px;
+        background: #151b2e;
+        border-right: 1px solid #2a3350;
+        padding: 24px 0;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        overflow-y: auto;
+        z-index: 100;
+        transition: transform 0.3s;
+      }
+
+      .sidebar-brand {
+        padding: 0 24px 24px;
+        border-bottom: 1px solid #2a3350;
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .sidebar-brand .logo-mark {
+        width: 42px;
+        height: 42px;
+        background: linear-gradient(135deg, #13a877, #1fe3a2);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        font-weight: 800;
+        color: #fff;
+        flex-shrink: 0;
+      }
+
+      .sidebar-brand .brand-text h2 {
+        font-family: "Manrope", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+      }
+
+      .sidebar-brand .brand-text span {
+        font-size: 10px;
+        color: #ff6f60;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+
+      .sidebar-nav {
+        padding: 8px 12px;
+      }
+
+      .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        color: #8a9bb0;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s;
+        margin-bottom: 4px;
+        cursor: pointer;
+      }
+
+      .nav-item:hover {
+        background: #1f2740;
+        color: #fff;
+      }
+
+      .nav-item.active {
+        background: linear-gradient(
+          135deg,
+          rgba(19, 168, 119, 0.15),
+          rgba(31, 227, 162, 0.08)
+        );
+        color: #13a877;
+        border-left: 3px solid #13a877;
+      }
+
+      .nav-item .nav-icon {
+        font-size: 18px;
+        width: 24px;
+        height: 24px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .nav-item .nav-icon svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .nav-item .nav-badge {
+        margin-left: auto;
+        background: #e53935;
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 10px;
+      }
+
+      .sidebar-footer {
+        padding: 16px 24px;
+        border-top: 1px solid #2a3350;
+        margin-top: auto;
+      }
+
+      .admin-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .admin-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #13a877, #1fe3a2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 16px;
+        color: #fff;
+        flex-shrink: 0;
+      }
+
+      .admin-details {
+        flex: 1;
+        min-width: 0;
+      }
+      .admin-details .name {
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .admin-details .role {
+        font-size: 11px;
+        color: #6b7f94;
+      }
+
+      .logout-btn {
+        width: 100%;
+        padding: 10px;
+        background: rgba(229, 57, 53, 0.1);
+        border: 1px solid rgba(229, 57, 53, 0.3);
+        border-radius: 10px;
+        color: #ff6f60;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: inherit;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .logout-btn:hover {
+        background: rgba(229, 57, 53, 0.2);
+      }
+      .logout-btn svg {
+        width: 14px;
+        height: 14px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* ========== MAIN ========== */
+      .main-content {
+        flex: 1;
+        margin-left: 260px;
+        padding: 24px;
+        min-width: 0;
+      }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 24px;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      .page-title h1 {
+        font-family: "Manrope", sans-serif;
+        font-size: 26px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.5px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .page-title h1 svg {
+        width: 24px;
+        height: 24px;
+        stroke: #13a877;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .page-title p {
+        color: #6b7f94;
+        font-size: 13px;
+        margin-top: 4px;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+        background: #151b2e;
+        border: 1px solid #2a3350;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 20px;
+        padding: 8px 14px;
+        cursor: pointer;
+      }
+
+      .add-btn {
+        padding: 12px 24px;
+        background: linear-gradient(135deg, #13a877, #1fe3a2);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        font-family: inherit;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 4px 16px rgba(19, 168, 119, 0.3);
+        transition: all 0.2s;
+      }
+      .add-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(19, 168, 119, 0.4);
+      }
+      .add-btn svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .stats-mini {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .stat-mini {
+        background: #151b2e;
+        border: 1px solid #2a3350;
+        border-radius: 12px;
+        padding: 14px 16px;
+      }
+
+      .stat-mini .label {
+        font-size: 11px;
+        color: #6b7f94;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+      .stat-mini .value {
+        font-family: "Manrope", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .stat-mini .value.green {
+        color: #13a877;
+      }
+      .stat-mini .value.orange {
+        color: #ff9800;
+      }
+
+      .filters-bar {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .search-box {
+        position: relative;
+        flex: 1;
+        min-width: 240px;
+      }
+
+      .search-box input {
+        width: 100%;
+        padding: 10px 14px 10px 38px;
+        background: #151b2e;
+        border: 1px solid #2a3350;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 13px;
+        outline: none;
+        font-family: inherit;
+        transition: all 0.2s;
+      }
+      .search-box input:focus {
+        border-color: #13a877;
+        box-shadow: 0 0 0 3px rgba(19, 168, 119, 0.1);
+      }
+      .search-box .search-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #6b7f94;
+        width: 16px;
+        height: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+      }
+      .search-box .search-icon svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .filter-btn {
+        padding: 10px 16px;
+        background: #151b2e;
+        border: 1px solid #2a3350;
+        border-radius: 10px;
+        color: #b0b8c4;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: inherit;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .filter-btn:hover {
+        border-color: #13a877;
+        color: #fff;
+      }
+      .filter-btn.active {
+        background: #13a877;
+        border-color: #13a877;
+        color: #fff;
+      }
+      .filter-btn svg {
+        width: 14px;
+        height: 14px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 16px;
+      }
+
+      .product-card {
+        background: #151b2e;
+        border: 1px solid #2a3350;
+        border-radius: 16px;
+        padding: 18px;
+        transition: all 0.2s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .product-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #13a877, #1fe3a2);
+      }
+
+      .product-card.inactive::before {
+        background: linear-gradient(90deg, #6b7f94, #8a9bb0);
+      }
+
+      .product-card.coming_soon::before {
+        background: linear-gradient(90deg, #ff9800, #ffb74d);
+      }
+
+      .product-card:hover {
+        transform: translateY(-2px);
+        border-color: #13a877;
+      }
+
+      .product-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+
+      .product-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(19, 168, 119, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        flex-shrink: 0;
+        overflow: hidden;
+      }
+
+      .product-icon img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .product-icon svg {
+        width: 24px;
+        height: 24px;
+        stroke: #13a877;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .product-badge {
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .product-badge.active {
+        background: rgba(19, 168, 119, 0.15);
+        color: #13a877;
+      }
+      .product-badge.inactive {
+        background: rgba(107, 127, 148, 0.15);
+        color: #8a9bb0;
+      }
+      .product-badge.coming_soon {
+        background: rgba(255, 152, 0, 0.15);
+        color: #ff9800;
+      }
+
+      .product-name {
+        font-size: 16px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 4px;
+      }
+
+      .product-description {
+        font-size: 12px;
+        color: #6b7f94;
+        margin-bottom: 14px;
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        box-orient: vertical;
+        overflow: hidden;
+      }
+
+      .product-details {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 14px;
+        padding: 12px;
+        background: #1a2138;
+        border-radius: 10px;
+      }
+
+      .product-detail-item .label {
+        font-size: 10px;
+        color: #6b7f94;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 2px;
+      }
+
+      .product-detail-item .value {
+        font-size: 14px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .product-detail-item .value.green {
+        color: #13a877;
+      }
+
+      .product-actions {
+        display: flex;
+        gap: 6px;
+      }
+
+      .product-actions .btn {
+        flex: 1;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: inherit;
+        border: 1px solid;
+        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+      }
+      .product-actions .btn svg {
+        width: 12px;
+        height: 12px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .btn-edit {
+        background: rgba(33, 150, 243, 0.1);
+        border-color: rgba(33, 150, 243, 0.3);
+        color: #64b5f6;
+      }
+      .btn-edit:hover {
+        background: #2196f3;
+        color: #fff;
+      }
+
+      .btn-toggle {
+        background: rgba(255, 152, 0, 0.1);
+        border-color: rgba(255, 152, 0, 0.3);
+        color: #ff9800;
+      }
+      .btn-toggle:hover {
+        background: #ff9800;
+        color: #fff;
+      }
+
+      .btn-delete {
+        background: rgba(229, 57, 53, 0.1);
+        border-color: rgba(229, 57, 53, 0.3);
+        color: #ff6f60;
+        flex: 0 0 auto !important;
+        padding: 8px 12px !important;
+      }
+      .btn-delete:hover {
+        background: #e53935;
+        color: #fff;
+      }
+
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.75);
+        backdrop-filter: blur(8px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 5000;
+        padding: 16px;
+      }
+      .modal-overlay.show {
+        display: flex;
+      }
+
+      .modal {
+        background: #151b2e;
+        border: 1px solid #2a3350;
+        border-radius: 20px;
+        max-width: 520px;
+        width: 100%;
+        max-height: 90vh;
+        overflow-y: auto;
+        animation: slideUp 0.25s ease;
+        box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+      }
+
+      @keyframes slideUp {
+        from {
+          transform: translateY(30px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      .modal-header {
+        padding: 20px 24px;
+        border-bottom: 1px solid #2a3350;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        background: #151b2e;
+        z-index: 10;
+      }
+
+      .modal-header h3 {
+        font-family: "Manrope", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .modal-header h3 svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .modal-close {
+        background: none;
+        border: none;
+        color: #6b7f94;
+        font-size: 24px;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 8px;
+        transition: all 0.2s;
+      }
+      .modal-close:hover {
+        background: #1f2740;
+        color: #fff;
+      }
+
+      .modal-body {
+        padding: 24px;
+      }
+
+      .modal-footer {
+        padding: 16px 24px;
+        border-top: 1px solid #2a3350;
+        display: flex;
+        gap: 10px;
+        justify-content: flex-end;
+        position: sticky;
+        bottom: 0;
+        background: #151b2e;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .form-field {
+        margin-bottom: 16px;
+      }
+
+      .form-field label {
+        display: block;
+        color: #b0b8c4;
+        font-size: 12px;
+        font-weight: 600;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .form-field input,
+      .form-field select,
+      .form-field textarea {
+        width: 100%;
+        padding: 12px 14px;
+        background: #0a0e1a;
+        border: 2px solid #2a3350;
+        border-radius: 10px;
+        color: #fff;
+        font-size: 14px;
+        outline: none;
+        transition: all 0.2s;
+        font-family: inherit;
+      }
+
+      .form-field input:focus,
+      .form-field select:focus,
+      .form-field textarea:focus {
+        border-color: #13a877;
+        box-shadow: 0 0 0 3px rgba(19, 168, 119, 0.1);
+      }
+
+      .form-field textarea {
+        resize: vertical;
+        min-height: 80px;
+      }
+
+      .form-field .hint {
+        font-size: 11px;
+        color: #6b7f94;
+        margin-top: 4px;
+      }
+
+      .preview-box {
+        background: #1a2138;
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .preview-box .label {
+        font-size: 12px;
+        color: #6b7f94;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .preview-box .label svg {
+        width: 14px;
+        height: 14px;
+        stroke: #13a877;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .preview-box .value {
+        font-family: "Manrope", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: #13a877;
+      }
+
+      .btn {
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: inherit;
+        border: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .btn svg {
+        width: 14px;
+        height: 14px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #13a877, #1fe3a2);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(19, 168, 119, 0.3);
+      }
+      .btn-primary:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(19, 168, 119, 0.4);
+      }
+
+      .btn-secondary {
+        background: #1f2740;
+        color: #b0b8c4;
+        border: 1px solid #2a3350;
+      }
+      .btn-secondary:hover {
+        background: #2a3350;
+        color: #fff;
+      }
+
+      .btn-danger {
+        background: linear-gradient(135deg, #e53935, #ff6f60);
+        color: #fff;
+        box-shadow: 0 4px 12px rgba(229, 57, 53, 0.3);
+      }
+      .btn-danger:hover:not(:disabled) {
+        transform: translateY(-1px);
+      }
+
+      .loading {
+        text-align: center;
+        padding: 60px 20px;
+        color: #6b7f94;
+        grid-column: 1 / -1;
+      }
+
+      .loading-spinner {
+        display: inline-block;
+        width: 32px;
+        height: 32px;
+        border: 3px solid #2a3350;
+        border-top-color: #13a877;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #101a26;
+        color: #fff;
+        padding: 14px 24px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 500;
+        opacity: 0;
+        transition: all 0.3s;
+        pointer-events: none;
+        max-width: 90%;
+        z-index: 6000;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        border: 1px solid #2a3350;
+        transform: translateY(20px);
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .toast.success {
+        background: #13a877;
+        border-color: #13a877;
+      }
+      .toast.error {
+        background: #e53935;
+        border-color: #e53935;
+      }
+
+      @media (max-width: 900px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .main-content {
+          margin-left: 0;
+          padding: 16px;
+        }
+        .mobile-menu-btn {
+          display: block;
+        }
+        .products-grid {
+          grid-template-columns: 1fr;
+        }
+        .top-bar {
+          margin-bottom: 16px;
+        }
+        .add-btn {
+          width: 100%;
+          justify-content: center;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+        .modal-body {
+          padding: 16px;
+        }
+        .modal-header,
+        .modal-footer {
+          padding: 14px 16px;
+        }
+      }
+
+      .sidebar-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 99;
+      }
+      .sidebar-overlay.show {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="sidebar-overlay"
+      id="sidebarOverlay"
+      onclick="toggleSidebar()"
+    ></div>
+
+    <div class="admin-layout">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="logo-mark">L</div>
+          <div class="brand-text">
+            <h2>Luminary</h2>
+            <span>Admin Panel</span>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M3 3v18h18" />
+                <path d="M18 17V9" />
+                <path d="M13 17V5" />
+                <path d="M8 17v-3" />
+              </svg>
+            </span>
+            <span>Dashboard</span>
+          </a>
+          <a href="users.html" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </span>
+            <span>Usuários</span>
+          </a>
+          <a href="deposits.html" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24">
+                <rect x="2" y="6" width="20" height="12" rx="2" />
+                <circle cx="12" cy="12" r="2" />
+                <path d="M6 12h.01M18 12h.01" />
+              </svg>
+            </span>
+            <span>Depósitos</span>
+            <span class="nav-badge" id="depositsBadge" style="display: none"
+              >0</span
+            >
+          </a>
+          <a href="withdrawals.html" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2v20" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </span>
+            <span>Saques</span>
+            <span class="nav-badge" id="withdrawalBadge" style="display: none"
+              >0</span
+            >
+          </a>
+          <a href="products.html" class="nav-item active">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                />
+                <path d="M3.27 6.96 12 12.01l8.73-5.05" />
+                <path d="M12 22.08V12" />
+              </svg>
+            </span>
+            <span>Produtos</span>
+          </a>
+          <a href="transactions.html" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2v20" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+            </span>
+            <span>Transações</span>
+          </a>
+          <a href="settings.html" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="3" />
+                <path
+                  d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+                />
+              </svg>
+            </span>
+            <span>Configurações</span>
+          </a>
+          <a href="logs.html" class="nav-item">
+            <span class="nav-icon">
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                />
+                <path d="M14 2v6h6" />
+                <path d="M16 13H8" />
+                <path d="M16 17H8" />
+                <path d="M10 9H8" />
+              </svg>
+            </span>
+            <span>Logs</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="admin-info">
+            <div class="admin-avatar" id="adminAvatar">A</div>
+            <div class="admin-details">
+              <div class="name" id="adminName">Admin</div>
+              <div class="role" id="adminRole">SUPER_ADMIN</div>
+            </div>
+          </div>
+          <button class="logout-btn" onclick="logout()">
+            <svg viewBox="0 0 24 24">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <path d="M16 17l5-5-5-5" />
+              <path d="M21 12H9" />
+            </svg>
+            Sair
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <div class="top-bar">
+          <div
+            style="
+              display: flex;
+              align-items: center;
+              gap: 12px;
+              flex-wrap: wrap;
+            "
+          >
+            <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+            <div class="page-title">
+              <h1>
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+                  />
+                  <path d="M3.27 6.96 12 12.01l8.73-5.05" />
+                  <path d="M12 22.08V12" />
+                </svg>
+                Gestão de Produtos
+              </h1>
+              <p>Criar, editar e gerir todos os produtos</p>
+            </div>
+          </div>
+          <button class="add-btn" onclick="openProductModal()">
+            <svg viewBox="0 0 24 24">
+              <path d="M12 5v14" />
+              <path d="M5 12h14" />
+            </svg>
+            Novo Produto
+          </button>
+        </div>
+
+        <div class="stats-mini">
+          <div class="stat-mini">
+            <div class="label">Total</div>
+            <div class="value" id="statTotal">0</div>
+          </div>
+          <div class="stat-mini">
+            <div class="label">Ativos</div>
+            <div class="value green" id="statActive">0</div>
+          </div>
+          <div class="stat-mini">
+            <div class="label">Inativos</div>
+            <div class="value" id="statInactive">0</div>
+          </div>
+          <div class="stat-mini">
+            <div class="label">Em Breve</div>
+            <div class="value orange" id="statComingSoon">0</div>
+          </div>
+        </div>
+
+        <div class="filters-bar">
+          <div class="search-box">
+            <span class="search-icon">
+              <svg viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg>
+            </span>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Buscar produto pelo nome..."
+              oninput="filterProducts()"
+            />
+          </div>
+          <button
+            class="filter-btn active"
+            data-filter="all"
+            onclick="setFilter(this, 'all')"
+          >
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="3" width="7" height="7" />
+              <rect x="14" y="3" width="7" height="7" />
+              <rect x="3" y="14" width="7" height="7" />
+              <rect x="14" y="14" width="7" height="7" />
+            </svg>
+            Todos
+          </button>
+          <button
+            class="filter-btn"
+            data-filter="active"
+            onclick="setFilter(this, 'active')"
+          >
+            <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></svg>
+            Ativos
+          </button>
+          <button
+            class="filter-btn"
+            data-filter="inactive"
+            onclick="setFilter(this, 'inactive')"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4" />
+              <path d="M12 16h.01" />
+            </svg>
+            Inativos
+          </button>
+          <button
+            class="filter-btn"
+            data-filter="coming_soon"
+            onclick="setFilter(this, 'coming_soon')"
+          >
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 6v6l4 2" />
+            </svg>
+            Em Breve
+          </button>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <div class="loading">
+            <div class="loading-spinner"></div>
+            <p style="margin-top: 12px">A carregar produtos...</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal: Criar/Editar Produto -->
+    <div class="modal-overlay" id="productModal">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="modalTitle">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"
+              />
+              <path d="M3.27 6.96 12 12.01l8.73-5.05" />
+              <path d="M12 22.08V12" />
+            </svg>
+            Novo Produto
+          </h3>
+          <button class="modal-close" onclick="closeModal('productModal')">
+            ×
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-field">
+            <label>Nome do Produto *</label>
+            <input type="text" id="pName" placeholder="Ex: Energia Solar" />
+          </div>
+
+          <div class="form-field">
+            <label>Descrição</label>
+            <textarea
+              id="pDescription"
+              placeholder="Descrição do produto..."
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label>Preço (MZN) *</label>
+              <input
+                type="number"
+                id="pPrice"
+                placeholder="300"
+                min="1"
+                step="0.01"
+                oninput="updatePreview()"
+              />
+            </div>
+            <div class="form-field">
+              <label>Lucro Diário (MZN) *</label>
+              <input
+                type="number"
+                id="pDailyProfit"
+                placeholder="25"
+                min="0"
+                step="0.01"
+                oninput="updatePreview()"
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label>Duração (dias) *</label>
+              <input
+                type="number"
+                id="pDuration"
+                placeholder="90"
+                min="1"
+                value="90"
+                oninput="updatePreview()"
+              />
+            </div>
+            <div class="form-field">
+              <label>Ordem</label>
+              <input
+                type="number"
+                id="pSortOrder"
+                placeholder="0"
+                min="0"
+                value="0"
+              />
+            </div>
+          </div>
+
+          <div class="preview-box">
+            <span class="label">
+              <svg viewBox="0 0 24 24">
+                <path d="M12 2v20" />
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+              </svg>
+              Lucro Total Estimado
+            </span>
+            <span class="value" id="pTotalPreview">MZN 0.00</span>
+          </div>
+
+          <!-- Imagem com upload -->
+          <div class="form-field">
+            <label>Imagem do Produto</label>
+
+            <div
+              id="imagePreviewBox"
+              style="
+                background: #1a2138;
+                border: 2px dashed #2a3350;
+                border-radius: 12px;
+                padding: 20px;
+                text-align: center;
+                margin-bottom: 10px;
+                transition: all 0.2s;
+                cursor: pointer;
+              "
+              onclick="document.getElementById('pImageFile').click()"
+              ondragover="event.preventDefault(); this.style.borderColor='#13a877';"
+              ondragleave="this.style.borderColor='#2a3350';"
+              ondrop="handleDrop(event)"
+            >
+              <div id="imagePreviewContent">
+                <div style="font-size: 40px; margin-bottom: 8px">🖼️</div>
+                <div
+                  style="
+                    color: #b0b8c4;
+                    font-size: 13px;
+                    font-weight: 600;
+                    margin-bottom: 4px;
+                  "
+                >
+                  Clique para escolher uma imagem
+                </div>
+                <div style="color: #6b7f94; font-size: 11px">
+                  ou arraste e solte aqui (JPG, PNG, WEBP • máx 2MB)
+                </div>
+              </div>
+            </div>
+
+            <input
+              type="file"
+              id="pImageFile"
+              accept="image/*"
+              style="display: none"
+              onchange="handleImageSelect(event)"
+            />
+
+            <button
+              type="button"
+              id="removeImageBtn"
+              onclick="removeImage()"
+              style="
+                display: none;
+                width: 100%;
+                padding: 8px;
+                background: rgba(229, 57, 53, 0.1);
+                border: 1px solid rgba(229, 57, 53, 0.3);
+                border-radius: 8px;
+                color: #ff6f60;
+                font-size: 12px;
+                font-weight: 600;
+                cursor: pointer;
+                font-family: inherit;
+              "
+            >
+              🗑️ Remover imagem
+            </button>
+          </div>
+
+          <div class="form-field">
+            <label>Status</label>
+            <select id="pStatus">
+              <option value="ACTIVE">✅ Ativo</option>
+              <option value="INACTIVE">⏸️ Inativo</option>
+              <option value="COMING_SOON">⏳ Em Breve</option>
+            </select>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button
+            class="btn btn-secondary"
+            onclick="closeModal('productModal')"
+          >
+            Cancelar
+          </button>
+          <button
+            class="btn btn-primary"
+            id="saveProductBtn"
+            onclick="saveProduct()"
+          >
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"
+              />
+              <path d="M17 21v-8H7v8" />
+              <path d="M7 3v5h8" />
+            </svg>
+            Salvar Produto
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: Confirmar Exclusão -->
+    <div class="modal-overlay" id="deleteModal">
+      <div class="modal" style="max-width: 400px">
+        <div
+          class="modal-header"
+          style="
+            background: linear-gradient(135deg, #e53935, #ff6f60);
+            border-radius: 20px 20px 0 0;
+          "
+        >
+          <h3 style="color: #fff">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 6h18" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              <path d="M10 11v6" />
+              <path d="M14 11v6" />
+            </svg>
+            Excluir Produto
+          </h3>
+          <button
+            class="modal-close"
+            onclick="closeModal('deleteModal')"
+            style="color: #fff"
+          >
+            ×
+          </button>
+        </div>
+        <div class="modal-body">
+          <p
+            style="
+              color: #b0b8c4;
+              font-size: 14px;
+              line-height: 1.6;
+              margin-bottom: 16px;
+            "
+          >
+            Tem certeza que deseja excluir o produto
+            <strong id="deleteProductName" style="color: #fff"></strong>?
+          </p>
+          <div
+            style="
+              background: rgba(229, 57, 53, 0.1);
+              border-left: 3px solid #e53935;
+              border-radius: 8px;
+              padding: 12px;
+              font-size: 12px;
+              color: #ff6f60;
+              line-height: 1.6;
+            "
+          >
+            ⚠️ Esta ação não pode ser desfeita. Investimentos associados a este
+            produto podem ser afetados.
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" onclick="closeModal('deleteModal')">
+            Cancelar
+          </button>
+          <button
+            class="btn btn-danger"
+            id="confirmDeleteBtn"
+            onclick="confirmDelete()"
+          >
+            <svg viewBox="0 0 24 24">
+              <path d="M3 6h18" />
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+              <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+              <path d="M10 11v6" />
+              <path d="M14 11v6" />
+            </svg>
+            Confirmar Exclusão
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+      // ============================================
+      // ADMIN PRODUCTS
+      // ============================================
+
+      const API_BASE = "https://luminary-api.tonnymetagamer.workers.dev";
+
+      let allProducts = [];
+      let filteredProducts = [];
+      let currentFilter = "all";
+      let currentSearch = "";
+      let editingProductId = null;
+      let deletingProductId = null;
+      let currentImageBase64 = null; // imagem atual (URL ou base64)
+
+      // ============================================
+      // INICIALIZAÇÃO
+      // ============================================
+
+      // Verifica a sessão de admin. Tenta 2 vezes antes de desistir —
+      // cobre o caso de a 1ª chamada falhar por uma questão passageira
+      // (ex. cookie ainda não "assentou" logo após navegar de outra
+      // página) em vez de mandar logo para o login por engano.
+      async function checkAdminAuth(attempt = 1) {
+        try {
+          const response = await fetch(`${API_BASE}/admin/auth/me`, {
+            credentials: "include",
+          });
+
+          if (!response.ok) throw new Error("not-ok");
+
+          const data = await response.json();
+          if (!data.ok || !data.authenticated)
+            throw new Error("not-authenticated");
+
+          return data.admin;
+        } catch (error) {
+          if (attempt < 2) {
+            await new Promise((r) => setTimeout(r, 400));
+            return checkAdminAuth(attempt + 1);
+          }
+          console.error("Auth check falhou após 2 tentativas:", error);
+          return null;
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        const admin = await checkAdminAuth();
+        if (!admin) {
+          window.location.href = "index.html";
+          return;
+        }
+
+        try {
+          displayAdmin(admin);
+          await loadProducts();
+          await loadPendingCount();
+        } catch (error) {
+          console.error("Erro ao carregar página de produtos:", error);
+          showToast(
+            "Erro ao carregar produtos. Tenta recarregar a página.",
+            "error"
+          );
+        }
+      });
+
+      function displayAdmin(admin) {
+        document.getElementById("adminName").textContent =
+          admin.name || "Admin";
+        document.getElementById("adminRole").textContent =
+          admin.role || "ADMIN";
+        document.getElementById("adminAvatar").textContent = (admin.name || "A")
+          .charAt(0)
+          .toUpperCase();
+      }
+
+      // ============================================
+      // CARREGAR PRODUTOS
+      // ============================================
+
+      async function loadProducts() {
+        try {
+          const response = await fetch(`${API_BASE}/admin/products`, {
+            credentials: "include",
+          });
+
+          if (!response.ok) throw new Error("Erro");
+
+          const data = await response.json();
+          if (!data.ok) throw new Error(data.error);
+
+          allProducts = data.products || [];
+          applyFilters();
+        } catch (error) {
+          console.error("Erro:", error);
+          document.getElementById("productsGrid").innerHTML = `
+                    <div class="loading">
+                        <p style="color:#ff6f60;">❌ Erro ao carregar produtos</p>
+                        <button onclick="loadProducts()" style="margin-top:12px;padding:8px 20px;background:#13a877;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit;">
+                            Tentar novamente
+                        </button>
+                    </div>
+                `;
+        }
+      }
+
+      // ============================================
+      // FILTROS
+      // ============================================
+
+      function setFilter(btn, filter) {
+        document
+          .querySelectorAll(".filter-btn")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = filter;
+        applyFilters();
+      }
+
+      function filterProducts() {
+        currentSearch = document
+          .getElementById("searchInput")
+          .value.toLowerCase()
+          .trim();
+        applyFilters();
+      }
+
+      function applyFilters() {
+        filteredProducts = allProducts.filter((p) => {
+          if (currentFilter === "active" && p.status !== "ACTIVE") return false;
+          if (currentFilter === "inactive" && p.status !== "INACTIVE")
+            return false;
+          if (currentFilter === "coming_soon" && p.status !== "COMING_SOON")
+            return false;
+
+          if (currentSearch) {
+            const name = (p.name || "").toLowerCase();
+            if (!name.includes(currentSearch)) return false;
+          }
+
+          return true;
+        });
+
+        renderProducts();
+        updateStats();
+      }
+
+      // ============================================
+      // RENDERIZAR PRODUTOS
+      // ============================================
+
+      function renderProducts() {
+        const grid = document.getElementById("productsGrid");
+
+        if (filteredProducts.length === 0) {
+          grid.innerHTML = `
+                    <div class="loading">
+                        <p style="font-size:48px;margin-bottom:12px;">📦</p>
+                        <p style="color:#6b7f94;">Nenhum produto encontrado</p>
+                    </div>
+                `;
+          return;
+        }
+
+        grid.innerHTML = filteredProducts
+          .map((p) => {
+            const statusClass = (p.status || "").toLowerCase();
+            const statusLabel =
+              {
+                ACTIVE: "Ativo",
+                INACTIVE: "Inativo",
+                COMING_SOON: "Em Breve",
+              }[p.status] || p.status;
+
+            // Mostrar imagem se existir; caso contrário, ícone SVG
+            const iconContent = p.image_url
+              ? `<img src="${p.image_url}" alt="${p.name}" onerror="this.parentElement.innerHTML='<svg viewBox=\\'0 0 24 24\\'><path d=\\'M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z\\'/><path d=\\'M3.27 6.96 12 12.01l8.73-5.05\\'/><path d=\\'M12 22.08V12\\'/></svg>'">`
+              : `<svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg>`;
+
+            return `
+                    <div class="product-card ${statusClass}">
+                        <div class="product-header">
+                            <div class="product-icon">${iconContent}</div>
+                            <span class="product-badge ${statusClass}">${statusLabel}</span>
+                        </div>
+                        <div class="product-name">${p.name}</div>
+                        <div class="product-description">${
+                          p.description || "Sem descrição"
+                        }</div>
+
+                        <div class="product-details">
+                            <div class="product-detail-item">
+                                <div class="label">💰 Preço</div>
+                                <div class="value">MZN ${formatNumber(
+                                  p.price
+                                )}</div>
+                            </div>
+                            <div class="product-detail-item">
+                                <div class="label">📈 Lucro/dia</div>
+                                <div class="value green">MZN ${formatNumber(
+                                  p.daily_profit
+                                )}</div>
+                            </div>
+                            <div class="product-detail-item">
+                                <div class="label">⏱️ Duração</div>
+                                <div class="value">${p.duration_days} dias</div>
+                            </div>
+                            <div class="product-detail-item">
+                                <div class="label">💎 Total</div>
+                                <div class="value green">MZN ${formatNumber(
+                                  p.total_profit
+                                )}</div>
+                            </div>
+                        </div>
+
+                        <div class="product-actions">
+                            <button class="btn btn-edit" onclick="openProductModal('${
+                              p.id
+                            }')">
+                              <svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                              Editar
+                            </button>
+                            <button class="btn btn-toggle" onclick="toggleStatus('${
+                              p.id
+                            }')">
+                              ${
+                                p.status === "ACTIVE"
+                                  ? `<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg> Pausar`
+                                  : `<svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg> Ativar`
+                              }
+                            </button>
+                            <button class="btn btn-delete" onclick="openDeleteModal('${
+                              p.id
+                            }')">
+                              <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                `;
+          })
+          .join("");
+      }
+
+      // ============================================
+      // STATS
+      // ============================================
+
+      function updateStats() {
+        const total = allProducts.length;
+        const active = allProducts.filter((p) => p.status === "ACTIVE").length;
+        const inactive = allProducts.filter(
+          (p) => p.status === "INACTIVE"
+        ).length;
+        const comingSoon = allProducts.filter(
+          (p) => p.status === "COMING_SOON"
+        ).length;
+
+        document.getElementById("statTotal").textContent = total;
+        document.getElementById("statActive").textContent = active;
+        document.getElementById("statInactive").textContent = inactive;
+        document.getElementById("statComingSoon").textContent = comingSoon;
+      }
+
+      // ============================================
+      // MODAL: CRIAR/EDITAR PRODUTO
+      // ============================================
+
+      function openProductModal(productId = null) {
+        editingProductId = productId;
+        currentImageBase64 = null;
+        const modal = document.getElementById("productModal");
+        const title = document.getElementById("modalTitle");
+
+        resetImagePreview();
+
+        if (productId) {
+          const p = allProducts.find((x) => x.id === productId);
+          if (!p) return;
+
+          title.innerHTML = `<svg viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Editar Produto`;
+          document.getElementById("pName").value = p.name || "";
+          document.getElementById("pDescription").value = p.description || "";
+          document.getElementById("pPrice").value = p.price || "";
+          document.getElementById("pDailyProfit").value = p.daily_profit || "";
+          document.getElementById("pDuration").value = p.duration_days || 90;
+          document.getElementById("pSortOrder").value = p.sort_order || 0;
+          document.getElementById("pStatus").value = p.status || "ACTIVE";
+
+          if (p.image_url) {
+            currentImageBase64 = p.image_url;
+            showImagePreview(p.image_url);
+          }
+        } else {
+          title.innerHTML = `<svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96 12 12.01l8.73-5.05"/><path d="M12 22.08V12"/></svg> Novo Produto`;
+          document.getElementById("pName").value = "";
+          document.getElementById("pDescription").value = "";
+          document.getElementById("pPrice").value = "";
+          document.getElementById("pDailyProfit").value = "";
+          document.getElementById("pDuration").value = 90;
+          document.getElementById("pSortOrder").value = 0;
+          document.getElementById("pStatus").value = "ACTIVE";
+        }
+
+        updatePreview();
+        modal.classList.add("show");
+      }
+
+      // ============================================
+      // UPLOAD DE IMAGEM
+      // ============================================
+
+      function handleImageSelect(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        processImage(file);
+      }
+
+      function handleDrop(event) {
+        event.preventDefault();
+        event.currentTarget.style.borderColor = "#2a3350";
+
+        const file = event.dataTransfer.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith("image/")) {
+          showToast("❌ Apenas imagens são permitidas", "error");
+          return;
+        }
+
+        processImage(file);
+      }
+
+      function processImage(file) {
+        if (file.size > 2 * 1024 * 1024) {
+          showToast("❌ Imagem muito grande! Máx 2MB", "error");
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          currentImageBase64 = e.target.result;
+          showImagePreview(currentImageBase64);
+          showToast("✅ Imagem carregada", "success");
+        };
+        reader.onerror = function () {
+          showToast("❌ Erro ao ler imagem", "error");
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function showImagePreview(src) {
+        const content = document.getElementById("imagePreviewContent");
+        const box = document.getElementById("imagePreviewBox");
+        const removeBtn = document.getElementById("removeImageBtn");
+
+        content.innerHTML = `
+                <img src="${src}" style="
+                    max-width: 100%;
+                    max-height: 180px;
+                    border-radius: 8px;
+                    object-fit: cover;
+                    display: block;
+                    margin: 0 auto;
+                ">
+            `;
+        box.style.borderStyle = "solid";
+        box.style.borderColor = "#13a877";
+        removeBtn.style.display = "block";
+      }
+
+      function resetImagePreview() {
+        const content = document.getElementById("imagePreviewContent");
+        const box = document.getElementById("imagePreviewBox");
+        const removeBtn = document.getElementById("removeImageBtn");
+        const fileInput = document.getElementById("pImageFile");
+
+        content.innerHTML = `
+                <div style="font-size: 40px; margin-bottom: 8px">🖼️</div>
+                <div style="color: #b0b8c4; font-size: 13px; font-weight: 600; margin-bottom: 4px;">
+                    Clique para escolher uma imagem
+                </div>
+                <div style="color: #6b7f94; font-size: 11px;">
+                    ou arraste e solte aqui (JPG, PNG, WEBP • máx 2MB)
+                </div>
+            `;
+        box.style.borderStyle = "dashed";
+        box.style.borderColor = "#2a3350";
+        removeBtn.style.display = "none";
+        if (fileInput) fileInput.value = "";
+      }
+
+      function removeImage() {
+        currentImageBase64 = null;
+        resetImagePreview();
+        showToast("🗑️ Imagem removida", "success");
+      }
+
+      function updatePreview() {
+        const price = parseFloat(document.getElementById("pPrice").value) || 0;
+        const daily =
+          parseFloat(document.getElementById("pDailyProfit").value) || 0;
+        const days = parseInt(document.getElementById("pDuration").value) || 0;
+        const total = daily * days;
+
+        document.getElementById(
+          "pTotalPreview"
+        ).textContent = `MZN ${formatNumber(total)}`;
+      }
+
+      // ============================================
+      // SALVAR PRODUTO
+      // ============================================
+
+      async function saveProduct() {
+        const name = document.getElementById("pName").value.trim();
+        const description = document
+          .getElementById("pDescription")
+          .value.trim();
+        const price = parseFloat(document.getElementById("pPrice").value);
+        const dailyProfit = parseFloat(
+          document.getElementById("pDailyProfit").value
+        );
+        const duration = parseInt(document.getElementById("pDuration").value);
+        const sortOrder =
+          parseInt(document.getElementById("pSortOrder").value) || 0;
+        const status = document.getElementById("pStatus").value;
+
+        if (!name) {
+          showToast("❌ Informe o nome do produto", "error");
+          return;
+        }
+        if (!price || price <= 0) {
+          showToast("❌ Informe um preço válido", "error");
+          return;
+        }
+        if (isNaN(dailyProfit) || dailyProfit < 0) {
+          showToast("❌ Informe um lucro diário válido", "error");
+          return;
+        }
+        if (!duration || duration <= 0) {
+          showToast("❌ Informe uma duração válida", "error");
+          return;
+        }
+
+        const btn = document.getElementById("saveProductBtn");
+        const originalBtnHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = "⏳ A salvar...";
+
+        try {
+          const body = {
+            name: name,
+            description: description,
+            price: price,
+            daily_profit: dailyProfit,
+            duration_days: duration,
+            sort_order: sortOrder,
+            image_url: currentImageBase64 || "",
+            status: status,
+          };
+
+          if (editingProductId) {
+            body.id = editingProductId;
+          }
+
+          const response = await fetch(`${API_BASE}/admin/products/save`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify(body),
+          });
+
+          const text = await response.text();
+          let data;
+          try {
+            data = JSON.parse(text);
+          } catch (e) {
+            console.error("Resposta:", text);
+            throw new Error("Erro ao processar resposta");
+          }
+
+          if (!response.ok || !data.ok) {
+            throw new Error(data.error || "Erro ao salvar");
+          }
+
+          showToast(`✅ ${data.message || "Produto salvo!"}`, "success");
+          closeModal("productModal");
+          await loadProducts();
+        } catch (error) {
+          console.error("Erro:", error);
+          showToast(`❌ ${error.message}`, "error");
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = originalBtnHtml;
+        }
+      }
+
+      // ============================================
+      // TOGGLE STATUS
+      // ============================================
+
+      async function toggleStatus(productId) {
+        const p = allProducts.find((x) => x.id === productId);
+        if (!p) return;
+
+        const newStatus = p.status === "ACTIVE" ? "INACTIVE" : "ACTIVE";
+
+        try {
+          const response = await fetch(`${API_BASE}/admin/products/save`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({
+              id: p.id,
+              name: p.name,
+              description: p.description,
+              price: p.price,
+              daily_profit: p.daily_profit,
+              duration_days: p.duration_days,
+              sort_order: p.sort_order,
+              image_url: p.image_url,
+              status: newStatus,
+            }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok || !data.ok) {
+            throw new Error(data.error || "Erro");
+          }
+
+          showToast(
+            `✅ Produto ${newStatus === "ACTIVE" ? "ativado" : "pausado"}`,
+            "success"
+          );
+          await loadProducts();
+        } catch (error) {
+          showToast(`❌ ${error.message}`, "error");
+        }
+      }
+
+      // ============================================
+      // ELIMINAR PRODUTO
+      // ============================================
+
+      function openDeleteModal(productId) {
+        const p = allProducts.find((x) => x.id === productId);
+        if (!p) return;
+
+        deletingProductId = productId;
+        document.getElementById("deleteProductName").textContent = p.name;
+        document.getElementById("deleteModal").classList.add("show");
+
+        // Reset do botão de confirmar para evitar estado "A eliminar..." preso
+        const btn = document.getElementById("confirmDeleteBtn");
+        btn.disabled = false;
+        btn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg> Confirmar Exclusão`;
+      }
+
+      async function confirmDelete() {
+        if (!deletingProductId) return;
+
+        const btn = document.getElementById("confirmDeleteBtn");
+        const originalBtnHtml = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = "⏳ A eliminar...";
+
+        try {
+          const response = await fetch(`${API_BASE}/admin/products/delete`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({ id: deletingProductId }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok || !data.ok) {
+            throw new Error(data.error || "Erro");
+          }
+
+          showToast("✅ Produto eliminado", "success");
+          closeModal("deleteModal");
+          deletingProductId = null;
+          await loadProducts();
+        } catch (error) {
+          showToast(`❌ ${error.message}`, "error");
+        } finally {
+          // Garantir reset do botão em qualquer caso (sucesso ou erro)
+          btn.disabled = false;
+          btn.innerHTML = originalBtnHtml;
+        }
+      }
+
+      // ============================================
+      // MODAIS
+      // ============================================
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("show");
+        if (id === "deleteModal") {
+          deletingProductId = null;
+          const btn = document.getElementById("confirmDeleteBtn");
+          btn.disabled = false;
+          btn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg> Confirmar Exclusão`;
+        }
+      }
+
+      document.querySelectorAll(".modal-overlay").forEach((modal) => {
+        modal.addEventListener("click", function (e) {
+          if (e.target === this) {
+            this.classList.remove("show");
+            if (this.id === "deleteModal") {
+              deletingProductId = null;
+              const btn = document.getElementById("confirmDeleteBtn");
+              btn.disabled = false;
+              btn.innerHTML = `<svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></svg> Confirmar Exclusão`;
+            }
+          }
+        });
+      });
+
+      // ============================================
+      // CONTAGEM DE SAQUES PENDENTES
+      // ============================================
+
+      async function loadPendingCount() {
+        try {
+          const response = await fetch(`${API_BASE}/admin/withdrawals`, {
+            credentials: "include",
+          });
+          if (!response.ok) return;
+          const data = await response.json();
+          if (data.ok && data.withdrawals) {
+            const pending = data.withdrawals.filter(
+              (w) => w.status === "PENDING"
+            ).length;
+            if (pending > 0) {
+              const badge = document.getElementById("withdrawalBadge");
+              badge.textContent = pending;
+              badge.style.display = "inline-block";
+            }
+          }
+        } catch (e) {
+          /* silencioso */
+        }
+      }
+
+      // ============================================
+      // UTILITÁRIOS
+      // ============================================
+
+      function formatNumber(n) {
+        if (!n && n !== 0) return "0.00";
+        return parseFloat(n).toLocaleString("pt-MZ", {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2,
+        });
+      }
+
+      function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("open");
+        document.getElementById("sidebarOverlay").classList.toggle("show");
+      }
+
+      async function logout() {
+        if (!confirm("Tem certeza que deseja sair?")) return;
+        try {
+          await fetch(`${API_BASE}/admin/auth/logout`, {
+            method: "POST",
+            credentials: "include",
+          });
+          window.location.href = "index.html";
+        } catch (e) {
+          window.location.href = "index.html";
+        }
+      }
+
+      function showToast(message, type = "") {
+        const toast = document.getElementById("toast");
+        toast.textContent = message;
+        toast.className = "toast " + type;
+        void toast.offsetWidth;
+        toast.classList.add("show");
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>

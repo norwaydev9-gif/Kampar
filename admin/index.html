@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <meta name="theme-color" content="#0a0e1a" />
+    <title>Luminary — Admin</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #0a0e1a;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        color: #fff;
+        background-image: radial-gradient(
+            circle at 15% 20%,
+            rgba(19, 168, 119, 0.08),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 85% 80%,
+            rgba(229, 57, 53, 0.05),
+            transparent 40%
+          );
+      }
+
+      .login-card {
+        background: #151b2e;
+        border-radius: 20px;
+        padding: 40px;
+        max-width: 420px;
+        width: 100%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        border: 1px solid #2a3350;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .login-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #e53935, #ff6f60, #13a877);
+      }
+
+      .logo {
+        text-align: center;
+        margin-bottom: 32px;
+      }
+
+      .logo-mark {
+        width: 64px;
+        height: 64px;
+        background: linear-gradient(135deg, #13a877, #1fe3a2);
+        border-radius: 18px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 30px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 14px;
+        box-shadow: 0 8px 24px rgba(19, 168, 119, 0.3);
+      }
+
+      .logo h1 {
+        color: #fff;
+        font-size: 26px;
+        font-weight: 700;
+        font-family: "Manrope", sans-serif;
+        letter-spacing: -0.5px;
+      }
+
+      .logo p {
+        color: #6b7f94;
+        font-size: 13px;
+        margin-top: 4px;
+      }
+
+      .admin-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(229, 57, 53, 0.15);
+        color: #ff6f60;
+        font-size: 10px;
+        font-weight: 700;
+        padding: 4px 14px;
+        border-radius: 20px;
+        letter-spacing: 1.5px;
+        margin-top: 10px;
+        text-transform: uppercase;
+      }
+
+      .admin-badge svg {
+        width: 11px;
+        height: 11px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .field {
+        margin-bottom: 20px;
+      }
+
+      .field label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #b0b8c4;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+
+      .field label svg {
+        width: 13px;
+        height: 13px;
+        stroke: #6b7f94;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .field .input-wrap {
+        position: relative;
+      }
+
+      .field input {
+        width: 100%;
+        padding: 14px 16px;
+        padding-right: 44px;
+        background: #0a0e1a;
+        border: 2px solid #2a3350;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 15px;
+        outline: none;
+        transition: all 0.2s;
+        font-family: inherit;
+      }
+
+      .field input:focus {
+        border-color: #13a877;
+        box-shadow: 0 0 0 4px rgba(19, 168, 119, 0.1);
+      }
+
+      .field input::placeholder {
+        color: #4a5568;
+      }
+
+      .toggle-password {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #6b7f94;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 8px;
+        border-radius: 6px;
+        transition: all 0.2s;
+      }
+
+      .toggle-password:hover {
+        background: #2a3350;
+        color: #fff;
+      }
+
+      .error-text {
+        display: block;
+        min-height: 16px;
+        margin-top: 6px;
+        color: #ff6f60;
+        font-size: 12px;
+      }
+
+      .btn-login {
+        width: 100%;
+        padding: 16px;
+        background: linear-gradient(135deg, #13a877, #1fe3a2);
+        color: #fff;
+        border: none;
+        border-radius: 14px;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 4px 16px rgba(19, 168, 119, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-family: inherit;
+        margin-top: 8px;
+      }
+
+      .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(19, 168, 119, 0.35);
+      }
+
+      .btn-login:active {
+        transform: scale(0.98);
+      }
+
+      .btn-login:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .loading-spinner {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-top-color: #fff;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .security-note {
+        margin-top: 24px;
+        padding: 14px 16px;
+        background: rgba(229, 57, 53, 0.08);
+        border: 1px solid rgba(229, 57, 53, 0.2);
+        border-radius: 12px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .security-note .icon {
+        flex-shrink: 0;
+        color: #ff6f60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .security-note .icon svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .security-note p {
+        color: #8a9bb0;
+        font-size: 11px;
+        line-height: 1.5;
+      }
+
+      .security-note strong {
+        color: #ff6f60;
+      }
+
+      .toast {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: #101a26;
+        color: #fff;
+        padding: 14px 24px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 500;
+        opacity: 0;
+        transition: all 0.3s;
+        pointer-events: none;
+        max-width: 90%;
+        z-index: 2000;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        border: 1px solid #2a3350;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .toast.success {
+        background: #13a877;
+        border-color: #13a877;
+      }
+
+      .toast.error {
+        background: #e53935;
+        border-color: #e53935;
+      }
+
+      @media (max-width: 480px) {
+        .login-card {
+          padding: 30px 24px;
+        }
+        .logo h1 {
+          font-size: 22px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-card">
+      <!-- Logo -->
+      <div class="logo">
+        <div class="logo-mark">L</div>
+        <h1>Luminary</h1>
+        <p>Painel Administrativo</p>
+        <span class="admin-badge">
+          <svg viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          Acesso Restrito
+        </span>
+      </div>
+
+      <!-- Form -->
+      <form id="adminLoginForm">
+        <div class="field">
+          <label for="email">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+              ></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            Email do Administrador
+          </label>
+          <div class="input-wrap">
+            <input
+              type="email"
+              id="email"
+              placeholder="admin@luminary.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <span class="error-text" id="emailError"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">
+            <svg viewBox="0 0 24 24">
+              <path
+                d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"
+              ></path>
+            </svg>
+            Palavra-passe
+          </label>
+          <div class="input-wrap">
+            <input
+              type="password"
+              id="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="toggle-password" id="togglePassword">
+              Mostrar
+            </button>
+          </div>
+          <span class="error-text" id="passwordError"></span>
+        </div>
+
+        <button type="submit" class="btn-login" id="loginBtn">
+          <span id="btnText">Entrar no Painel</span>
+        </button>
+      </form>
+
+      <!-- Security Note -->
+      <div class="security-note">
+        <span class="icon">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"
+            ></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </span>
+        <p>
+          <strong>Aviso:</strong> Esta área é restrita a administradores
+          autorizados. Todas as ações são registadas e monitorizadas.
+        </p>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+      // ============================================
+      // ADMIN LOGIN
+      // ============================================
+
+      const API_BASE = "https://luminary-api.tonnymetagamer.workers.dev";
+
+      const form = document.getElementById("adminLoginForm");
+      const email = document.getElementById("email");
+      const password = document.getElementById("password");
+      const emailError = document.getElementById("emailError");
+      const passwordError = document.getElementById("passwordError");
+      const toggle = document.getElementById("togglePassword");
+      const btn = document.getElementById("loginBtn");
+      const btnText = document.getElementById("btnText");
+      const toast = document.getElementById("toast");
+
+      // Mostrar/ocultar senha
+      toggle.onclick = () => {
+        const isPassword = password.type === "password";
+        password.type = isPassword ? "text" : "password";
+        toggle.textContent = isPassword ? "Ocultar" : "Mostrar";
+      };
+
+      // Toast
+      function showToast(message, type = "") {
+        toast.textContent = message;
+        toast.className = "toast " + type;
+        void toast.offsetWidth;
+        toast.classList.add("show");
+        clearTimeout(toast._timeout);
+        toast._timeout = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 4000);
+      }
+
+      // Validação
+      function validate() {
+        let ok = true;
+        emailError.textContent = "";
+        passwordError.textContent = "";
+
+        if (!email.value.trim()) {
+          emailError.textContent = "Informe o email";
+          ok = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+          emailError.textContent = "Email inválido";
+          ok = false;
+        }
+
+        if (!password.value) {
+          passwordError.textContent = "Informe a palavra-passe";
+          ok = false;
+        } else if (password.value.length < 6) {
+          passwordError.textContent = "Palavra-passe muito curta";
+          ok = false;
+        }
+
+        return ok;
+      }
+
+      // Submit
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        if (!validate()) return;
+
+        btn.disabled = true;
+        btnText.innerHTML = '<span class="loading-spinner"></span> A entrar...';
+
+        try {
+          const response = await fetch(`${API_BASE}/admin/auth/login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "include",
+            body: JSON.stringify({
+              email: email.value.trim().toLowerCase(),
+              password: password.value,
+            }),
+          });
+
+          const data = await response.json();
+
+          if (!response.ok || !data.ok) {
+            throw new Error(data.error || "Credenciais inválidas");
+          }
+
+          showToast(`Bem-vindo, ${data.admin.name}!`, "success");
+
+          // Guardar dados do admin
+          localStorage.setItem("luminary_admin", JSON.stringify(data.admin));
+
+          // Redirecionar após 1 segundo
+          setTimeout(() => {
+            window.location.href = "dashboard.html";
+          }, 1000);
+        } catch (error) {
+          console.error("Login error:", error);
+          showToast(error.message, "error");
+          btn.disabled = false;
+          btnText.textContent = "Entrar no Painel";
+        }
+      };
+
+      // Verificar se já está logado
+      (async () => {
+        try {
+          const response = await fetch(`${API_BASE}/admin/auth/me`, {
+            credentials: "include",
+          });
+          if (response.ok) {
+            const data = await response.json();
+            if (data.ok && data.authenticated) {
+              window.location.href = "dashboard.html";
+            }
+          }
+        } catch (e) {
+          // Não está logado, fica na página
+        }
+      })();
+    </script>
+  </body>
+</html>

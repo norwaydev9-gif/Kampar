@@ -638,26 +638,31 @@
         font-size: 13px;
       }
 
-      /* ---- Products ---- */
+      /* ---- Products (cartão grande, bem explicado) ---- */
       .products {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: 14px;
       }
       .product {
         border-radius: var(--radius-lg);
-        padding: 16px;
+        padding: 20px;
         display: flex;
-        gap: 14px;
-        align-items: center;
+        flex-direction: column;
+        gap: 16px;
       }
       .product:active {
-        transform: scale(0.98);
+        transform: scale(0.99);
+      }
+      .product-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
       }
       .product .p-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 14px;
+        width: 50px;
+        height: 50px;
+        border-radius: 15px;
         flex-shrink: 0;
         display: grid;
         place-items: center;
@@ -670,39 +675,118 @@
         height: 100%;
         object-fit: cover;
       }
-      .product .p-info {
+      .product-titles {
         flex: 1;
         min-width: 0;
       }
       .product .p-name {
-        font-size: 14.5px;
+        font-size: 16px;
         font-weight: 700;
       }
-      .product .p-meta {
-        font-size: 12px;
+      .product .p-tag {
+        font-size: 11.5px;
         color: var(--ink-faint);
         margin-top: 2px;
       }
-      .product .p-rate {
-        font-size: 12px;
+      .duration-pill {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
         font-weight: 700;
-        color: var(--up);
-        margin-top: 6px;
+        color: var(--ink-soft);
+        background: rgba(127, 127, 127, 0.08);
+        padding: 6px 11px;
+        border-radius: 999px;
+        flex-shrink: 0;
+        white-space: nowrap;
       }
+      html[data-theme="liquid"] .duration-pill {
+        background: rgba(255, 255, 255, 0.35);
+      }
+
+      .daily-highlight {
+        border-radius: 16px;
+        padding: 14px 16px;
+        background: linear-gradient(
+          135deg,
+          rgba(31, 157, 107, 0.14),
+          rgba(31, 157, 107, 0.04)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .daily-highlight .dh-label {
+        font-size: 11.5px;
+        color: var(--ink-faint);
+        font-weight: 600;
+      }
+      .daily-highlight .dh-value {
+        font-size: 21px;
+        font-weight: 800;
+        color: var(--up);
+        letter-spacing: -0.3px;
+        margin-top: 2px;
+      }
+      .daily-highlight .dh-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 11px;
+        background: rgba(31, 157, 107, 0.18);
+        color: var(--up);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+
+      .product-stats {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .product .p-stat {
+        padding: 10px 12px;
+        border-radius: 13px;
+        background: rgba(127, 127, 127, 0.07);
+      }
+      html[data-theme="liquid"] .product .p-stat {
+        background: rgba(255, 255, 255, 0.35);
+      }
+      .product .ps-label {
+        display: block;
+        font-size: 10.5px;
+        color: var(--ink-faint);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.3px;
+      }
+      .product .ps-value {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        margin-top: 2px;
+      }
+      .product .ps-value.up {
+        color: var(--up);
+      }
+
       .product .p-btn {
         border: none;
-        background: var(--ink);
-        color: var(--bg);
-        font-size: 12.5px;
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        color: #fff;
+        font-size: 13.5px;
         font-weight: 700;
-        padding: 9px 14px;
+        padding: 13px 14px;
         border-radius: 999px;
         cursor: pointer;
-        white-space: nowrap;
+        width: 100%;
+        box-shadow: 0 6px 18px var(--accent-glow);
         transition: transform 0.15s ease;
       }
       .product .p-btn:active {
-        transform: scale(0.92);
+        transform: scale(0.96);
       }
 
       /* ---- Bottom Nav ---- */
@@ -776,110 +860,6 @@
         padding: 40px 20px;
         color: var(--ink-faint);
         font-size: 13px;
-      }
-
-      /* ---- Referrals (compacto, tudo num só cartão) ---- */
-      .ref-card {
-        border-radius: var(--radius-lg);
-        overflow: hidden;
-      }
-      .ref-stats {
-        display: flex;
-        border-bottom: 1px solid var(--divider);
-      }
-      .ref-stat {
-        flex: 1;
-        text-align: center;
-        padding: 14px 6px;
-        border-right: 1px solid var(--divider);
-      }
-      .ref-stat:last-child {
-        border-right: none;
-      }
-      .ref-stat .rs-value {
-        display: block;
-        font-size: 16px;
-        font-weight: 700;
-        color: var(--ink);
-      }
-      .ref-stat .rs-value.accent {
-        color: var(--accent);
-      }
-      .ref-stat .rs-value.up {
-        color: var(--up);
-      }
-      .ref-stat .rs-label {
-        display: block;
-        font-size: 10px;
-        color: var(--ink-faint);
-        text-transform: uppercase;
-        letter-spacing: 0.3px;
-        margin-top: 3px;
-      }
-      .ref-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 15px;
-        border-bottom: 1px solid var(--divider);
-      }
-      .ref-row:last-child {
-        border-bottom: none;
-      }
-      .ref-avatar {
-        width: 30px;
-        height: 30px;
-        border-radius: 50%;
-        background: rgba(184, 134, 59, 0.14);
-        color: var(--accent);
-        display: grid;
-        place-items: center;
-        font-weight: 700;
-        font-size: 12px;
-        flex-shrink: 0;
-      }
-      .ref-info {
-        flex: 1;
-        min-width: 0;
-        display: flex;
-        align-items: center;
-        gap: 7px;
-      }
-      .ref-name {
-        font-size: 13.5px;
-        font-weight: 600;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-      .ref-status {
-        font-size: 10px;
-        font-weight: 700;
-        padding: 2px 8px;
-        border-radius: 999px;
-        flex-shrink: 0;
-      }
-      .ref-status.completed {
-        color: var(--up);
-        background: rgba(31, 157, 107, 0.12);
-      }
-      .ref-status.pending {
-        color: var(--accent);
-        background: rgba(184, 134, 59, 0.12);
-      }
-      .ref-amount {
-        font-size: 13px;
-        font-weight: 700;
-        color: var(--up);
-        white-space: nowrap;
-        flex-shrink: 0;
-      }
-      .ref-empty {
-        padding: 22px 16px;
-        text-align: center;
-        color: var(--ink-faint);
-        font-size: 12.5px;
-        line-height: 1.6;
       }
     </style>
   </head>
@@ -1215,49 +1195,6 @@
         </div>
         <div class="products" id="productsContainer">
           <div class="loading">A carregar...</div>
-        </div>
-      </div>
-
-      <!-- Referrals -->
-      <div class="section an" style="animation-delay: 0.36s">
-        <div class="section-head">
-          <h2>
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-              <circle cx="12" cy="7" r="4"></circle>
-            </svg>
-            Os Meus Convites
-          </h2>
-          <span class="sub">Ganha MZN 50 por amigo</span>
-        </div>
-
-        <div class="ref-card surface">
-          <div class="ref-stats">
-            <div class="ref-stat">
-              <span class="rs-value" id="refTotal">0</span>
-              <span class="rs-label">Total</span>
-            </div>
-            <div class="ref-stat">
-              <span class="rs-value up" id="refCompleted">0</span>
-              <span class="rs-label">Concluídos</span>
-            </div>
-            <div class="ref-stat">
-              <span class="rs-value accent" id="refEarned">MZN 0.00</span>
-              <span class="rs-label">Ganho</span>
-            </div>
-          </div>
-          <div id="referralsList">
-            <div class="ref-empty">A carregar...</div>
-          </div>
         </div>
       </div>
     </div>
@@ -1630,6 +1567,16 @@
       // ============================================
       // RENDER PRODUCTS
       // ============================================
+      function fmtMZN(n) {
+        return (
+          "MZN " +
+          (n || 0).toLocaleString("pt-PT", {
+            minimumFractionDigits: 0,
+            maximumFractionDigits: 0,
+          })
+        );
+      }
+
       function renderProducts(products) {
         const container = document.getElementById("productsContainer");
 
@@ -1638,29 +1585,64 @@
           return;
         }
 
+        const CLOCK_SVG =
+          '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>';
+        const TREND_SVG =
+          '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>';
+        const DEFAULT_ICON =
+          '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>';
+
         container.innerHTML = products
           .map((p) => {
             const price = parseFloat(p.price) || 0;
             const daily = parseFloat(p.daily_profit) || 0;
-            const rate = price > 0 ? ((daily / price) * 100).toFixed(1) : "0";
+            const days = parseInt(p.duration_days) || 0;
+            const totalProfit = daily * days;
 
             const iconContent = p.image_url
-              ? `<img src="${p.image_url}" alt="${p.name}" onerror="this.parentElement.innerHTML='<svg width=\\'22\\' height=\\'22\\' viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'2\\' stroke-linecap=\\'round\\' stroke-linejoin=\\'round\\'><polygon points=\\'13 2 3 14 12 14 11 22 21 10 12 10 13 2\\'></polygon></svg>'">`
-              : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>`;
+              ? `<img src="${p.image_url}" alt="${
+                  p.name
+                }" onerror="this.parentElement.innerHTML='${DEFAULT_ICON.replace(
+                  /'/g,
+                  "\\'"
+                )}'">`
+              : DEFAULT_ICON;
 
             return `
                 <div class="product surface">
-                    <div class="p-icon">${iconContent}</div>
-                    <div class="p-info">
-                        <div class="p-name">${p.name}</div>
-                        <div class="p-meta">Mín. MZN ${price.toFixed(0)} · ${
-              p.duration_days
-            } dias</div>
-                        <div class="p-rate">${rate}% ao dia</div>
+                    <div class="product-top">
+                        <div class="p-icon">${iconContent}</div>
+                        <div class="product-titles">
+                            <div class="p-name">${p.name}</div>
+                            <div class="p-tag">Projeto de investimento</div>
+                        </div>
+                        <div class="duration-pill">${CLOCK_SVG} ${days} dias</div>
                     </div>
+
+                    <div class="daily-highlight">
+                        <div>
+                            <div class="dh-label">Rendimento diário</div>
+                            <div class="dh-value">+ ${fmtMZN(daily)}</div>
+                        </div>
+                        <div class="dh-icon">${TREND_SVG}</div>
+                    </div>
+
+                    <div class="product-stats">
+                        <div class="p-stat">
+                            <span class="ps-label">Valor inicial</span>
+                            <span class="ps-value">${fmtMZN(price)}</span>
+                        </div>
+                        <div class="p-stat">
+                            <span class="ps-label">Em ${days} dias ganha</span>
+                            <span class="ps-value up">${fmtMZN(
+                              totalProfit
+                            )}</span>
+                        </div>
+                    </div>
+
                     <button class="p-btn" onclick="buyProduct('${
                       p.id
-                    }')">Investir</button>
+                    }')">Investir agora</button>
                 </div>
             `;
           })
@@ -1819,74 +1801,16 @@
       };
 
       // ============================================
-      // CARREGAR REFERRALS (versão única — a duplicada
-      // com bug do "refPaid" inexistente foi removida)
-      // ============================================
-      async function loadReferrals() {
-        const list = document.getElementById("referralsList");
-        if (!list) return;
-
-        try {
-          const res = await fetch(`${API_BASE}/referrals`, {
-            credentials: "include",
-          });
-          if (!res.ok) {
-            list.innerHTML = `<div class="ref-empty">Erro ao carregar</div>`;
-            return;
-          }
-
-          const data = await res.json();
-          if (!data.ok) return;
-
-          const { referrals, stats } = data;
-
-          document.getElementById("refTotal").textContent = stats?.total || 0;
-          document.getElementById("refCompleted").textContent =
-            stats?.completed || 0;
-          document.getElementById("refEarned").textContent = `MZN ${(
-            stats?.total_earned || 0
-          ).toFixed(2)}`;
-
-          if (!referrals || referrals.length === 0) {
-            list.innerHTML = `<div class="ref-empty">Ainda não convidaste ninguém.<br>Partilha o teu código acima.</div>`;
-            return;
-          }
-
-          list.innerHTML = referrals
-            .map((r) => {
-              const initial = (r.referee_name || "?").charAt(0).toUpperCase();
-              const isDone = r.status === "COMPLETED";
-              const statusClass = isDone ? "completed" : "pending";
-              const statusText = isDone ? "Concluído" : "Pendente";
-
-              return `
-          <div class="ref-row">
-            <div class="ref-avatar">${initial}</div>
-            <div class="ref-info">
-              <span class="ref-name">${r.referee_name || "Utilizador"}</span>
-              <span class="ref-status ${statusClass}">${statusText}</span>
-            </div>
-            <div class="ref-amount">+MZN ${parseFloat(r.reward_referrer || 0).toFixed(2)}</div>
-          </div>
-        `;
-            })
-            .join("");
-        } catch (e) {
-          console.error("Referrals error:", e);
-          list.innerHTML = `<div class="ref-empty">Erro ao carregar convites</div>`;
-        }
-      }
-      // ============================================
       // INIT
+      // (convites agora vivem em referrals.html,
+      // acessível a partir de Perfil > Indicações)
       // ============================================
       loadDashboard();
       updateNotifBadge();
-      loadReferrals();
 
       // Auto-refresh
       setInterval(loadDashboard, 15000);
       setInterval(updateNotifBadge, 10000);
-      setInterval(loadReferrals, 30000);
     </script>
   </body>
 </html>

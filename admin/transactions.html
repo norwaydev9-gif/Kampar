@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <meta name="theme-color" content="#0a0e1a" />
-    <title>Luminary Admin — Transações</title>
+    <title>Luminary Admin â€” TransaÃ§Ãµes</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
 
@@ -737,7 +737,7 @@
                 <path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
             </span>
-            <span>Usuários</span>
+            <span>UsuÃ¡rios</span>
           </a>
           <a href="deposits.html" class="nav-item">
             <span class="nav-icon">
@@ -746,7 +746,7 @@
                 <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
               </svg>
             </span>
-            <span>Depósitos</span>
+            <span>DepÃ³sitos</span>
             <span class="nav-badge" id="depositsBadge" style="display: none"
               >0</span
             >
@@ -787,7 +787,7 @@
                 <line x1="1" y1="10" x2="23" y2="10" />
               </svg>
             </span>
-            <span>Transações</span>
+            <span>TransaÃ§Ãµes</span>
           </a>
           <a href="settings.html" class="nav-item">
             <span class="nav-icon">
@@ -798,7 +798,7 @@
                 />
               </svg>
             </span>
-            <span>Configurações</span>
+            <span>ConfiguraÃ§Ãµes</span>
           </a>
           <a href="logs.html" class="nav-item">
             <span class="nav-icon">
@@ -838,16 +838,16 @@
       <main class="main-content">
         <div class="top-bar">
           <div style="display: flex; align-items: center; gap: 12px">
-            <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+            <button class="mobile-menu-btn" onclick="toggleSidebar()">â˜°</button>
             <div class="page-title">
               <h1>
                 <svg viewBox="0 0 24 24">
                   <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
                   <line x1="1" y1="10" x2="23" y2="10" />
                 </svg>
-                Transações
+                TransaÃ§Ãµes
               </h1>
-              <p>Histórico completo de todas as movimentações</p>
+              <p>HistÃ³rico completo de todas as movimentaÃ§Ãµes</p>
             </div>
           </div>
           <button class="refresh-btn" onclick="loadTransactions()">
@@ -869,7 +869,7 @@
                 <line x1="12" y1="1" x2="12" y2="23" />
                 <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
               </svg>
-              Depósitos
+              DepÃ³sitos
             </div>
             <div class="value green" id="statDeposits">MZN 0</div>
           </div>
@@ -914,7 +914,7 @@
                 <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
                 <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
               </svg>
-              Bónus
+              BÃ³nus
             </div>
             <div class="value orange" id="statBonuses">MZN 0</div>
           </div>
@@ -931,7 +931,7 @@
             <input
               type="text"
               id="searchInput"
-              placeholder="Buscar por usuário ou descrição..."
+              placeholder="Buscar por usuÃ¡rio ou descriÃ§Ã£o..."
               oninput="filterTransactions()"
             />
           </div>
@@ -959,7 +959,7 @@
               <line x1="12" y1="1" x2="12" y2="23" />
               <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
             </svg>
-            Depósitos
+            DepÃ³sitos
           </button>
           <button
             class="filter-btn"
@@ -1008,7 +1008,7 @@
               <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z" />
               <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z" />
             </svg>
-            Bónus
+            BÃ³nus
           </button>
           <button
             class="filter-btn"
@@ -1021,25 +1021,25 @@
               <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
               <path d="M16 3.13a4 4 0 0 1 0 7.75" />
             </svg>
-            Indicações
+            IndicaÃ§Ãµes
           </button>
         </div>
 
         <div class="table-card">
           <div class="table-header">
-            <h2>Histórico de Transações</h2>
-            <span class="count" id="transactionsCount">0 transações</span>
+            <h2>HistÃ³rico de TransaÃ§Ãµes</h2>
+            <span class="count" id="transactionsCount">0 transaÃ§Ãµes</span>
           </div>
           <div class="table-wrapper">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Usuário</th>
+                  <th>UsuÃ¡rio</th>
                   <th>Tipo</th>
                   <th>Valor</th>
                   <th>Saldo Antes</th>
                   <th>Saldo Depois</th>
-                  <th>Descrição</th>
+                  <th>DescriÃ§Ã£o</th>
                   <th>Data</th>
                   <th>Status</th>
                 </tr>
@@ -1049,7 +1049,7 @@
                   <td colspan="8">
                     <div class="loading">
                       <div class="loading-spinner"></div>
-                      <p style="margin-top: 12px">A carregar transações...</p>
+                      <p style="margin-top: 12px">A carregar transaÃ§Ãµes...</p>
                     </div>
                   </td>
                 </tr>
@@ -1067,7 +1067,7 @@
       // ADMIN TRANSACTIONS
       // ============================================
 
-      const API_BASE = "https://luminary-api.tonnymetagamer.workers.dev";
+      const API_BASE = "https://luminary-api.sitemz.workers.dev";
 
       let allTransactions = [];
       let filteredTransactions = [];
@@ -1075,7 +1075,7 @@
       let currentSearch = "";
 
       // ============================================
-      // INICIALIZAÇÃO
+      // INICIALIZAÃ‡ÃƒO
       // ============================================
 
       document.addEventListener("DOMContentLoaded", async () => {
@@ -1115,7 +1115,7 @@
       }
 
       // ============================================
-      // CARREGAR TRANSAÇÕES
+      // CARREGAR TRANSAÃ‡Ã•ES
       // ============================================
 
       async function loadTransactions() {
@@ -1136,7 +1136,7 @@
         } catch (error) {
           console.error("Erro:", error);
           document.getElementById("transactionsTableBody").innerHTML = `
-                    <tr><td colspan="8"><div class="loading"><p style="color:#ff6f60;">❌ Erro ao carregar transações</p></div></td></tr>
+                    <tr><td colspan="8"><div class="loading"><p style="color:#ff6f60;">âŒ Erro ao carregar transaÃ§Ãµes</p></div></td></tr>
                 `;
         }
       }
@@ -1187,7 +1187,7 @@
       }
 
       // ============================================
-      // ÍCONES SVG POR TIPO
+      // ÃCONES SVG POR TIPO
       // ============================================
 
       const TYPE_ICONS = {
@@ -1206,12 +1206,12 @@
       };
 
       const TYPE_LABELS = {
-        DEPOSIT: "Depósito",
+        DEPOSIT: "DepÃ³sito",
         WITHDRAWAL: "Saque",
         INVESTMENT: "Investimento",
         PROFIT: "Lucro",
-        BONUS: "Bónus",
-        REFERRAL: "Indicação",
+        BONUS: "BÃ³nus",
+        REFERRAL: "IndicaÃ§Ã£o",
       };
 
       // ============================================
@@ -1225,12 +1225,12 @@
           tbody.innerHTML = `
                     <tr><td colspan="8">
                         <div class="loading">
-                            <p>📭 Nenhuma transação encontrada</p>
+                            <p>ðŸ“­ Nenhuma transaÃ§Ã£o encontrada</p>
                         </div>
                     </td></tr>
                 `;
           document.getElementById("transactionsCount").textContent =
-            "0 transações";
+            "0 transaÃ§Ãµes";
           return;
         }
 
@@ -1303,7 +1303,7 @@
 
         document.getElementById(
           "transactionsCount"
-        ).textContent = `${filteredTransactions.length} transações`;
+        ).textContent = `${filteredTransactions.length} transaÃ§Ãµes`;
       }
 
       // ============================================
@@ -1372,7 +1372,7 @@
       }
 
       // ============================================
-      // UTILITÁRIOS
+      // UTILITÃRIOS
       // ============================================
 
       function formatNumber(n) {
@@ -1441,7 +1441,7 @@
       // ============================================
 
       setInterval(() => {
-        console.log("🔄 Auto-refresh transações...");
+        console.log("ðŸ”„ Auto-refresh transaÃ§Ãµes...");
         loadTransactions();
       }, 30000);
     </script>

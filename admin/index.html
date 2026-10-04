@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-MZ">
   <head>
     <meta charset="utf-8" />
@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <meta name="theme-color" content="#0a0e1a" />
-    <title>Luminary — Admin</title>
+    <title>Luminary â€” Admin</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
 
@@ -366,7 +366,7 @@
             <input
               type="email"
               id="email"
-              placeholder="admin@luminary.com"
+              placeholder="nome@gmail.com"
               autocomplete="email"
               required
             />
@@ -387,7 +387,7 @@
             <input
               type="password"
               id="password"
-              placeholder="••••••••"
+              placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
               autocomplete="current-password"
               required
             />
@@ -415,8 +415,8 @@
           </svg>
         </span>
         <p>
-          <strong>Aviso:</strong> Esta área é restrita a administradores
-          autorizados. Todas as ações são registadas e monitorizadas.
+          <strong>Aviso:</strong> Esta Ã¡rea Ã© restrita a administradores
+          autorizados. Todas as aÃ§Ãµes sÃ£o registadas e monitorizadas.
         </p>
       </div>
     </div>
@@ -429,7 +429,7 @@
       // ADMIN LOGIN
       // ============================================
 
-      const API_BASE = "https://luminary-api.tonnymetagamer.workers.dev";
+      const API_BASE = "https://luminary-api.sitemz.workers.dev";
 
       const form = document.getElementById("adminLoginForm");
       const email = document.getElementById("email");
@@ -460,7 +460,7 @@
         }, 4000);
       }
 
-      // Validação
+      // ValidaÃ§Ã£o
       function validate() {
         let ok = true;
         emailError.textContent = "";
@@ -470,7 +470,7 @@
           emailError.textContent = "Informe o email";
           ok = false;
         } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
-          emailError.textContent = "Email inválido";
+          emailError.textContent = "Email invÃ¡lido";
           ok = false;
         }
 
@@ -507,7 +507,7 @@
           const data = await response.json();
 
           if (!response.ok || !data.ok) {
-            throw new Error(data.error || "Credenciais inválidas");
+            throw new Error(data.error || "Credenciais invÃ¡lidas");
           }
 
           showToast(`Bem-vindo, ${data.admin.name}!`, "success");
@@ -515,7 +515,7 @@
           // Guardar dados do admin
           localStorage.setItem("luminary_admin", JSON.stringify(data.admin));
 
-          // Redirecionar após 1 segundo
+          // Redirecionar apÃ³s 1 segundo
           setTimeout(() => {
             window.location.href = "dashboard.html";
           }, 1000);
@@ -527,7 +527,7 @@
         }
       };
 
-      // Verificar se já está logado
+      // Verificar se jÃ¡ estÃ¡ logado
       (async () => {
         try {
           const response = await fetch(`${API_BASE}/admin/auth/me`, {
@@ -540,7 +540,7 @@
             }
           }
         } catch (e) {
-          // Não está logado, fica na página
+          // NÃ£o estÃ¡ logado, fica na pÃ¡gina
         }
       })();
     </script>

@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <meta name="theme-color" content="#0a0e1a" />
-    <title>Luminary Admin — Saques</title>
+    <title>Luminary Admin â€” Saques</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
 
@@ -885,41 +885,41 @@
 
         <nav class="sidebar-nav">
           <a href="dashboard.html" class="nav-item">
-            <span class="nav-icon">📊</span>
+            <span class="nav-icon">ðŸ“Š</span>
             <span>Dashboard</span>
           </a>
           <a href="users.html" class="nav-item">
-            <span class="nav-icon">👥</span>
-            <span>Usuários</span>
+            <span class="nav-icon">ðŸ‘¥</span>
+            <span>UsuÃ¡rios</span>
           </a>
           <a href="deposits.html" class="nav-item">
-            <span class="nav-icon">💰</span>
-            <span>Depósitos</span>
+            <span class="nav-icon">ðŸ’°</span>
+            <span>DepÃ³sitos</span>
             <span class="nav-badge" id="depositsBadge" style="display: none"
               >0</span
             >
           </a>
           <a href="withdrawals.html" class="nav-item active">
-            <span class="nav-icon">🏦</span>
+            <span class="nav-icon">ðŸ¦</span>
             <span>Saques</span>
             <span class="nav-badge" id="withdrawalBadge" style="display: none"
               >0</span
             >
           </a>
           <a href="products.html" class="nav-item">
-            <span class="nav-icon">📦</span>
+            <span class="nav-icon">ðŸ“¦</span>
             <span>Produtos</span>
           </a>
           <a href="transactions.html" class="nav-item">
-            <span class="nav-icon">💳</span>
-            <span>Transações</span>
+            <span class="nav-icon">ðŸ’³</span>
+            <span>TransaÃ§Ãµes</span>
           </a>
           <a href="settings.html" class="nav-item">
-            <span class="nav-icon">⚙️</span>
-            <span>Configurações</span>
+            <span class="nav-icon">âš™ï¸</span>
+            <span>ConfiguraÃ§Ãµes</span>
           </a>
           <a href="logs.html" class="nav-item">
-            <span class="nav-icon">📋</span>
+            <span class="nav-icon">ðŸ“‹</span>
             <span>Logs</span>
           </a>
         </nav>
@@ -932,16 +932,16 @@
               <div class="role" id="adminRole">SUPER_ADMIN</div>
             </div>
           </div>
-          <button class="logout-btn" onclick="logout()">🚪 Sair</button>
+          <button class="logout-btn" onclick="logout()">ðŸšª Sair</button>
         </div>
       </aside>
 
       <main class="main-content">
         <div class="top-bar">
           <div style="display: flex; align-items: center; gap: 12px">
-            <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+            <button class="mobile-menu-btn" onclick="toggleSidebar()">â˜°</button>
             <div class="page-title">
-              <h1>🏦 Gestão de Saques</h1>
+              <h1>ðŸ¦ GestÃ£o de Saques</h1>
               <p>Aprovar ou rejeitar pedidos de levantamento</p>
             </div>
           </div>
@@ -950,7 +950,7 @@
         <!-- Stats -->
         <div class="stats-mini">
           <div class="stat-mini warning">
-            <div class="label">⏳ Pendentes</div>
+            <div class="label">â³ Pendentes</div>
             <div class="value orange" id="pendingCount">0</div>
             <div
               style="font-size: 11px; color: #6b7f94; margin-top: 4px"
@@ -960,7 +960,7 @@
             </div>
           </div>
           <div class="stat-mini success">
-            <div class="label">✅ Aprovados</div>
+            <div class="label">âœ… Aprovados</div>
             <div class="value green" id="approvedCount">0</div>
             <div
               style="font-size: 11px; color: #6b7f94; margin-top: 4px"
@@ -970,11 +970,11 @@
             </div>
           </div>
           <div class="stat-mini danger">
-            <div class="label">❌ Rejeitados</div>
+            <div class="label">âŒ Rejeitados</div>
             <div class="value red" id="rejectedCount">0</div>
           </div>
           <div class="stat-mini">
-            <div class="label">💰 Total Processado</div>
+            <div class="label">ðŸ’° Total Processado</div>
             <div class="value" id="totalProcessed">MZN 0.00</div>
           </div>
         </div>
@@ -986,31 +986,31 @@
             data-filter="all"
             onclick="setFilter(this, 'all')"
           >
-            📋 Todos <span class="count-badge" id="countAll">0</span>
+            ðŸ“‹ Todos <span class="count-badge" id="countAll">0</span>
           </button>
           <button
             class="filter-btn pending"
             data-filter="pending"
             onclick="setFilter(this, 'pending')"
           >
-            ⏳ Pendentes <span class="count-badge" id="countPending">0</span>
+            â³ Pendentes <span class="count-badge" id="countPending">0</span>
           </button>
           <button
             class="filter-btn approved"
             data-filter="approved"
             onclick="setFilter(this, 'approved')"
           >
-            ✅ Aprovados <span class="count-badge" id="countApproved">0</span>
+            âœ… Aprovados <span class="count-badge" id="countApproved">0</span>
           </button>
           <button
             class="filter-btn rejected"
             data-filter="rejected"
             onclick="setFilter(this, 'rejected')"
           >
-            ❌ Rejeitados <span class="count-badge" id="countRejected">0</span>
+            âŒ Rejeitados <span class="count-badge" id="countRejected">0</span>
           </button>
           <button class="refresh-btn" onclick="loadWithdrawals()">
-            🔄 Atualizar
+            ðŸ”„ Atualizar
           </button>
         </div>
 
@@ -1024,14 +1024,14 @@
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>Usuário</th>
+                  <th>UsuÃ¡rio</th>
                   <th>Valor</th>
                   <th>Taxa</th>
                   <th>Total</th>
-                  <th>Conta Bancária</th>
+                  <th>Conta BancÃ¡ria</th>
                   <th>Data</th>
                   <th>Status</th>
-                  <th>Ações</th>
+                  <th>AÃ§Ãµes</th>
                 </tr>
               </thead>
               <tbody id="withdrawalsTableBody">
@@ -1050,13 +1050,13 @@
       </main>
     </div>
 
-    <!-- Modal: Detalhes + Ação -->
+    <!-- Modal: Detalhes + AÃ§Ã£o -->
     <div class="modal-overlay" id="detailsModal">
       <div class="modal">
         <div class="modal-header">
           <h3 id="modalTitle">Detalhes do Saque</h3>
           <button class="modal-close" onclick="closeModal('detailsModal')">
-            ✕
+            âœ•
           </button>
         </div>
         <div class="modal-body" id="detailsBody"></div>
@@ -1068,22 +1068,22 @@
     <div class="modal-overlay" id="rejectModal">
       <div class="modal">
         <div class="modal-header">
-          <h3>❌ Rejeitar Saque</h3>
+          <h3>âŒ Rejeitar Saque</h3>
           <button class="modal-close" onclick="closeModal('rejectModal')">
-            ✕
+            âœ•
           </button>
         </div>
         <div class="modal-body">
           <p style="color: #b0b8c4; font-size: 13px; margin-bottom: 16px">
-            Ao rejeitar, o usuário será notificado e o valor não será debitado.
+            Ao rejeitar, o usuÃ¡rio serÃ¡ notificado e o valor nÃ£o serÃ¡ debitado.
             Por favor, informe o motivo:
           </p>
           <div class="form-field">
-            <label>Motivo da rejeição</label>
+            <label>Motivo da rejeiÃ§Ã£o</label>
             <textarea
               id="rejectReason"
               rows="3"
-              placeholder="Ex: Dados bancários incorretos, conta não corresponde ao titular..."
+              placeholder="Ex: Dados bancÃ¡rios incorretos, conta nÃ£o corresponde ao titular..."
             ></textarea>
           </div>
         </div>
@@ -1092,7 +1092,7 @@
             Cancelar
           </button>
           <button class="btn btn-danger" onclick="confirmReject()">
-            ❌ Confirmar Rejeição
+            âŒ Confirmar RejeiÃ§Ã£o
           </button>
         </div>
       </div>
@@ -1105,7 +1105,7 @@
       // ADMIN WITHDRAWALS
       // ============================================
 
-      const API_BASE = "https://luminary-api.tonnymetagamer.workers.dev";
+      const API_BASE = "https://luminary-api.sitemz.workers.dev";
 
       let allWithdrawals = [];
       let filteredWithdrawals = [];
@@ -1113,7 +1113,7 @@
       let selectedWithdrawal = null;
 
       // ============================================
-      // INICIALIZAÇÃO
+      // INICIALIZAÃ‡ÃƒO
       // ============================================
 
       document.addEventListener("DOMContentLoaded", async () => {
@@ -1175,7 +1175,7 @@
         } catch (error) {
           console.error("Erro:", error);
           document.getElementById("withdrawalsTableBody").innerHTML = `
-                    <tr><td colspan="8"><div class="loading"><p style="color:#ff6f60;">❌ Erro ao carregar saques</p></div></td></tr>
+                    <tr><td colspan="8"><div class="loading"><p style="color:#ff6f60;">âŒ Erro ao carregar saques</p></div></td></tr>
                 `;
         }
       }
@@ -1215,7 +1215,7 @@
           tbody.innerHTML = `
             <tr><td colspan="8">
                 <div class="loading">
-                    <p>📭 Nenhum saque encontrado</p>
+                    <p>ðŸ“­ Nenhum saque encontrado</p>
                 </div>
             </td></tr>
         `;
@@ -1278,11 +1278,11 @@
                         ${
                           isPending
                             ? `
-                            <button class="action-btn approve" onclick="approveWithdrawal('${w.id}')">✅ Aprovar</button>
-                            <button class="action-btn reject" onclick="openRejectModal('${w.id}')">❌ Rejeitar</button>
+                            <button class="action-btn approve" onclick="approveWithdrawal('${w.id}')">âœ… Aprovar</button>
+                            <button class="action-btn reject" onclick="openRejectModal('${w.id}')">âŒ Rejeitar</button>
                         `
                             : `
-                            <button class="action-btn details" onclick="openDetails('${w.id}')">👁️ Detalhes</button>
+                            <button class="action-btn details" onclick="openDetails('${w.id}')">ðŸ‘ï¸ Detalhes</button>
                         `
                         }
                     </div>
@@ -1359,7 +1359,7 @@
         const withdrawal = allWithdrawals.find((w) => w.id === id);
         if (!withdrawal) return;
 
-        // Abrir modal bonito de confirmação
+        // Abrir modal bonito de confirmaÃ§Ã£o
         openApproveModal(withdrawal);
       }
 
@@ -1391,7 +1391,7 @@
                 padding: 20px; text-align: center; color: #fff;
                 position: relative;
             ">
-                <div style="font-size: 40px; margin-bottom: 4px;">✅</div>
+                <div style="font-size: 40px; margin-bottom: 4px;">âœ…</div>
                 <h3 style="margin: 0; font-size: 18px; font-weight: 700;">
                     Aprovar Saque
                 </h3>
@@ -1399,7 +1399,7 @@
 
             <!-- Body -->
             <div style="padding: 20px;">
-                <!-- Usuário + Banco (linha única) -->
+                <!-- UsuÃ¡rio + Banco (linha Ãºnica) -->
                 <div style="
                     background: #1a2138;
                     border-radius: 10px;
@@ -1407,13 +1407,13 @@
                     margin-bottom: 12px;
                 ">
                     <div style="display: flex; justify-content: space-between; padding: 4px 0; font-size: 13px;">
-                        <span style="color: #6b7f94;">👤 Usuário</span>
+                        <span style="color: #6b7f94;">ðŸ‘¤ UsuÃ¡rio</span>
                         <span style="color: #fff; font-weight: 600;">${
                           withdrawal.user_name || "-"
                         }</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; padding: 4px 0; font-size: 13px;">
-                        <span style="color: #6b7f94;">📱 Telefone</span>
+                        <span style="color: #6b7f94;">ðŸ“± Telefone</span>
                         <span style="color: #fff; font-weight: 600;">${
                           withdrawal.phone_number || "-"
                         }</span>
@@ -1429,7 +1429,7 @@
                     margin-bottom: 12px;
                 ">
                     <div style="font-size: 10px; color: #13a877; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; margin-bottom: 6px;">
-                        🏦 Conta para Transferência
+                        ðŸ¦ Conta para TransferÃªncia
                     </div>
                     <div style="display: flex; justify-content: space-between; padding: 3px 0; font-size: 13px;">
                         <span style="color: #6b7f94;">Banco</span>
@@ -1447,7 +1447,7 @@
                     </div>
                 </div>
 
-                <!-- Valores (linha única) -->
+                <!-- Valores (linha Ãºnica) -->
                 <div style="
                     background: #1a2138;
                     border-radius: 10px;
@@ -1474,7 +1474,7 @@
                     </div>
                 </div>
 
-                <!-- Botões -->
+                <!-- BotÃµes -->
                 <div style="display: flex; gap: 8px;">
                     <button onclick="closeApproveModal()" style="
                         flex: 1; padding: 12px;
@@ -1491,7 +1491,7 @@
                         font-size: 14px; font-weight: 700;
                         cursor: pointer; font-family: inherit;
                         box-shadow: 0 4px 12px rgba(19,168,119,0.3);
-                    ">✅ Confirmar</button>
+                    ">âœ… Confirmar</button>
                 </div>
             </div>
         </div>
@@ -1511,7 +1511,7 @@
       async function confirmApprove(id) {
         const btn = event.target;
         btn.disabled = true;
-        btn.innerHTML = "⏳ A processar...";
+        btn.innerHTML = "â³ A processar...";
 
         try {
           const response = await fetch(
@@ -1544,15 +1544,15 @@
           closeApproveModal();
 
           // Toast de sucesso
-          showToast("✅ Saque aprovado com sucesso!", "success");
+          showToast("âœ… Saque aprovado com sucesso!", "success");
 
           // Recarregar lista
           await loadWithdrawals();
         } catch (error) {
           console.error("Erro:", error);
-          showToast(`❌ ${error.message}`, "error");
+          showToast(`âŒ ${error.message}`, "error");
           btn.disabled = false;
-          btn.innerHTML = "✅ Aprovar Saque";
+          btn.innerHTML = "âœ… Aprovar Saque";
         }
       }
 
@@ -1564,60 +1564,60 @@
         const withdrawal = allWithdrawals.find((w) => w.id === id);
         if (!withdrawal) return;
 
-        // Motivos pré-definidos profissionais
+        // Motivos prÃ©-definidos profissionais
         const rejectionReasons = [
           {
-            icon: "🏦",
-            title: "Dados bancários incorretos",
-            text: "Os dados bancários fornecidos estão incorretos ou incompletos. Por favor, verifique o número da conta e o nome do titular e volte a submeter o pedido de levantamento.",
+            icon: "ðŸ¦",
+            title: "Dados bancÃ¡rios incorretos",
+            text: "Os dados bancÃ¡rios fornecidos estÃ£o incorretos ou incompletos. Por favor, verifique o nÃºmero da conta e o nome do titular e volte a submeter o pedido de levantamento.",
           },
           {
-            icon: "👤",
-            title: "Conta não corresponde ao titular",
-            text: "A conta bancária indicada não corresponde ao titular da conta Luminary. Por motivos de segurança, apenas são permitidos levantamentos para contas cujo titular seja o próprio usuário registado.",
+            icon: "ðŸ‘¤",
+            title: "Conta nÃ£o corresponde ao titular",
+            text: "A conta bancÃ¡ria indicada nÃ£o corresponde ao titular da conta Luminary. Por motivos de seguranÃ§a, apenas sÃ£o permitidos levantamentos para contas cujo titular seja o prÃ³prio usuÃ¡rio registado.",
           },
           {
-            icon: "📱",
-            title: "Número M-Pesa/e-Mola inválido",
-            text: "O número de telefone associado à conta M-Pesa/e-Mola é inválido ou não está ativo. Por favor, verifique se o número está correto e ativo e volte a submeter o pedido.",
+            icon: "ðŸ“±",
+            title: "NÃºmero M-Pesa/e-Mola invÃ¡lido",
+            text: "O nÃºmero de telefone associado Ã  conta M-Pesa/e-Mola Ã© invÃ¡lido ou nÃ£o estÃ¡ ativo. Por favor, verifique se o nÃºmero estÃ¡ correto e ativo e volte a submeter o pedido.",
           },
           {
-            icon: "💳",
+            icon: "ðŸ’³",
             title: "Saldo insuficiente no momento",
-            text: "O seu saldo é insuficiente para cobrir o valor do levantamento mais a taxa aplicável. Por favor, verifique o seu saldo disponível e ajuste o valor do pedido.",
+            text: "O seu saldo Ã© insuficiente para cobrir o valor do levantamento mais a taxa aplicÃ¡vel. Por favor, verifique o seu saldo disponÃ­vel e ajuste o valor do pedido.",
           },
           {
-            icon: "⚠️",
+            icon: "âš ï¸",
             title: "Atividade suspeita detetada",
-            text: "Detetámos atividade invulgar na sua conta. Por motivos de segurança, o seu pedido foi rejeitado temporariamente. Contacte o suporte para mais informações.",
+            text: "DetetÃ¡mos atividade invulgar na sua conta. Por motivos de seguranÃ§a, o seu pedido foi rejeitado temporariamente. Contacte o suporte para mais informaÃ§Ãµes.",
           },
           {
-            icon: "🔒",
+            icon: "ðŸ”’",
             title: "Conta temporariamente suspensa",
-            text: "A sua conta encontra-se temporariamente suspensa para verificação. Não é possível processar levantamentos neste momento. Contacte o suporte para regularizar a situação.",
+            text: "A sua conta encontra-se temporariamente suspensa para verificaÃ§Ã£o. NÃ£o Ã© possÃ­vel processar levantamentos neste momento. Contacte o suporte para regularizar a situaÃ§Ã£o.",
           },
           {
-            icon: "📋",
-            title: "Documentação pendente",
-            text: "É necessário completar a verificação de identidade antes de processar levantamentos. Por favor, envie os documentos solicitados para o suporte.",
+            icon: "ðŸ“‹",
+            title: "DocumentaÃ§Ã£o pendente",
+            text: "Ã‰ necessÃ¡rio completar a verificaÃ§Ã£o de identidade antes de processar levantamentos. Por favor, envie os documentos solicitados para o suporte.",
           },
           {
-            icon: "⏰",
-            title: "Fora do horário de processamento",
-            text: "Os levantamentos são processados apenas em horário laboral (Segunda a Sexta, 08:00 - 17:00). O seu pedido será processado no próximo dia útil.",
+            icon: "â°",
+            title: "Fora do horÃ¡rio de processamento",
+            text: "Os levantamentos sÃ£o processados apenas em horÃ¡rio laboral (Segunda a Sexta, 08:00 - 17:00). O seu pedido serÃ¡ processado no prÃ³ximo dia Ãºtil.",
           },
           {
-            icon: "💰",
-            title: "Limite diário excedido",
-            text: "Atingiu o limite diário de levantamento permitido. Por favor, aguarde 24 horas ou contacte o suporte para aumentar o seu limite.",
+            icon: "ðŸ’°",
+            title: "Limite diÃ¡rio excedido",
+            text: "Atingiu o limite diÃ¡rio de levantamento permitido. Por favor, aguarde 24 horas ou contacte o suporte para aumentar o seu limite.",
           },
           {
-            icon: "🔍",
-            title: "Verificação de segurança em curso",
-            text: "O seu pedido está em processo de verificação de segurança. Por favor, aguarde até 24 horas. Se necessário, contacte o suporte.",
+            icon: "ðŸ”",
+            title: "VerificaÃ§Ã£o de seguranÃ§a em curso",
+            text: "O seu pedido estÃ¡ em processo de verificaÃ§Ã£o de seguranÃ§a. Por favor, aguarde atÃ© 24 horas. Se necessÃ¡rio, contacte o suporte.",
           },
           {
-            icon: "✏️",
+            icon: "âœï¸",
             title: "Outro motivo",
             text: "",
           },
@@ -1653,12 +1653,12 @@
                 padding: 20px; text-align: center; color: #fff;
                 flex-shrink: 0;
             ">
-                <div style="font-size: 40px; margin-bottom: 4px;">❌</div>
+                <div style="font-size: 40px; margin-bottom: 4px;">âŒ</div>
                 <h3 style="margin: 0; font-size: 18px; font-weight: 700;">
                     Rejeitar Saque
                 </h3>
                 <p style="margin: 6px 0 0; opacity: 0.9; font-size: 12px;">
-                    Selecione ou escreva o motivo da rejeição
+                    Selecione ou escreva o motivo da rejeiÃ§Ã£o
                 </p>
             </div>
 
@@ -1670,7 +1670,7 @@
                 flex-shrink: 0;
             ">
                 <div style="display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px;">
-                    <span style="color: #6b7f94;">👤 ${
+                    <span style="color: #6b7f94;">ðŸ‘¤ ${
                       withdrawal.user_name || "-"
                     }</span>
                     <span style="color: #ff6f60; font-weight: 700;">MZN ${formatNumber(
@@ -1678,9 +1678,9 @@
                     )}</span>
                 </div>
                 <div style="font-size: 11px; color: #6b7f94;">
-                    🏦 ${getBankName(
+                    ðŸ¦ ${getBankName(
                       withdrawal.bank_name || withdrawal.bank_code
-                    )} • ${
+                    )} â€¢ ${
           withdrawal.bank_account || withdrawal.account_number || "-"
         }
                 </div>
@@ -1698,7 +1698,7 @@
                     text-transform: uppercase; letter-spacing: 0.5px;
                     font-weight: 700; margin-bottom: 10px;
                 ">
-                    📋 Motivos frequentes
+                    ðŸ“‹ Motivos frequentes
                 </div>
 
                 <div id="reasonsList" style="display: grid; gap: 8px; margin-bottom: 16px;">
@@ -1746,7 +1746,7 @@
                                 font-size: 12px;
                                 color: transparent;
                                 transition: all 0.2s;
-                            ">✓</div>
+                            ">âœ“</div>
                         </div>
                     `
                       )
@@ -1759,9 +1759,9 @@
                     text-transform: uppercase; letter-spacing: 0.5px;
                     font-weight: 700; margin-bottom: 8px;
                 ">
-                    ✏️ Motivo (editável)
+                    âœï¸ Motivo (editÃ¡vel)
                 </div>
-                <textarea id="rejectReasonCustom" rows="4" placeholder="O motivo selecionado aparecerá aqui. Pode editar ou escrever um personalizado..." style="
+                <textarea id="rejectReasonCustom" rows="4" placeholder="O motivo selecionado aparecerÃ¡ aqui. Pode editar ou escrever um personalizado..." style="
                     width: 100%; padding: 12px 14px;
                     background: #0a0e1a;
                     border: 2px solid #2a3350;
@@ -1774,7 +1774,7 @@
                 " onfocus="this.style.borderColor='#e53935'" onblur="this.style.borderColor='#2a3350'"></textarea>
             </div>
 
-            <!-- Botões -->
+            <!-- BotÃµes -->
             <div style="
                 padding: 16px 20px;
                 border-top: 1px solid #2a3350;
@@ -1800,7 +1800,7 @@
                     cursor: not-allowed; font-family: inherit;
                     box-shadow: 0 4px 12px rgba(229,57,53,0.3);
                     opacity: 0.5;
-                ">❌ Confirmar Rejeição</button>
+                ">âŒ Confirmar RejeiÃ§Ã£o</button>
             </div>
         </div>
     `;
@@ -1833,7 +1833,7 @@
       // ============================================
 
       function selectReason(index, title, text) {
-        // Remover seleção de todos
+        // Remover seleÃ§Ã£o de todos
         document.querySelectorAll(".reason-item").forEach((item) => {
           item.classList.remove("selected");
           item.style.borderColor = "#2a3350";
@@ -1863,18 +1863,18 @@
         if (title === "Outro motivo") {
           textarea.value = "";
           textarea.placeholder =
-            "Escreva o motivo personalizado da rejeição...";
+            "Escreva o motivo personalizado da rejeiÃ§Ã£o...";
           textarea.focus();
         } else {
           textarea.value = text;
         }
 
-        // Habilitar botão
+        // Habilitar botÃ£o
         updateConfirmButton();
       }
 
       // ============================================
-      // ATUALIZAR ESTADO DO BOTÃO
+      // ATUALIZAR ESTADO DO BOTÃƒO
       // ============================================
 
       function updateConfirmButton() {
@@ -1894,7 +1894,7 @@
         }
       }
 
-      // Detectar alteração no textarea
+      // Detectar alteraÃ§Ã£o no textarea
       document.addEventListener("input", function (e) {
         if (e.target && e.target.id === "rejectReasonCustom") {
           updateConfirmButton();
@@ -1902,7 +1902,7 @@
       });
 
       // ============================================
-      // CONFIRMAR REJEIÇÃO
+      // CONFIRMAR REJEIÃ‡ÃƒO
       // ============================================
 
       async function confirmRejectCustom(id) {
@@ -1911,13 +1911,13 @@
           .value.trim();
 
         if (!reason) {
-          showToast("❌ Informe o motivo da rejeição", "error");
+          showToast("âŒ Informe o motivo da rejeiÃ§Ã£o", "error");
           return;
         }
 
         const btn = document.getElementById("confirmRejectBtn");
         btn.disabled = true;
-        btn.innerHTML = "⏳ A processar...";
+        btn.innerHTML = "â³ A processar...";
 
         try {
           const response = await fetch(
@@ -1948,13 +1948,13 @@
           }
 
           closeRejectModalCustom();
-          showToast("❌ Saque rejeitado com sucesso", "success");
+          showToast("âŒ Saque rejeitado com sucesso", "success");
           await loadWithdrawals();
         } catch (error) {
           console.error("Erro:", error);
-          showToast(`❌ ${error.message}`, "error");
+          showToast(`âŒ ${error.message}`, "error");
           btn.disabled = false;
-          btn.innerHTML = "❌ Confirmar Rejeição";
+          btn.innerHTML = "âŒ Confirmar RejeiÃ§Ã£o";
         }
       }
 
@@ -1979,7 +1979,7 @@
 
         document.getElementById("detailsBody").innerHTML = `
                 <div class="detail-section">
-                    <h4>👤 Usuário</h4>
+                    <h4>ðŸ‘¤ UsuÃ¡rio</h4>
                     <div class="detail-row">
                         <span class="label">Nome:</span>
                         <span class="value">${w.user_name || "-"}</span>
@@ -1991,7 +1991,7 @@
                 </div>
 
                 <div class="detail-section">
-                    <h4>💰 Valores</h4>
+                    <h4>ðŸ’° Valores</h4>
                     <div class="detail-row">
                         <span class="label">Valor Solicitado:</span>
                         <span class="value">MZN ${formatNumber(w.amount)}</span>
@@ -2011,7 +2011,7 @@
                 </div>
 
                 <div class="detail-section">
-                    <h4>🏦 Conta Bancária</h4>
+                    <h4>ðŸ¦ Conta BancÃ¡ria</h4>
                     <div class="detail-row">
                         <span class="label">Titular:</span>
                         <span class="value">${w.account_name || "-"}</span>
@@ -2023,7 +2023,7 @@
                         }</span>
                     </div>
                     <div class="detail-row">
-                        <span class="label">Número:</span>
+                        <span class="label">NÃºmero:</span>
                         <span class="value">${
                           w.bank_account || w.account_number || "-"
                         }</span>
@@ -2031,7 +2031,7 @@
                 </div>
 
                 <div class="detail-section">
-                    <h4>📋 Status</h4>
+                    <h4>ðŸ“‹ Status</h4>
                     <div class="detail-row">
                         <span class="label">Status:</span>
                         <span class="value"><span class="badge ${w.status.toLowerCase()}">${
@@ -2056,7 +2056,7 @@
                       w.rejection_reason
                         ? `
                     <div class="detail-row">
-                        <span class="label">Motivo da Rejeição:</span>
+                        <span class="label">Motivo da RejeiÃ§Ã£o:</span>
                         <span class="value red">${w.rejection_reason}</span>
                     </div>
                     `
@@ -2073,7 +2073,7 @@
       }
 
       // ============================================
-      // UTILITÁRIOS
+      // UTILITÃRIOS
       // ============================================
 
       function formatNumber(n) {
@@ -2088,7 +2088,7 @@
         if (!dateStr) return "-";
         const date = new Date(dateStr);
 
-        // Verificar se a data é válida
+        // Verificar se a data Ã© vÃ¡lida
         if (isNaN(date.getTime())) return "-";
 
         // Formato: 19/09/2026 14:35:22
@@ -2148,7 +2148,7 @@
       function startAutoRefresh() {
         if (autoRefreshInterval) clearInterval(autoRefreshInterval);
         autoRefreshInterval = setInterval(() => {
-          console.log("🔄 Auto-refresh saques...");
+          console.log("ðŸ”„ Auto-refresh saques...");
           loadWithdrawals();
         }, 15000);
       }
@@ -2158,13 +2158,13 @@
       });
 
       // ============================================
-      // TRADUZIR CÓDIGO DO BANCO (apenas M-Pesa e e-Mola)
+      // TRADUZIR CÃ“DIGO DO BANCO (apenas M-Pesa e e-Mola)
       // ============================================
 
       function getBankName(code) {
         const banks = {
-          MZ0001: "📱 M-Pesa",
-          MZ0002: "💳 e-Mola",
+          MZ0001: "ðŸ“± M-Pesa",
+          MZ0002: "ðŸ’³ e-Mola",
         };
         return banks[code] || code || "-";
       }

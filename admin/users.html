@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <meta name="theme-color" content="#0a0e1a" />
-    <title>Luminary Admin â€” UsuÃ¡rios</title>
+    <title>Luminary Admin Ã¢â‚¬â€ UsuÃƒÂ¡rios</title>
     <link rel="stylesheet" href="admin.css" />
     <style>
       @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
@@ -891,7 +891,7 @@
                 <path d="M16 3.13a4 4 0 0 1 0 7.75" />
               </svg>
             </span>
-            <span>UsuÃ¡rios</span>
+            <span>UsuÃƒÂ¡rios</span>
           </a>
           <a href="deposits.html" class="nav-item">
             <span class="nav-icon">
@@ -900,7 +900,7 @@
                 <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
               </svg>
             </span>
-            <span>DepÃ³sitos</span>
+            <span>DepÃƒÂ³sitos</span>
             <span class="nav-badge" id="depositsBadge" style="display: none"
               >0</span
             >
@@ -941,7 +941,7 @@
                 <line x1="1" y1="10" x2="23" y2="10" />
               </svg>
             </span>
-            <span>TransaÃ§Ãµes</span>
+            <span>TransaÃƒÂ§ÃƒÂµes</span>
           </a>
           <a href="settings.html" class="nav-item">
             <span class="nav-icon">
@@ -952,7 +952,7 @@
                 />
               </svg>
             </span>
-            <span>ConfiguraÃ§Ãµes</span>
+            <span>ConfiguraÃƒÂ§ÃƒÂµes</span>
           </a>
           <a href="logs.html" class="nav-item">
             <span class="nav-icon">
@@ -993,7 +993,7 @@
       <main class="main-content">
         <div class="top-bar">
           <div style="display: flex; align-items: center; gap: 12px">
-            <button class="mobile-menu-btn" onclick="toggleSidebar()">â˜°</button>
+            <button class="mobile-menu-btn" onclick="toggleSidebar()">Ã¢ËœÂ°</button>
             <div class="page-title">
               <h1>
                 <svg viewBox="0 0 24 24">
@@ -1002,9 +1002,9 @@
                   <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
                   <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                 </svg>
-                GestÃ£o de UsuÃ¡rios
+                GestÃƒÂ£o de UsuÃƒÂ¡rios
               </h1>
-              <p>Gerir todos os usuÃ¡rios da plataforma</p>
+              <p>Gerir todos os usuÃƒÂ¡rios da plataforma</p>
             </div>
           </div>
         </div>
@@ -1123,21 +1123,21 @@
         <!-- Table -->
         <div class="table-card">
           <div class="table-header">
-            <h2>Lista de UsuÃ¡rios</h2>
-            <span class="count" id="usersCount">0 usuÃ¡rios</span>
+            <h2>Lista de UsuÃƒÂ¡rios</h2>
+            <span class="count" id="usersCount">0 usuÃƒÂ¡rios</span>
           </div>
           <div class="table-wrapper">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>UsuÃ¡rio</th>
+                  <th>UsuÃƒÂ¡rio</th>
                   <th>Telefone</th>
                   <th>Saldo</th>
                   <th>Referral</th>
                   <th>Role</th>
                   <th>Status</th>
                   <th>Data</th>
-                  <th>AÃ§Ãµes</th>
+                  <th>AÃƒÂ§ÃƒÂµes</th>
                 </tr>
               </thead>
               <tbody id="usersTableBody">
@@ -1145,7 +1145,7 @@
                   <td colspan="8">
                     <div class="loading">
                       <div class="loading-spinner"></div>
-                      <p style="margin-top: 12px">A carregar usuÃ¡rios...</p>
+                      <p style="margin-top: 12px">A carregar usuÃƒÂ¡rios...</p>
                     </div>
                   </td>
                 </tr>
@@ -1171,7 +1171,7 @@
             Ajustar Saldo
           </h3>
           <button class="modal-close" onclick="closeModal('balanceModal')">
-            âœ•
+            Ã¢Å“â€¢
           </button>
         </div>
         <div class="modal-body">
@@ -1193,7 +1193,7 @@
             <input
               type="text"
               id="balanceReason"
-              placeholder="Ex: BÃ³nus de compensaÃ§Ã£o"
+              placeholder="Ex: BÃƒÂ³nus de compensaÃƒÂ§ÃƒÂ£o"
             />
           </div>
         </div>
@@ -1218,7 +1218,7 @@
       </div>
     </div>
 
-    <!-- Modal: Detalhes do UsuÃ¡rio -->
+    <!-- Modal: Detalhes do UsuÃƒÂ¡rio -->
     <div class="modal-overlay" id="userModal">
       <div class="modal">
         <div class="modal-header">
@@ -1227,10 +1227,10 @@
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
               <circle cx="12" cy="7" r="4" />
             </svg>
-            Detalhes do UsuÃ¡rio
+            Detalhes do UsuÃƒÂ¡rio
           </h3>
           <button class="modal-close" onclick="closeModal('userModal')">
-            âœ•
+            Ã¢Å“â€¢
           </button>
         </div>
         <div class="modal-body" id="userDetailBody"></div>
@@ -1249,7 +1249,7 @@
       // ADMIN USERS
       // ============================================
 
-      const API_BASE = "https://luminary-api.tonnymetagamer.workers.dev";
+      const API_BASE = "https://luminary-api.sitemz.workers.dev";
 
       let allUsers = [];
       let filteredUsers = [];
@@ -1257,7 +1257,7 @@
       let currentSearch = "";
 
       // ============================================
-      // INICIALIZAÃ‡ÃƒO
+      // INICIALIZAÃƒâ€¡ÃƒÆ’O
       // ============================================
 
       document.addEventListener("DOMContentLoaded", async () => {
@@ -1297,7 +1297,7 @@
       }
 
       // ============================================
-      // CARREGAR USUÃRIOS
+      // CARREGAR USUÃƒÂRIOS
       // ============================================
 
       async function loadUsers() {
@@ -1317,7 +1317,7 @@
         } catch (error) {
           console.error("Erro:", error);
           document.getElementById("usersTableBody").innerHTML = `
-                    <tr><td colspan="8"><div class="loading"><p style="color:#ff6f60;">âŒ Erro ao carregar usuÃ¡rios</p></div></td></tr>
+                    <tr><td colspan="8"><div class="loading"><p style="color:#ff6f60;">Ã¢ÂÅ’ Erro ao carregar usuÃƒÂ¡rios</p></div></td></tr>
                 `;
         }
       }
@@ -1369,7 +1369,7 @@
       }
 
       // ============================================
-      // RENDERIZAR USUÃRIOS
+      // RENDERIZAR USUÃƒÂRIOS
       // ============================================
 
       function renderUsers() {
@@ -1379,7 +1379,7 @@
           tbody.innerHTML = `
                     <tr><td colspan="8">
                         <div class="loading">
-                            <p>ðŸ“­ Nenhum usuÃ¡rio encontrado</p>
+                            <p>Ã°Å¸â€œÂ­ Nenhum usuÃƒÂ¡rio encontrado</p>
                         </div>
                     </td></tr>
                 `;
@@ -1451,7 +1451,7 @@
 
         document.getElementById(
           "usersCount"
-        ).textContent = `${filteredUsers.length} usuÃ¡rios`;
+        ).textContent = `${filteredUsers.length} usuÃƒÂ¡rios`;
         document.getElementById(
           "paginationInfo"
         ).textContent = `Mostrando ${filteredUsers.length} de ${allUsers.length}`;
@@ -1492,7 +1492,7 @@
 
         document.getElementById("balanceUserCard").innerHTML = `
                 <div class="user-detail-row">
-                    <span class="label">UsuÃ¡rio:</span>
+                    <span class="label">UsuÃƒÂ¡rio:</span>
                     <span class="value">${user.name}</span>
                 </div>
                 <div class="user-detail-row">
@@ -1519,12 +1519,12 @@
         const reason = document.getElementById("balanceReason").value.trim();
 
         if (!amount || isNaN(amount)) {
-          showToast("âŒ Insira um valor vÃ¡lido", "error");
+          showToast("Ã¢ÂÅ’ Insira um valor vÃƒÂ¡lido", "error");
           return;
         }
 
         if (!reason) {
-          showToast("âŒ Insira um motivo", "error");
+          showToast("Ã¢ÂÅ’ Insira um motivo", "error");
           return;
         }
 
@@ -1546,17 +1546,17 @@
             throw new Error(data.error || "Erro");
           }
 
-          showToast(`âœ… ${data.message}`, "success");
+          showToast(`Ã¢Å“â€¦ ${data.message}`, "success");
           closeModal("balanceModal");
           await loadUsers();
         } catch (error) {
           console.error("Erro:", error);
-          showToast(`âŒ ${error.message}`, "error");
+          showToast(`Ã¢ÂÅ’ ${error.message}`, "error");
         }
       }
 
       // ============================================
-      // BLOQUEAR/DESBLOQUEAR USUÃRIO
+      // BLOQUEAR/DESBLOQUEAR USUÃƒÂRIO
       // ============================================
 
       async function toggleUserStatus(userId, newStatus) {
@@ -1584,13 +1584,13 @@
           }
 
           showToast(
-            `âœ… UsuÃ¡rio ${newStatus === "BLOCKED" ? "bloqueado" : "ativado"}`,
+            `Ã¢Å“â€¦ UsuÃƒÂ¡rio ${newStatus === "BLOCKED" ? "bloqueado" : "ativado"}`,
             "success"
           );
           await loadUsers();
         } catch (error) {
           console.error("Erro:", error);
-          showToast(`âŒ ${error.message}`, "error");
+          showToast(`Ã¢ÂÅ’ ${error.message}`, "error");
         }
       }
 
@@ -1635,7 +1635,7 @@
       });
 
       // ============================================
-      // UTILITÃRIOS
+      // UTILITÃƒÂRIOS
       // ============================================
 
       function formatNumber(n) {
@@ -1696,7 +1696,7 @@
 
       // Auto-refresh a cada 30 segundos
       setInterval(() => {
-        console.log("ðŸ”„ Auto-refresh usuÃ¡rios...");
+        console.log("Ã°Å¸â€â€ž Auto-refresh usuÃƒÂ¡rios...");
         loadUsers();
       }, 30000);
     </script>

@@ -861,6 +861,282 @@
         color: var(--ink-faint);
         font-size: 13px;
       }
+
+      /* ===== MODAL DE ANÚNCIO ===== */
+      .announce-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(10, 10, 14, 0.55);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 5000;
+        padding: 20px;
+        animation: announceFade 0.4s ease;
+      }
+      .announce-overlay.show {
+        display: flex;
+      }
+      @keyframes announceFade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes announceUp {
+        from {
+          transform: translateY(40px) scale(0.95);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes announceSparkle {
+        0%,
+        100% {
+          transform: scale(1) rotate(0deg);
+        }
+        50% {
+          transform: scale(1.15) rotate(8deg);
+        }
+      }
+
+      .announce-modal {
+        background: var(--surface-strong);
+        border: 1px solid var(--border);
+        border-radius: 26px;
+        max-width: 400px;
+        width: 100%;
+        padding: 0;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        animation: announceUp 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        position: relative;
+      }
+
+      .announce-header {
+        position: relative;
+        padding: 28px 24px 22px;
+        background: linear-gradient(135deg, var(--accent-2), var(--accent));
+        color: #fff;
+        text-align: center;
+        overflow: hidden;
+      }
+      .announce-header::after {
+        content: "";
+        position: absolute;
+        inset: -50% -30%;
+        background: radial-gradient(
+            circle at 30% 20%,
+            rgba(255, 255, 255, 0.35),
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at 70% 80%,
+            rgba(255, 255, 255, 0.25),
+            transparent 55%
+          );
+        pointer-events: none;
+      }
+      .announce-header .sparkle {
+        position: absolute;
+        font-size: 16px;
+        opacity: 0.85;
+        animation: announceSparkle 3s ease-in-out infinite;
+      }
+      .announce-header .sparkle.s1 {
+        top: 14px;
+        left: 18px;
+        animation-delay: 0s;
+      }
+      .announce-header .sparkle.s2 {
+        top: 22px;
+        right: 22px;
+        animation-delay: 0.6s;
+        font-size: 13px;
+      }
+      .announce-header .sparkle.s3 {
+        bottom: 14px;
+        left: 30%;
+        animation-delay: 1.2s;
+        font-size: 12px;
+      }
+
+      .announce-header .a-icon {
+        width: 62px;
+        height: 62px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(10px);
+        display: grid;
+        place-items: center;
+        margin: 0 auto 14px;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      }
+      .announce-header h2 {
+        margin: 0 0 6px;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+        position: relative;
+        z-index: 1;
+      }
+      .announce-header p {
+        margin: 0;
+        font-size: 13.5px;
+        opacity: 0.95;
+        line-height: 1.5;
+        position: relative;
+        z-index: 1;
+      }
+
+      .announce-body {
+        padding: 22px 22px 20px;
+      }
+      .announce-body > p {
+        font-size: 13.5px;
+        color: var(--ink-soft);
+        line-height: 1.6;
+        margin: 0 0 18px;
+        text-align: center;
+      }
+
+      .announce-links {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .announce-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 14px 16px;
+        border-radius: 16px;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        transition: all 0.2s ease;
+        border: 1px solid transparent;
+        position: relative;
+        overflow: hidden;
+      }
+      .announce-link .al-icon {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+      }
+      .announce-link .al-text {
+        flex: 1;
+        min-width: 0;
+      }
+      .announce-link .al-text .al-title {
+        display: block;
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 1.2;
+      }
+      .announce-link .al-text .al-sub {
+        display: block;
+        font-size: 11.5px;
+        font-weight: 500;
+        opacity: 0.75;
+        margin-top: 2px;
+      }
+      .announce-link .al-arrow {
+        flex-shrink: 0;
+        opacity: 0.6;
+        transition: transform 0.2s ease;
+      }
+      .announce-link:hover .al-arrow {
+        transform: translateX(4px);
+      }
+      .announce-link:active {
+        transform: scale(0.97);
+      }
+
+      .announce-link.whatsapp {
+        background: rgba(37, 211, 102, 0.1);
+        color: #128c4a;
+      }
+      .announce-link.whatsapp:hover {
+        background: rgba(37, 211, 102, 0.18);
+      }
+      .announce-link.whatsapp .al-icon {
+        background: #25d366;
+        color: #fff;
+      }
+
+      .announce-link.telegram {
+        background: rgba(34, 158, 217, 0.1);
+        color: #1a7fa8;
+      }
+      .announce-link.telegram:hover {
+        background: rgba(34, 158, 217, 0.18);
+      }
+      .announce-link.telegram .al-icon {
+        background: #229ed9;
+        color: #fff;
+      }
+
+      .announce-footer {
+        padding: 0 22px 22px;
+        text-align: center;
+      }
+      .announce-close {
+        background: none;
+        border: none;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink-faint);
+        cursor: pointer;
+        padding: 8px 16px;
+        border-radius: 999px;
+        transition: all 0.2s ease;
+      }
+      .announce-close:hover {
+        background: rgba(127, 127, 127, 0.08);
+        color: var(--ink-soft);
+      }
+      .announce-close:active {
+        transform: scale(0.95);
+      }
+
+      .announce-x {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(6px);
+        border: none;
+        color: #fff;
+        font-size: 18px;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        z-index: 2;
+        transition: all 0.2s ease;
+        line-height: 1;
+        padding: 0;
+      }
+      .announce-x:hover {
+        background: rgba(255, 255, 255, 0.35);
+        transform: rotate(90deg);
+      }
     </style>
   </head>
   <body>
@@ -1271,6 +1547,137 @@
       </div>
     </div>
 
+    <!-- ===== MODAL DE ANÚNCIO (aparece 1 vez após login) ===== -->
+    <div class="announce-overlay" id="announceModal">
+      <div class="announce-modal">
+        <button
+          class="announce-x"
+          onclick="closeAnnounce()"
+          aria-label="Fechar"
+        >
+          ×
+        </button>
+
+        <div class="announce-header">
+          <span class="sparkle s1">✨</span>
+          <span class="sparkle s2">🎉</span>
+          <span class="sparkle s3">✨</span>
+
+          <div class="a-icon">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+          </div>
+          <h2>Bem-vindo à Luminary!</h2>
+          <p>Junta-te à nossa comunidade oficial</p>
+        </div>
+
+        <div class="announce-body">
+          <p>
+            Recebe <strong>novidades</strong>,
+            <strong>promoções exclusivas</strong> e
+            <strong>suporte em primeira mão</strong> nos nossos canais oficiais.
+          </p>
+
+          <div class="announce-links">
+            <a
+              class="announce-link whatsapp"
+              href="https://chat.whatsapp.com/KzufHPruTXjBF7F8jWCanV"
+              target="_blank"
+              rel="noopener"
+              onclick="closeAnnounce()"
+            >
+              <div class="al-icon">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                  />
+                </svg>
+              </div>
+              <div class="al-text">
+                <span class="al-title">Grupo WhatsApp</span>
+                <span class="al-sub">Novidades e promoções</span>
+              </div>
+              <div class="al-arrow">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </a>
+
+            <a
+              class="announce-link telegram"
+              href="https://t.me/+fIB8gdyQ69w2ZDdk"
+              target="_blank"
+              rel="noopener"
+              onclick="closeAnnounce()"
+            >
+              <div class="al-icon">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"
+                  />
+                </svg>
+              </div>
+              <div class="al-text">
+                <span class="al-title">Canal Telegram</span>
+                <span class="al-sub">Avisos e atualizações</span>
+              </div>
+              <div class="al-arrow">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="announce-footer">
+          <button class="announce-close" onclick="closeAnnounce()">
+            Já vi, obrigado
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div class="toast" id="toast"></div>
 
     <script src="assets/js/config.js"></script>
@@ -1481,7 +1888,7 @@
           if (prodRes.ok) {
             const prodData = await prodRes.json();
             if (prodData.ok && prodData.products) {
-              renderProducts(prodData.products.slice(0, 3));
+              renderProducts(prodData.products);
             }
           }
         } catch (error) {
@@ -1800,6 +2207,35 @@
         }
       };
 
+      // ============================================
+      // MODAL DE ANÚNCIO (só aparece 1 vez após login)
+      // ============================================
+      // ============================================
+      // MODAL DE ANÚNCIO (aparece SEMPRE que entra no dashboard)
+      // ============================================
+      (function () {
+        // Espera o dashboard carregar, depois mostra
+        setTimeout(() => {
+          const modal = document.getElementById("announceModal");
+          if (modal) modal.classList.add("show");
+        }, 900);
+      })();
+
+      window.closeAnnounce = function () {
+        const modal = document.getElementById("announceModal");
+        if (modal) modal.classList.remove("show");
+      };
+
+      // Fecha se clicar fora do modal
+      document.addEventListener("click", function (e) {
+        const modal = document.getElementById("announceModal");
+        if (e.target === modal) closeAnnounce();
+      });
+
+      // Fecha com ESC
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeAnnounce();
+      });
       // ============================================
       // INIT
       // (convites agora vivem em referrals.html,

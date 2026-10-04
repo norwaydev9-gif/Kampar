@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <meta name="theme-color" content="#0a0e1a" />
-    <title>Luminary Admin — Dashboard</title>
+    <title>Luminary Admin â€” Dashboard</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
 
@@ -746,7 +746,7 @@
                 <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
               </svg>
             </span>
-            <span>Usuários</span>
+            <span>UsuÃ¡rios</span>
           </a>
           <a href="deposits.html" class="nav-item">
             <span class="nav-icon">
@@ -757,7 +757,7 @@
                 ></path>
               </svg>
             </span>
-            <span>Depósitos</span>
+            <span>DepÃ³sitos</span>
             <span class="nav-badge" id="depositsBadge" style="display: none"
               >0</span
             >
@@ -799,7 +799,7 @@
                 ></path>
               </svg>
             </span>
-            <span>Transações</span>
+            <span>TransaÃ§Ãµes</span>
           </a>
           <a href="settings.html" class="nav-item">
             <span class="nav-icon">
@@ -810,7 +810,7 @@
                 ></path>
               </svg>
             </span>
-            <span>Configurações</span>
+            <span>ConfiguraÃ§Ãµes</span>
           </a>
           <a href="logs.html" class="nav-item">
             <span class="nav-icon">
@@ -842,15 +842,15 @@
       <main class="main-content">
         <div class="top-bar">
           <div style="display: flex; align-items: center; gap: 12px">
-            <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+            <button class="mobile-menu-btn" onclick="toggleSidebar()">â˜°</button>
             <div class="page-title">
               <h1>Dashboard</h1>
-              <p>Visão geral do sistema em tempo real</p>
+              <p>VisÃ£o geral do sistema em tempo real</p>
             </div>
           </div>
           <div class="top-actions">
             <button class="refresh-btn" onclick="loadAllData()">
-              🔄 Atualizar
+              ðŸ”„ Atualizar
             </button>
           </div>
         </div>
@@ -869,7 +869,7 @@
             <h3>Saques Pendentes!</h3>
             <p>
               <span id="pendingCount">0</span> pedidos de saque aguardam
-              aprovação
+              aprovaÃ§Ã£o
             </p>
           </div>
           <a href="withdrawals.html" class="alert-btn">Ver Agora</a>
@@ -878,7 +878,7 @@
         <div class="stats-grid" id="statsGrid">
           <div class="loading">
             <div class="loading-spinner"></div>
-            <p style="margin-top: 12px">A carregar estatísticas...</p>
+            <p style="margin-top: 12px">A carregar estatÃ­sticas...</p>
           </div>
         </div>
 
@@ -891,9 +891,9 @@
                   d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
                 ></path>
               </svg>
-              Últimas Transações
+              Ãšltimas TransaÃ§Ãµes
             </h2>
-            <a href="transactions.html">Ver todas →</a>
+            <a href="transactions.html">Ver todas â†’</a>
           </div>
           <div id="recentTransactions">
             <div class="loading">
@@ -915,7 +915,7 @@
               </svg>
               Saques Pendentes
             </h2>
-            <a href="withdrawals.html">Ver todos →</a>
+            <a href="withdrawals.html">Ver todos â†’</a>
           </div>
           <div id="pendingWithdrawals">
             <div class="loading">
@@ -933,10 +933,10 @@
       // ADMIN DASHBOARD
       // ============================================
 
-      const API_BASE = "https://luminary-api.tonnymetagamer.workers.dev";
+      const API_BASE = "https://luminary-api.sitemz.workers.dev";
 
       // ============================================
-      // INICIALIZAÇÃO
+      // INICIALIZAÃ‡ÃƒO
       // ============================================
 
       document.addEventListener("DOMContentLoaded", async () => {
@@ -1017,7 +1017,7 @@
                             <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                           </div>
                         </div>
-                        <div class="stat-label">Total de Usuários</div>
+                        <div class="stat-label">Total de UsuÃ¡rios</div>
                         <div class="stat-value">${s.totalUsers}</div>
                         <div class="stat-sub">${s.activeUsers} ativos</div>
                     </div>
@@ -1028,7 +1028,7 @@
                             <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
                           </div>
                         </div>
-                        <div class="stat-label">Depósitos Totais</div>
+                        <div class="stat-label">DepÃ³sitos Totais</div>
                         <div class="stat-value green">MZN ${formatNumber(
                           s.totalDeposits
                         )}</div>
@@ -1060,7 +1060,7 @@
                         <div class="stat-value">MZN ${formatNumber(
                           s.totalWithdrawals
                         )}</div>
-                        <div class="stat-sub">Já processados</div>
+                        <div class="stat-sub">JÃ¡ processados</div>
                     </div>
 
                     <div class="stat-card danger">
@@ -1069,11 +1069,11 @@
                             <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
                           </div>
                         </div>
-                        <div class="stat-label">Lucro Líquido</div>
+                        <div class="stat-label">Lucro LÃ­quido</div>
                         <div class="stat-value ${
                           s.netProfit >= 0 ? "green" : "red"
                         }">MZN ${formatNumber(s.netProfit)}</div>
-                        <div class="stat-sub">Depósitos - Saques</div>
+                        <div class="stat-sub">DepÃ³sitos - Saques</div>
                     </div>
 
                     <div class="stat-card info">
@@ -1086,7 +1086,7 @@
                         <div class="stat-value">MZN ${formatNumber(
                           s.totalInvestments
                         )}</div>
-                        <div class="stat-sub">Capital em circulação</div>
+                        <div class="stat-sub">Capital em circulaÃ§Ã£o</div>
                     </div>
 
                     <div class="stat-card">
@@ -1099,7 +1099,7 @@
                         <div class="stat-value">MZN ${formatNumber(
                           s.totalBalance
                         )}</div>
-                        <div class="stat-sub">Nas carteiras dos usuários</div>
+                        <div class="stat-sub">Nas carteiras dos usuÃ¡rios</div>
                     </div>
 
                     <div class="stat-card info">
@@ -1108,7 +1108,7 @@
                             <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                           </div>
                         </div>
-                        <div class="stat-label">Depósitos Pendentes</div>
+                        <div class="stat-label">DepÃ³sitos Pendentes</div>
                         <div class="stat-value orange">MZN ${formatNumber(
                           s.pendingDeposits || 0
                         )}</div>
@@ -1131,7 +1131,7 @@
             document.getElementById("alertSection").classList.remove("show");
           }
 
-          // Badge de depósitos pendentes
+          // Badge de depÃ³sitos pendentes
           const depBadge = document.getElementById("depositsBadge");
           if (depBadge) {
             if (s.pendingDepositsCount > 0) {
@@ -1145,7 +1145,7 @@
           console.error("Erro stats:", error);
           grid.innerHTML = `
                     <div class="loading">
-                        <p style="color:#ff6f60;">Erro ao carregar estatísticas</p>
+                        <p style="color:#ff6f60;">Erro ao carregar estatÃ­sticas</p>
                         <button onclick="loadStats()" style="margin-top:12px;padding:8px 20px;background:#13a877;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit;">
                             Tentar novamente
                         </button>
@@ -1155,7 +1155,7 @@
       }
 
       // ============================================
-      // CARREGAR TRANSAÇÕES RECENTES
+      // CARREGAR TRANSAÃ‡Ã•ES RECENTES
       // ============================================
 
       async function loadRecentTransactions() {
@@ -1176,7 +1176,7 @@
             data.transactions.length === 0
           ) {
             container.innerHTML =
-              '<p style="text-align:center;color:#6b7f94;padding:20px;">Nenhuma transação ainda</p>';
+              '<p style="text-align:center;color:#6b7f94;padding:20px;">Nenhuma transaÃ§Ã£o ainda</p>';
             return;
           }
 
@@ -1186,7 +1186,7 @@
                     <table class="mini-table">
                         <thead>
                             <tr>
-                                <th>Usuário</th>
+                                <th>UsuÃ¡rio</th>
                                 <th>Tipo</th>
                                 <th>Valor</th>
                                 <th>Status</th>
@@ -1223,9 +1223,9 @@
                     </table>
                 `;
         } catch (error) {
-          console.error("Erro transações:", error);
+          console.error("Erro transaÃ§Ãµes:", error);
           container.innerHTML =
-            '<p style="text-align:center;color:#ff6f60;padding:20px;">Erro ao carregar transações</p>';
+            '<p style="text-align:center;color:#ff6f60;padding:20px;">Erro ao carregar transaÃ§Ãµes</p>';
         }
       }
 
@@ -1265,10 +1265,10 @@
                     <table class="mini-table">
                         <thead>
                             <tr>
-                                <th>Usuário</th>
+                                <th>UsuÃ¡rio</th>
                                 <th>Valor</th>
                                 <th>Data</th>
-                                <th>Ações</th>
+                                <th>AÃ§Ãµes</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -1287,7 +1287,7 @@
                                     ).toFixed(2)}</td>
                                     <td>${formatDate(w.created_at)}</td>
                                     <td>
-                                        <a href="withdrawals.html" style="color:#13a877;font-weight:600;text-decoration:none;">Processar →</a>
+                                        <a href="withdrawals.html" style="color:#13a877;font-weight:600;text-decoration:none;">Processar â†’</a>
                                     </td>
                                 </tr>
                             `
@@ -1304,7 +1304,7 @@
       }
 
       // ============================================
-      // BADGE DE DEPÓSITOS
+      // BADGE DE DEPÃ“SITOS
       // ============================================
 
       async function loadDepositsBadge() {
@@ -1334,7 +1334,7 @@
       }
 
       // ============================================
-      // UTILITÁRIOS
+      // UTILITÃRIOS
       // ============================================
 
       function formatNumber(n) {
@@ -1362,12 +1362,12 @@
 
       function getTypeLabel(type) {
         const labels = {
-          DEPOSIT: "Depósito",
+          DEPOSIT: "DepÃ³sito",
           WITHDRAWAL: "Saque",
           INVESTMENT: "Investimento",
           PROFIT: "Lucro",
-          BONUS: "Bónus",
-          REFERRAL: "Indicação",
+          BONUS: "BÃ³nus",
+          REFERRAL: "IndicaÃ§Ã£o",
         };
         return labels[type] || type;
       }

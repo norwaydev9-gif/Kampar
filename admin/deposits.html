@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <meta name="theme-color" content="#0a0e1a" />
-    <title>Luminary Admin â€” DepÃ³sitos</title>
+    <title>Kampar Admin — Depósitos</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
 
@@ -53,17 +53,24 @@
       }
 
       .sidebar-brand .logo-mark {
-        width: 42px;
-        height: 42px;
-        background: linear-gradient(135deg, #13a877, #1fe3a2);
-        border-radius: 12px;
+        width: auto;
+        height: 36px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 20px;
-        font-weight: 800;
-        color: #fff;
         flex-shrink: 0;
+      }
+
+      .sidebar-brand .logo-mark img {
+        height: 36px;
+        width: auto;
+        object-fit: contain;
+        display: block;
       }
 
       .sidebar-brand .brand-text h2 {
@@ -923,9 +930,11 @@
     <div class="admin-layout">
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
-          <div class="logo-mark">L</div>
+          <div class="logo-mark">
+            <img src="../assets/image/kampar-mark-inverse.png" alt="Kampar" />
+          </div>
           <div class="brand-text">
-            <h2>Luminary</h2>
+            <h2>Kampar</h2>
             <span>Admin Panel</span>
           </div>
         </div>
@@ -949,7 +958,7 @@
                 <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
                 <path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg
             ></span>
-            <span>UsuÃ¡rios</span>
+            <span>Usuários</span>
           </a>
           <a href="withdrawals.html" class="nav-item">
             <span class="nav-icon"
@@ -974,7 +983,7 @@
                   d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
                 ></path></svg
             ></span>
-            <span>DepÃ³sitos</span>
+            <span>Depósitos</span>
             <span class="nav-badge" id="depositsBadge" style="display: none"
               >0</span
             >
@@ -998,7 +1007,7 @@
                   d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
                 ></path></svg
             ></span>
-            <span>TransaÃ§Ãµes</span>
+            <span>Transações</span>
           </a>
           <a href="settings.html" class="nav-item">
             <span class="nav-icon"
@@ -1008,7 +1017,7 @@
                   d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
                 ></path></svg
             ></span>
-            <span>ConfiguraÃ§Ãµes</span>
+            <span>Configurações</span>
           </a>
           <a href="logs.html" class="nav-item">
             <span class="nav-icon"
@@ -1039,9 +1048,9 @@
       <main class="main-content">
         <div class="top-bar">
           <div style="display: flex; align-items: center; gap: 12px">
-            <button class="mobile-menu-btn" onclick="toggleSidebar()">â˜°</button>
+            <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
             <div class="page-title">
-              <h1>DepÃ³sitos</h1>
+              <h1>Depósitos</h1>
               <p>Aprovar ou rejeitar pedidos de recarga</p>
             </div>
           </div>
@@ -1050,7 +1059,7 @@
         <!-- Stats -->
         <div class="stats-mini">
           <div class="stat-mini warning">
-            <div class="label">â³ Pendentes</div>
+            <div class="label">⏳ Pendentes</div>
             <div class="value orange" id="pendingCount">0</div>
             <div
               style="font-size: 11px; color: #6b7f94; margin-top: 4px"
@@ -1060,7 +1069,7 @@
             </div>
           </div>
           <div class="stat-mini success">
-            <div class="label">âœ… Aprovados</div>
+            <div class="label">✅ Aprovados</div>
             <div class="value green" id="approvedCount">0</div>
             <div
               style="font-size: 11px; color: #6b7f94; margin-top: 4px"
@@ -1070,11 +1079,11 @@
             </div>
           </div>
           <div class="stat-mini danger">
-            <div class="label">âŒ Rejeitados</div>
+            <div class="label">❌ Rejeitados</div>
             <div class="value red" id="rejectedCount">0</div>
           </div>
           <div class="stat-mini">
-            <div class="label">ðŸ’° Total Processado</div>
+            <div class="label">💰 Total Processado</div>
             <div class="value" id="totalProcessed">MZN 0.00</div>
           </div>
         </div>
@@ -1086,51 +1095,51 @@
             data-filter="all"
             onclick="setFilter(this, 'all')"
           >
-            ðŸ“‹ Todos <span class="count-badge" id="countAll">0</span>
+            📋 Todos <span class="count-badge" id="countAll">0</span>
           </button>
           <button
             class="filter-btn pending"
             data-filter="pending"
             onclick="setFilter(this, 'pending')"
           >
-            â³ Pendentes <span class="count-badge" id="countPending">0</span>
+            ⏳ Pendentes <span class="count-badge" id="countPending">0</span>
           </button>
           <button
             class="filter-btn"
             data-filter="paid"
             onclick="setFilter(this, 'paid')"
           >
-            âœ… Aprovados <span class="count-badge" id="countPaid">0</span>
+            ✅ Aprovados <span class="count-badge" id="countPaid">0</span>
           </button>
           <button
             class="filter-btn"
             data-filter="cancelled"
             onclick="setFilter(this, 'cancelled')"
           >
-            âŒ Rejeitados <span class="count-badge" id="countCancelled">0</span>
+            ❌ Rejeitados <span class="count-badge" id="countCancelled">0</span>
           </button>
           <button class="refresh-btn" onclick="loadDeposits()">
-            ðŸ”„ Atualizar
+            🔄 Atualizar
           </button>
         </div>
 
         <!-- Table -->
         <div class="table-card">
           <div class="table-header">
-            <h2>Pedidos de DepÃ³sito</h2>
+            <h2>Pedidos de Depósito</h2>
             <span class="count" id="depositsCount">0 pedidos</span>
           </div>
           <div class="table-wrapper">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>UsuÃ¡rio</th>
+                  <th>Usuário</th>
                   <th>Valor</th>
-                  <th>MÃ©todo</th>
+                  <th>Método</th>
                   <th>Comprovativo</th>
                   <th>Data</th>
                   <th>Status</th>
-                  <th>AÃ§Ãµes</th>
+                  <th>Ações</th>
                 </tr>
               </thead>
               <tbody id="depositsTableBody">
@@ -1138,7 +1147,7 @@
                   <td colspan="7">
                     <div class="loading">
                       <div class="loading-spinner"></div>
-                      <p style="margin-top: 12px">A carregar depÃ³sitos...</p>
+                      <p style="margin-top: 12px">A carregar depósitos...</p>
                     </div>
                   </td>
                 </tr>
@@ -1153,9 +1162,9 @@
     <div class="modal-overlay" id="detailsModal">
       <div class="modal">
         <div class="modal-header">
-          <h3 id="modalTitle">Detalhes do DepÃ³sito</h3>
+          <h3 id="modalTitle">Detalhes do Depósito</h3>
           <button class="modal-close" onclick="closeModal('detailsModal')">
-            âœ•
+            ✕
           </button>
         </div>
         <div class="modal-body" id="detailsBody"></div>
@@ -1166,7 +1175,7 @@
     <div class="toast" id="toast"></div>
 
     <script>
-      const API_BASE = "https://luminary-api.sitemz.workers.dev";
+      const API_BASE = (location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "0.0.0.0") ? "" : "https://kampar-api.sitemz.workers.dev";
 
       let allDeposits = [];
       let filteredDeposits = [];
@@ -1220,7 +1229,7 @@
         } catch (error) {
           console.error("Erro:", error);
           document.getElementById("depositsTableBody").innerHTML = `
-            <tr><td colspan="7"><div class="loading"><p style="color:#ff6f60;">Erro ao carregar depÃ³sitos</p></div></td></tr>
+            <tr><td colspan="7"><div class="loading"><p style="color:#ff6f60;">Erro ao carregar depósitos</p></div></td></tr>
           `;
         }
       }
@@ -1275,7 +1284,7 @@
         if (filteredDeposits.length === 0) {
           tbody.innerHTML = `
             <tr><td colspan="7">
-                <div class="loading"><p>Nenhum depÃ³sito encontrado</p></div>
+                <div class="loading"><p>Nenhum depósito encontrado</p></div>
             </td></tr>
           `;
           document.getElementById("depositsCount").textContent = "0 pedidos";
@@ -1287,7 +1296,7 @@
             const isPending = d.status === "PENDING";
             const methodClass = d.method.toLowerCase();
             const methodLabel = d.method === "MPESA" ? "M-Pesa" : "e-Mola";
-            const confirmationPreview = (d.notes || "â€”").substring(0, 100);
+            const confirmationPreview = (d.notes || "—").substring(0, 100);
 
             return `
             <tr class="${isPending ? "pending-row" : ""}">
@@ -1410,13 +1419,13 @@
         overlay.innerHTML = `
           <div style="background: #151b2e; border: 1px solid #2a3350; border-radius: 20px; max-width: 420px; width: 100%; overflow: hidden; animation: slideUp 0.25s ease; box-shadow: 0 24px 80px rgba(0,0,0,0.6);">
             <div style="background: linear-gradient(135deg, #13a877, #1fe3a2); padding: 20px; text-align: center; color: #fff;">
-              <div style="font-size: 40px; margin-bottom: 4px;">âœ…</div>
+              <div style="font-size: 40px; margin-bottom: 4px;">✅</div>
               <h3 style="margin: 0; font-size: 18px; font-weight: 700;">Aprovar Recarga</h3>
             </div>
             <div style="padding: 20px;">
               <div style="background: #1a2138; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px;">
                 <div style="display: flex; justify-content: space-between; padding: 4px 0; font-size: 13px;">
-                  <span style="color: #6b7f94;">UsuÃ¡rio</span>
+                  <span style="color: #6b7f94;">Usuário</span>
                   <span style="color: #fff; font-weight: 600;">${
                     deposit.user_name || "-"
                   }</span>
@@ -1431,7 +1440,7 @@
 
               <div style="background: #1a2138; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px;">
                 <div style="display: flex; justify-content: space-between; padding: 3px 0; font-size: 12px;">
-                  <span style="color: #6b7f94;">MÃ©todo</span>
+                  <span style="color: #6b7f94;">Método</span>
                   <span style="color: #fff;">${
                     deposit.method === "MPESA" ? "M-Pesa" : "e-Mola"
                   }</span>
@@ -1446,7 +1455,7 @@
 
               <div style="font-size: 11px; color: #6b7f94; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; margin-bottom: 6px;">Comprovativo</div>
               <div style="background: #0a0e1a; border-radius: 10px; padding: 12px; font-size: 12px; color: #b0b8c4; font-family: monospace; line-height: 1.5; max-height: 120px; overflow-y: auto; margin-bottom: 16px;">
-                ${(deposit.notes || "â€”")
+                ${(deposit.notes || "—")
                   .replace(/</g, "&lt;")
                   .replace(/>/g, "&gt;")}
               </div>
@@ -1506,36 +1515,36 @@
 
         const reasons = [
           {
-            icon: "ðŸ’³",
-            title: "Comprovativo invÃ¡lido",
-            text: "O comprovativo enviado nÃ£o Ã© vÃ¡lido ou nÃ£o corresponde a uma transferÃªncia real. Por favor, verifique e submeta novamente o pedido.",
+            icon: "💳",
+            title: "Comprovativo inválido",
+            text: "O comprovativo enviado não é válido ou não corresponde a uma transferência real. Por favor, verifique e submeta novamente o pedido.",
           },
           {
-            icon: "ðŸ’°",
-            title: "Valor nÃ£o corresponde",
-            text: "O valor da transferÃªncia nÃ£o corresponde ao valor declarado no pedido. Por favor, confirme e submeta novamente com o valor correto.",
+            icon: "💰",
+            title: "Valor não corresponde",
+            text: "O valor da transferência não corresponde ao valor declarado no pedido. Por favor, confirme e submeta novamente com o valor correto.",
           },
           {
-            icon: "ðŸ“±",
-            title: "NÃºmero incorreto",
-            text: "A transferÃªncia foi feita para um nÃºmero diferente do indicado pela plataforma. Contacte o suporte para resolver.",
+            icon: "📱",
+            title: "Número incorreto",
+            text: "A transferência foi feita para um número diferente do indicado pela plataforma. Contacte o suporte para resolver.",
           },
           {
-            icon: "âš ï¸",
+            icon: "⚠️",
             title: "Comprovativo duplicado",
-            text: "Este comprovativo jÃ¡ foi usado para outro pedido. Cada comprovativo sÃ³ pode ser usado uma vez.",
+            text: "Este comprovativo já foi usado para outro pedido. Cada comprovativo só pode ser usado uma vez.",
           },
           {
-            icon: "ðŸ”",
-            title: "Comprovativo ilegÃ­vel",
-            text: "O texto do comprovativo estÃ¡ ilegÃ­vel ou incompleto. Por favor, envie uma captura de ecrÃ£ clara ou o SMS completo.",
+            icon: "🔍",
+            title: "Comprovativo ilegível",
+            text: "O texto do comprovativo está ilegível ou incompleto. Por favor, envie uma captura de ecrã clara ou o SMS completo.",
           },
           {
-            icon: "ðŸ”’",
+            icon: "🔒",
             title: "Atividade suspeita",
-            text: "DetetÃ¡mos atividade suspeita nesta conta. O seu pedido foi rejeitado temporariamente. Contacte o suporte.",
+            text: "Detetámos atividade suspeita nesta conta. O seu pedido foi rejeitado temporariamente. Contacte o suporte.",
           },
-          { icon: "âœï¸", title: "Outro motivo", text: "" },
+          { icon: "✏️", title: "Outro motivo", text: "" },
         ];
 
         const overlay = document.createElement("div");
@@ -1552,7 +1561,7 @@
         overlay.innerHTML = `
           <div style="background: #151b2e; border: 1px solid #2a3350; border-radius: 20px; max-width: 520px; width: 100%; max-height: 90vh; overflow: hidden; display: flex; flex-direction: column; animation: slideUp 0.25s ease; box-shadow: 0 24px 80px rgba(0,0,0,0.6);">
             <div style="background: linear-gradient(135deg, #e53935, #ff6f60); padding: 20px; text-align: center; color: #fff; flex-shrink: 0;">
-              <div style="font-size: 40px; margin-bottom: 4px;">âŒ</div>
+              <div style="font-size: 40px; margin-bottom: 4px;">❌</div>
               <h3 style="margin: 0; font-size: 18px; font-weight: 700;">Rejeitar Recarga</h3>
               <p style="margin: 6px 0 0; opacity: 0.9; font-size: 12px;">Selecione ou escreva o motivo</p>
             </div>
@@ -1601,22 +1610,22 @@
                           : ""
                       }
                     </div>
-                    <div class="check-icon" style="width: 20px; height: 20px; border: 2px solid #2a3350; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: transparent; transition: all 0.2s;">âœ“</div>
+                    <div class="check-icon" style="width: 20px; height: 20px; border: 2px solid #2a3350; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: transparent; transition: all 0.2s;">✓</div>
                   </div>
                 `
                   )
                   .join("")}
               </div>
 
-              <div style="font-size: 11px; color: #6b7f94; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; margin-bottom: 8px;">Motivo (editÃ¡vel)</div>
-              <textarea id="rejectReasonCustom" rows="4" placeholder="O motivo selecionado aparecerÃ¡ aqui. Pode editar..." style="width: 100%; padding: 12px 14px; background: #0a0e1a; border: 2px solid #2a3350; border-radius: 12px; color: #fff; font-size: 13px; outline: none; font-family: inherit; resize: vertical; line-height: 1.6; min-height: 100px;" onfocus="this.style.borderColor='#e53935'" onblur="this.style.borderColor='#2a3350'"></textarea>
+              <div style="font-size: 11px; color: #6b7f94; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; margin-bottom: 8px;">Motivo (editável)</div>
+              <textarea id="rejectReasonCustom" rows="4" placeholder="O motivo selecionado aparecerá aqui. Pode editar..." style="width: 100%; padding: 12px 14px; background: #0a0e1a; border: 2px solid #2a3350; border-radius: 12px; color: #fff; font-size: 13px; outline: none; font-family: inherit; resize: vertical; line-height: 1.6; min-height: 100px;" onfocus="this.style.borderColor='#e53935'" onblur="this.style.borderColor='#2a3350'"></textarea>
             </div>
 
             <div style="padding: 16px 20px; border-top: 1px solid #2a3350; display: flex; gap: 10px; flex-shrink: 0; background: #151b2e;">
               <button onclick="closeRejectModalCustom()" style="flex: 1; padding: 12px; background: #1f2740; border: 1px solid #2a3350; color: #b0b8c4; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit;">Cancelar</button>
               <button id="confirmRejectBtn" onclick="confirmRejectCustom('${
                 deposit.id
-              }')" disabled style="flex: 2; padding: 12px; background: linear-gradient(135deg, #e53935, #ff6f60); color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: not-allowed; font-family: inherit; box-shadow: 0 4px 12px rgba(229,57,53,0.3); opacity: 0.5;">Confirmar RejeiÃ§Ã£o</button>
+              }')" disabled style="flex: 2; padding: 12px; background: linear-gradient(135deg, #e53935, #ff6f60); color: #fff; border: none; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: not-allowed; font-family: inherit; box-shadow: 0 4px 12px rgba(229,57,53,0.3); opacity: 0.5;">Confirmar Rejeição</button>
             </div>
           </div>
         `;
@@ -1691,7 +1700,7 @@
           .getElementById("rejectReasonCustom")
           .value.trim();
         if (!reason) {
-          showToast("Informe o motivo da rejeiÃ§Ã£o", "error");
+          showToast("Informe o motivo da rejeição", "error");
           return;
         }
 
@@ -1722,7 +1731,7 @@
           console.error("Erro:", error);
           showToast(error.message, "error");
           btn.disabled = false;
-          btn.innerHTML = "Confirmar RejeiÃ§Ã£o";
+          btn.innerHTML = "Confirmar Rejeição";
         }
       }
 
@@ -1736,12 +1745,12 @@
         if (!d) return;
 
         document.getElementById("modalTitle").textContent =
-          "Detalhes do DepÃ³sito";
+          "Detalhes do Depósito";
         const methodLabel = d.method === "MPESA" ? "M-Pesa" : "e-Mola";
 
         document.getElementById("detailsBody").innerHTML = `
           <div class="detail-section">
-            <h4>UsuÃ¡rio</h4>
+            <h4>Usuário</h4>
             <div class="detail-row">
               <span class="label">Nome:</span>
               <span class="value">${d.user_name || "-"}</span>
@@ -1761,14 +1770,14 @@
               )}</span>
             </div>
             <div class="detail-row">
-              <span class="label">MÃ©todo:</span>
+              <span class="label">Método:</span>
               <span class="value">${methodLabel}</span>
             </div>
           </div>
 
           <div class="detail-section">
             <h4>Comprovativo</h4>
-            <div class="confirmation-box">${(d.notes || "â€”")
+            <div class="confirmation-box">${(d.notes || "—")
               .replace(/</g, "&lt;")
               .replace(/>/g, "&gt;")}</div>
           </div>

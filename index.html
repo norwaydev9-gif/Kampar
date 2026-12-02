@@ -6,12 +6,12 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f4f6f9" />
-    <title>Luminary — Entrar</title>
+    <meta name="theme-color" content="#f4faf7" />
+    <title>Kampar · Moçambique (MZ) — Entrar</title>
     <link rel="stylesheet" href="assets/css/style.css" />
     <style>
       :root {
-        --bg: #f4f6f9;
+        --bg: #f4faf7;
         --surface: #ffffff;
         --surface-strong: #ffffff;
         --border: rgba(20, 22, 28, 0.07);
@@ -22,10 +22,13 @@
         --ink: #14161c;
         --ink-soft: #5b6270;
         --ink-faint: #8c93a1;
-        --accent: #b8863b;
-        --accent-2: #d9a441;
-        --accent-glow: rgba(184, 134, 59, 0.28);
-        --up: #1f9d6b;
+        --accent: #13a877;
+        --accent-2: #00c98a;
+        --accent-glow: rgba(0, 255, 170, 0.32);
+        --up: #15803d;
+        --positive: #15803d;
+        --gold: #13a877;
+        --gold-soft: rgba(19, 168, 119, 0.10);
         --down: #d1493f;
         --divider: rgba(20, 22, 28, 0.08);
         --radius-lg: 26px;
@@ -48,10 +51,13 @@
         --ink: #f2f2f7;
         --ink-soft: #98989f;
         --ink-faint: #6e6e73;
-        --accent: #e0ad5f;
-        --accent-2: #f0c47a;
-        --accent-glow: rgba(224, 173, 95, 0.3);
-        --up: #32d74b;
+        --accent: #00ffaa;
+        --accent-2: #00c98a;
+        --accent-glow: rgba(0, 255, 170, 0.32);
+        --up: #34d399;
+        --positive: #34d399;
+        --gold: #00ffaa;
+        --gold-soft: rgba(0, 255, 170, 0.14);
         --down: #ff453a;
         --divider: rgba(255, 255, 255, 0.08);
       }
@@ -68,10 +74,13 @@
         --ink: #221a33;
         --ink-soft: rgba(34, 26, 51, 0.68);
         --ink-faint: rgba(34, 26, 51, 0.48);
-        --accent: #c9791f;
-        --accent-2: #ff9f4d;
-        --accent-glow: rgba(255, 159, 77, 0.45);
-        --up: #159463;
+        --accent: #007a4f;
+        --accent-2: #00c98a;
+        --accent-glow: rgba(0, 255, 170, 0.32);
+        --up: #15803d;
+        --positive: #15803d;
+        --gold: #007a4f;
+        --gold-soft: rgba(19, 168, 119, 0.12);
         --down: #d43b3b;
         --divider: rgba(34, 26, 51, 0.12);
       }
@@ -135,7 +144,7 @@
       .orb1 {
         width: 260px;
         height: 260px;
-        background: #ffe3a8;
+        background: #b6ffe4;
         top: -60px;
         left: -60px;
         animation: floatA 13s ease-in-out infinite;
@@ -305,32 +314,51 @@
         flex-direction: column;
         justify-content: space-between;
         padding: 48px;
-        background: linear-gradient(160deg, var(--accent), var(--accent-2));
+        background:
+          radial-gradient(
+            circle at 82% 14%,
+            rgba(0, 255, 170, 0.24),
+            transparent 42%
+          ),
+          linear-gradient(160deg, #04231a 0%, #075c41 55%, #13a877 100%);
         color: #fff;
       }
       .brand {
         display: flex;
-        align-items: center;
-        gap: 10px;
+        align-items: flex-end;
+        gap: 1px;
         font-size: 17px;
         font-weight: 700;
       }
       .brand-mark {
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
-        display: grid;
-        place-items: center;
-        background: rgba(255, 255, 255, 0.22);
+        width: auto;
+        height: 26px;
+        border-radius: 0;
+        display: inline-flex;
+        align-items: flex-end;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0;
         font-weight: 800;
         font-size: 16px;
       }
 
       .brand-mark img {
-        width: 100%;
-        height: 100%;
+        height: 26px;
+        width: auto;
         object-fit: contain;
-        padding: 5px;
+        display: block;
+        padding: 0;
+      }
+
+      .brand-name {
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+        margin-left: -1px;
       }
 
       .brand-name span {
@@ -463,17 +491,21 @@
         margin-bottom: 16px;
         color: var(--ink);
       }
-      .brand-mark img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        padding: 5px;
-      }
-
       .mobile-brand .brand-mark {
-        background: linear-gradient(145deg, var(--accent-2), var(--accent));
-        color: #fff;
-        box-shadow: 0 4px 14px var(--accent-glow);
+        background: transparent;
+        color: var(--ink);
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .mobile-brand .brand-mark img.logo-dark {
+        display: none;
+      }
+      html[data-theme="dark"] .mobile-brand .brand-mark img.logo-light {
+        display: none;
+      }
+      html[data-theme="dark"] .mobile-brand .brand-mark img.logo-dark {
+        display: block;
       }
       .mobile-brand .brand-name span {
         opacity: 0.5;
@@ -961,7 +993,7 @@
         }
         .mobile-brand {
           display: flex;
-          align-items: center;
+          align-items: flex-end;
         }
         .form-panel {
           padding: 14px 16px;
@@ -1083,7 +1115,9 @@
         }
       }
     </style>
-  </head>
+      <link rel="stylesheet" href="assets/css/toast.css" />
+      <link rel="icon" type="image/png" href="assets/image/favicon.png" />
+</head>
   <body>
     <div class="orb orb1"></div>
     <div class="orb orb2"></div>
@@ -1137,9 +1171,9 @@
       <section class="brand-panel">
         <div class="brand">
           <span class="brand-mark"
-            ><img src="assets\image\luminary_logo.jpg" alt="Luminary"
+            ><img src="assets/image/kampar-mark-inverse.png" alt="Kampar"
           /></span>
-          <span class="brand-name">luminary<span>.</span></span>
+          <span class="brand-name">ampar<span>.</span></span>
         </div>
         <div class="brand-copy an" style="animation-delay: 0.06s">
           <span class="eyebrow">PLATAFORMA DIGITAL</span>
@@ -1164,10 +1198,19 @@
 
       <section class="form-panel">
         <div class="mobile-brand brand">
-          <span class="brand-mark"
-            ><img src="assets\image\luminary_logo.jpg" alt="Luminary"
-          /></span>
-          <span class="brand-name">luminary<span>.</span></span>
+          <span class="brand-mark">
+            <img
+              class="logo-light"
+              src="assets/image/kampar-mark.png"
+              alt="Kampar"
+            />
+            <img
+              class="logo-dark"
+              src="assets/image/kampar-mark-inverse.png"
+              alt="Kampar"
+            />
+          </span>
+          <span class="brand-name">ampar<span>.</span></span>
         </div>
 
         <div class="login-card surface an" style="animation-delay: 0.06s">
@@ -1292,7 +1335,7 @@
         </div>
 
         <footer class="form-footer">
-          <span>© 2026 Luminary</span>
+          <span>© 2026 Kampar · Moçambique (MZ)</span>
           <span class="footer-links"
             ><a href="#" id="openTermsLink2">Termos</a
             ><a href="#">Privacidade</a></span
@@ -1326,7 +1369,7 @@
           </div>
           <div class="th-title">
             <h3>Termos e Condições</h3>
-            <span>Luminary Moçambique</span>
+            <span>Kampar · Moçambique (MZ)</span>
           </div>
           <button class="terms-close" onclick="closeTerms()">
             <svg
@@ -1346,14 +1389,14 @@
         </div>
 
         <div class="terms-body">
-          <h2>Termos e Condições — Luminary Moçambique</h2>
+          <h2>Termos e Condições — Kampar · Moçambique (MZ)</h2>
           <span class="version-tag">Versão 1.0 — Última atualização: 2026</span>
 
           <h3>1. Objeto e Aceitação</h3>
           <p>
             Estes Termos e Condições regulam a utilização da plataforma
-            <strong>Luminary</strong> ("Plataforma"), disponibilizada em
-            Moçambique, e todos os serviços associados de investimento, recarga
+            <strong>Kampar</strong> ("Plataforma"), disponibilizada em
+            Moçambique (MZ), e todos os serviços associados de investimento, recarga
             de carteira, indicação de novos utilizadores e respetivos
             rendimentos.
           </p>
@@ -1371,7 +1414,7 @@
               fundos na Plataforma.
             </li>
             <li>
-              <strong>Plataforma:</strong> Luminary e todos os seus serviços
+              <strong>Plataforma:</strong> Kampar e todos os seus serviços
               digitais.
             </li>
             <li>
@@ -1450,13 +1493,13 @@
             </li>
             <li>Manter as credenciais de acesso em segurança.</li>
             <li>
-              Cumprir estes Termos e a legislação aplicável em Moçambique.
+              Cumprir estes Termos e a legislação aplicável em Moçambique (MZ).
             </li>
           </ul>
 
           <h3>8. Suspensão e Encerramento</h3>
           <p>
-            A Luminary reserva-se o direito de suspender ou encerrar qualquer
+            A Kampar reserva-se o direito de suspender ou encerrar qualquer
             conta que viole estes Termos, sem prejuízo de outras medidas legais
             que se mostrem adequadas.
           </p>
@@ -1479,21 +1522,21 @@
           <p>
             O Investidor está ciente de que, após o decurso do prazo de
             <strong>72 (setenta e duas) horas</strong> contadas da ocorrência
-            dos factos, a <strong>Luminary em Moçambique</strong> reserva-se o
+            dos factos, a <strong>Kampar · Moçambique (MZ)</strong> reserva-se o
             direito de instituir <strong>arbitragem privada</strong>, de acordo
             com o seu regulamento interno em vigor à data de início da
             arbitragem, prevalecendo essa via para a resolução do litígio.
           </p>
           <p>
             A arbitragem será conduzida nos termos do regulamento interno da
-            Luminary em vigor à data do seu início, sendo a decisão final e
+            Kampar em vigor à data do seu início, sendo a decisão final e
             vinculativa para ambas as partes, nos limites permitidos pela lei
             moçambicana.
           </p>
 
           <h3>11. Alterações aos Termos</h3>
           <p>
-            A Luminary pode atualizar estes Termos a qualquer momento. As
+            A Kampar pode atualizar estes Termos a qualquer momento. As
             alterações entram em vigor na data da sua publicação na Plataforma,
             sendo o uso continuado considerado como aceitação das mesmas.
           </p>
@@ -1508,10 +1551,10 @@
 
           <div class="closing">
             <strong
-              >Ao continuar a utilizar a Luminary, confirma que leu e aceitou
+              >Ao continuar a utilizar a Kampar, confirma que leu e aceitou
               integralmente estes Termos e Condições.</strong
             >
-            © 2026 Luminary Moçambique. Todos os direitos reservados.
+            © 2026 Kampar · Moçambique (MZ). Todos os direitos reservados.
           </div>
         </div>
 
@@ -1543,7 +1586,7 @@
         var buttons = document.querySelectorAll(".ts-btn");
         var theme = "white";
         try {
-          theme = localStorage.getItem("luminary-theme") || "white";
+          theme = localStorage.getItem("kampar-theme") || "white";
         } catch (e) {}
 
         function applyTheme(t) {
@@ -1555,7 +1598,7 @@
             );
           });
           try {
-            localStorage.setItem("luminary-theme", t);
+            localStorage.setItem("kampar-theme", t);
           } catch (e) {}
         }
 

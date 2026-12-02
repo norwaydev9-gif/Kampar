@@ -29,8 +29,9 @@ phone.addEventListener("input", () => {
   phone.value = phone.value.replace(/\D/g, "").slice(0, 9);
 });
 
-function showToast(m) {
+function showToast(m, type = "") {
   toast.textContent = m;
+  toast.className = "toast " + type;
   toast.classList.add("show");
   clearTimeout(window.t);
   window.t = setTimeout(() => toast.classList.remove("show"), 3200);
@@ -118,7 +119,8 @@ form.onsubmit = async (e) => {
     if (!res.ok || !data || !data.ok) {
       showToast(
         (data && data.error) ||
-          "Não foi possível criar a conta. Tenta novamente."
+          "Não foi possível criar a conta. Tenta novamente.",
+        "error"
       );
       return;
     }
@@ -126,7 +128,8 @@ form.onsubmit = async (e) => {
     window.location.href = "index.html?registered=1";
   } catch (err) {
     showToast(
-      "Não foi possível ligar ao servidor. Verifica se o backend está a correr."
+      "Não foi possível ligar ao servidor. Verifica se o backend está a correr.",
+      "error"
     );
   } finally {
     button.classList.remove("loading");

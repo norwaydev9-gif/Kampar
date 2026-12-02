@@ -17,13 +17,14 @@ phone.addEventListener("input", () => {
 // Verificar se veio do registo com sucesso
 if (new URLSearchParams(location.search).get("registered") === "1") {
   setTimeout(
-    () => showToast("Conta criada com sucesso! Já podes entrar."),
+    () => showToast("Conta criada com sucesso! Já podes entrar.", "success"),
     200
   );
 }
 
-function showToast(m) {
+function showToast(m, type = "") {
   toast.textContent = m;
+  toast.className = "toast " + type;
   toast.classList.add("show");
   clearTimeout(window.t);
   window.t = setTimeout(() => toast.classList.remove("show"), 3200);
@@ -86,7 +87,8 @@ form.onsubmit = async (e) => {
 
     if (!res.ok || !data || !data.ok) {
       showToast(
-        (data && data.error) || "Não foi possível entrar. Tenta novamente."
+        (data && data.error) || "Não foi possível entrar. Tenta novamente.",
+        "error"
       );
       button.classList.remove("loading");
       button.querySelector("span").textContent = "Entrar";
@@ -94,10 +96,10 @@ form.onsubmit = async (e) => {
     }
 
     // ✅ Login bem-sucedido!
-    showToast(`Login efetuado. Bem-vindo, ${data.user.name}!`);
+    showToast(`Login efetuado. Bem-vindo, ${data.user.name}!`, "success");
 
     // Salvar dados do usuário (opcional)
-    localStorage.setItem("luminary_user", JSON.stringify(data.user));
+    localStorage.setItem("kampar_user", JSON.stringify(data.user));
 
     // 🔥 REDIRECIONAR PARA O DASHBOARD
     setTimeout(() => {
@@ -105,7 +107,8 @@ form.onsubmit = async (e) => {
     }, 500);
   } catch (err) {
     showToast(
-      "Não foi possível ligar ao servidor. Verifica se o backend está a correr."
+      "Não foi possível ligar ao servidor. Verifica se o backend está a correr.",
+      "error"
     );
     button.classList.remove("loading");
     button.querySelector("span").textContent = "Entrar";
@@ -120,7 +123,7 @@ document.getElementById("demoButton").onclick = () => {
 // Forgot password
 document.getElementById("forgotLink").onclick = (e) => {
   e.preventDefault();
-  showToast("A recuperação de senha ainda não está disponível.");
+  showToast("A recuperação de senha ainda não está disponível.", "error");
 };
 
 // Link para registo

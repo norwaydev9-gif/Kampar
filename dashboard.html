@@ -6,11 +6,11 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f4f6f9" />
-    <title>Luminary — Dashboard</title>
+    <meta name="theme-color" content="#f4faf7" />
+    <title>Kampar · Moçambique (MZ) — Dashboard</title>
     <style>
       :root {
-        --bg: #f4f6f9;
+        --bg: #f4faf7;
         --surface: #ffffff;
         --surface-strong: #ffffff;
         --border: rgba(20, 22, 28, 0.07);
@@ -21,10 +21,13 @@
         --ink: #14161c;
         --ink-soft: #5b6270;
         --ink-faint: #8c93a1;
-        --accent: #b8863b;
-        --accent-2: #d9a441;
-        --accent-glow: rgba(184, 134, 59, 0.28);
-        --up: #1f9d6b;
+        --accent: #13a877;
+        --accent-2: #00c98a;
+        --accent-glow: rgba(0, 255, 170, 0.32);
+        --up: #15803d;
+        --positive: #15803d;
+        --gold: #13a877;
+        --gold-soft: rgba(19, 168, 119, 0.10);
         --down: #d1493f;
         --divider: rgba(20, 22, 28, 0.08);
         --radius-lg: 26px;
@@ -45,10 +48,13 @@
         --ink: #f2f2f7;
         --ink-soft: #98989f;
         --ink-faint: #6e6e73;
-        --accent: #e0ad5f;
-        --accent-2: #f0c47a;
-        --accent-glow: rgba(224, 173, 95, 0.3);
-        --up: #32d74b;
+        --accent: #00ffaa;
+        --accent-2: #00c98a;
+        --accent-glow: rgba(0, 255, 170, 0.32);
+        --up: #34d399;
+        --positive: #34d399;
+        --gold: #00ffaa;
+        --gold-soft: rgba(0, 255, 170, 0.14);
         --down: #ff453a;
         --divider: rgba(255, 255, 255, 0.08);
       }
@@ -65,10 +71,13 @@
         --ink: #221a33;
         --ink-soft: rgba(34, 26, 51, 0.68);
         --ink-faint: rgba(34, 26, 51, 0.48);
-        --accent: #c9791f;
-        --accent-2: #ff9f4d;
-        --accent-glow: rgba(255, 159, 77, 0.45);
-        --up: #159463;
+        --accent: #007a4f;
+        --accent-2: #00c98a;
+        --accent-glow: rgba(0, 255, 170, 0.32);
+        --up: #15803d;
+        --positive: #15803d;
+        --gold: #007a4f;
+        --gold-soft: rgba(19, 168, 119, 0.12);
         --down: #d43b3b;
         --divider: rgba(34, 26, 51, 0.12);
       }
@@ -132,7 +141,7 @@
       .orb1 {
         width: 260px;
         height: 260px;
-        background: #ffe3a8;
+        background: #b6ffe4;
         top: -60px;
         left: -60px;
         animation: floatA 13s ease-in-out infinite;
@@ -243,7 +252,7 @@
       @keyframes glowPulse {
         0%,
         100% {
-          box-shadow: var(--shadow-strong), 0 0 0 rgba(255, 159, 77, 0);
+          box-shadow: var(--shadow-strong), 0 0 0 rgba(0, 255, 170, 0);
         }
         50% {
           box-shadow: var(--shadow-strong), 0 0 26px var(--accent-glow);
@@ -280,23 +289,44 @@
       }
       .brand {
         display: flex;
-        align-items: center;
-        gap: 9px;
-        font-size: 15px;
-        font-weight: 600;
+        align-items: flex-end;
+        gap: 1px;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 0.95;
         color: var(--ink-soft);
       }
+      .brand .brand-text {
+        margin-left: -1px;
+      }
       .brand .mark {
-        width: 30px;
-        height: 30px;
-        border-radius: 9px;
-        display: grid;
-        place-items: center;
-        background: linear-gradient(145deg, var(--accent-2), var(--accent));
-        color: #fff;
-        font-weight: 700;
-        font-size: 15px;
-        box-shadow: 0 4px 14px var(--accent-glow);
+        width: auto;
+        height: 24px;
+        border-radius: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+      .brand .mark img {
+        height: 24px;
+        width: auto;
+        object-fit: contain;
+        display: block;
+        padding: 0;
+      }
+      .brand .mark img.logo-dark {
+        display: none;
+      }
+      html[data-theme="dark"] .brand .mark img.logo-light {
+        display: none;
+      }
+      html[data-theme="dark"] .brand .mark img.logo-dark {
+        display: block;
       }
       .top-actions {
         display: flex;
@@ -490,7 +520,7 @@
         border-radius: 10px;
         display: grid;
         place-items: center;
-        background: rgba(184, 134, 59, 0.14);
+        background: rgba(19, 168, 119, 0.14);
         color: var(--accent);
         margin-bottom: 14px;
       }
@@ -599,8 +629,11 @@
         flex-shrink: 0;
       }
       .tx-icon.in {
-        background: rgba(31, 157, 107, 0.14);
+        background: rgba(21, 128, 61, 0.12);
         color: var(--up);
+      }
+      html[data-theme="dark"] .tx-icon.in {
+        background: rgba(52, 211, 153, 0.14);
       }
       .tx-icon.out {
         background: rgba(209, 73, 63, 0.14);
@@ -625,7 +658,7 @@
         white-space: nowrap;
       }
       .tx-amount.in {
-        color: var(--up);
+        color: var(--positive);
       }
       .tx-amount.out {
         color: var(--down);
@@ -708,11 +741,7 @@
       .daily-highlight {
         border-radius: 16px;
         padding: 14px 16px;
-        background: linear-gradient(
-          135deg,
-          rgba(31, 157, 107, 0.14),
-          rgba(31, 157, 107, 0.04)
-        );
+        background: var(--gold-soft);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -726,7 +755,7 @@
       .daily-highlight .dh-value {
         font-size: 21px;
         font-weight: 800;
-        color: var(--up);
+        color: var(--gold);
         letter-spacing: -0.3px;
         margin-top: 2px;
       }
@@ -734,8 +763,8 @@
         width: 38px;
         height: 38px;
         border-radius: 11px;
-        background: rgba(31, 157, 107, 0.18);
-        color: var(--up);
+        background: rgba(19, 168, 119, 0.16);
+        color: var(--gold);
         display: grid;
         place-items: center;
         flex-shrink: 0;
@@ -769,7 +798,7 @@
         margin-top: 2px;
       }
       .product .ps-value.up {
-        color: var(--up);
+        color: var(--gold);
       }
 
       .product .p-btn {
@@ -809,6 +838,17 @@
         justify-content: space-around;
         padding: 10px 6px;
         border-radius: 999px;
+        transition: transform 0.28s cubic-bezier(0.22, 0.9, 0.32, 1),
+          opacity 0.22s ease, background 0.5s ease, border-color 0.5s ease,
+          box-shadow 0.5s ease;
+        will-change: transform;
+      }
+
+      /* A barra some enquanto o utilizador faz scroll e volta quando para. */
+      .bottom-nav.nav-hidden .nav-glass {
+        transform: translateY(calc(100% + 30px));
+        opacity: 0;
+        pointer-events: none;
       }
       .nav-item {
         display: flex;
@@ -829,7 +869,7 @@
       }
       .nav-item.active {
         color: var(--accent);
-        background: rgba(184, 134, 59, 0.12);
+        background: rgba(19, 168, 119, 0.12);
       }
 
       /* ---- Toast ---- */
@@ -1138,7 +1178,9 @@
         transform: rotate(90deg);
       }
     </style>
-  </head>
+      <link rel="stylesheet" href="assets/css/toast.css" />
+      <link rel="icon" type="image/png" href="assets/image/favicon.png" />
+</head>
   <body>
     <div class="orb orb1"></div>
     <div class="orb orb2"></div>
@@ -1148,8 +1190,19 @@
       <!-- Top Row -->
       <div class="top-row an" style="animation-delay: 0.02s">
         <div class="brand">
-          <span class="mark">L</span>
-          luminary.
+          <span class="mark">
+            <img
+              class="logo-light"
+              src="assets/image/kampar-mark.png"
+              alt="Kampar"
+            />
+            <img
+              class="logo-dark"
+              src="assets/image/kampar-mark-inverse.png"
+              alt="Kampar"
+            />
+          </span>
+          <span class="brand-text">ampar.</span>
         </div>
         <div class="top-actions">
           <button class="glass-btn surface" id="logoutBtn" title="Sair">
@@ -1305,7 +1358,7 @@
             </svg>
           </div>
           <span class="label">Saldo Disponível</span>
-          <span class="value" id="balanceDisplay">MZN 0.00</span>
+          <span class="value" id="balanceDisplay">0,00 MZN</span>
         </div>
         <div class="bal-card surface an" style="animation-delay: 0.22s">
           <div class="icon">
@@ -1324,7 +1377,7 @@
             </svg>
           </div>
           <span class="label">Rendimento Total</span>
-          <span class="value" id="totalEarnings">MZN 0.00</span>
+          <span class="value" id="totalEarnings">0,00 MZN</span>
         </div>
       </div>
 
@@ -1578,7 +1631,7 @@
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
           </div>
-          <h2>Bem-vindo à Luminary!</h2>
+          <h2>Bem-vindo à Kampar!</h2>
           <p>Junta-te à nossa comunidade oficial</p>
         </div>
 
@@ -1688,7 +1741,7 @@
       (function () {
         var theme = "white";
         try {
-          theme = localStorage.getItem("luminary-theme") || "white";
+          theme = localStorage.getItem("kampar-theme") || "white";
         } catch (e) {}
         document.documentElement.setAttribute("data-theme", theme);
       })();
@@ -1717,7 +1770,7 @@
           var i = order.indexOf(theme);
           if (i >= 0) thumb.style.transform = "translateX(" + i * 100 + "%)";
           try {
-            localStorage.setItem("luminary-theme", theme);
+            localStorage.setItem("kampar-theme", theme);
           } catch (e) {}
         }
 
@@ -1728,7 +1781,7 @@
             var saved = "white";
             try {
               saved =
-                localStorage.getItem("luminary-theme") ||
+                localStorage.getItem("kampar-theme") ||
                 adminConfig.defaultTheme;
             } catch (e) {}
             applyTheme(saved);
@@ -1763,7 +1816,7 @@
 
         var initial = "white";
         try {
-          initial = localStorage.getItem("luminary-theme") || "white";
+          initial = localStorage.getItem("kampar-theme") || "white";
         } catch (e) {}
         document.documentElement.setAttribute("data-theme", initial);
       })();
@@ -1858,7 +1911,7 @@
               const balance = parseFloat(walletData.wallet.balance) || 0;
               document.getElementById(
                 "balanceDisplay"
-              ).textContent = `MZN ${balance.toFixed(2)}`;
+              ).textContent = kamparFormatCompactMZN(balance);
             }
           }
 
@@ -1874,7 +1927,7 @@
                 .reduce((sum, t) => sum + parseFloat(t.amount || 0), 0);
               document.getElementById(
                 "totalEarnings"
-              ).textContent = `MZN ${earnings.toFixed(2)}`;
+              ).textContent = kamparFormatCompactMZN(earnings);
               renderTransactions(txData.transactions.slice(0, 3));
             } else {
               renderTransactions([]);
@@ -1964,7 +2017,7 @@
                     </div>
                     <div class="tx-amount ${isPositive ? "in" : "out"}">${
               isPositive ? "+" : "−"
-            } MZN ${amount.toFixed(2)}</div>
+            }${kamparFormatCompactMZN(amount)}</div>
                 </div>
             `;
           })
@@ -1975,13 +2028,7 @@
       // RENDER PRODUCTS
       // ============================================
       function fmtMZN(n) {
-        return (
-          "MZN " +
-          (n || 0).toLocaleString("pt-PT", {
-            minimumFractionDigits: 0,
-            maximumFractionDigits: 0,
-          })
-        );
+        return kamparFormatCompactMZN(n);
       }
 
       function renderProducts(products) {
@@ -2029,7 +2076,7 @@
                     <div class="daily-highlight">
                         <div>
                             <div class="dh-label">Rendimento diário</div>
-                            <div class="dh-value">+ ${fmtMZN(daily)}</div>
+                            <div class="dh-value">+${fmtMZN(daily)}</div>
                         </div>
                         <div class="dh-icon">${TREND_SVG}</div>
                     </div>
@@ -2084,15 +2131,11 @@
                     <div style="background:rgba(127,127,127,0.08);border-radius:12px;padding:14px;margin-bottom:16px;">
                         <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;">
                             <span style="color:var(--ink-soft);">Valor do investimento</span>
-                            <span style="font-weight:700;">MZN ${price.toFixed(
-                              2
-                            )}</span>
+                            <span style="font-weight:700;">${kamparFormatCompactMZN(price)}</span>
                         </div>
                         <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:13px;">
                             <span style="color:var(--ink-soft);">Será debitado da carteira</span>
-                            <span style="font-weight:700;color:var(--down);">- MZN ${price.toFixed(
-                              2
-                            )}</span>
+                            <span style="font-weight:700;color:var(--down);">-${kamparFormatCompactMZN(price)}</span>
                         </div>
                     </div>
                     <div style="display:flex;gap:10px;">
@@ -2200,7 +2243,7 @@
             method: "POST",
             credentials: "include",
           });
-          localStorage.removeItem("luminary_user");
+          localStorage.removeItem("kampar_user");
           window.location.href = "index.html";
         } catch (e) {
           window.location.href = "index.html";
@@ -2236,6 +2279,54 @@
       document.addEventListener("keydown", function (e) {
         if (e.key === "Escape") closeAnnounce();
       });
+
+      // ============================================
+      // NAVEGAÇÃO — esconde ao rolar, volta ao parar
+      // ============================================
+      (function () {
+        var nav = document.querySelector(".bottom-nav");
+        if (!nav) return;
+
+        var hideTimer = null;
+        var hidden = false;
+
+        function showNav() {
+          clearTimeout(hideTimer);
+          hideTimer = null;
+          if (!hidden) return;
+          hidden = false;
+          nav.classList.remove("nav-hidden");
+        }
+
+        function scheduleShow() {
+          clearTimeout(hideTimer);
+          hideTimer = setTimeout(showNav, 180);
+        }
+
+        window.addEventListener(
+          "scroll",
+          function () {
+            if (window.scrollY > 24) {
+              if (!hidden) {
+                hidden = true;
+                nav.classList.add("nav-hidden");
+              }
+              // Reinicia o temporizador a cada movimento: só volta
+              // quando o scroll parar.
+              scheduleShow();
+            } else {
+              showNav();
+            }
+          },
+          { passive: true }
+        );
+
+        // Teclado ou toque na navegação mantêm-na visível.
+        nav.addEventListener("focusin", showNav);
+        nav.addEventListener("pointerdown", showNav);
+        window.addEventListener("resize", showNav, { passive: true });
+      })();
+
       // ============================================
       // INIT
       // (convites agora vivem em referrals.html,

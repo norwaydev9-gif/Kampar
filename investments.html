@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="theme-color" content="#f4f6f9" />
-<title>Luminary — Meus Investimentos</title>
+<meta name="theme-color" content="#f4faf7" />
+<title>Kampar Moçambique-MZ — Meus Investimentos</title>
 <link rel="stylesheet" href="assets/css/style.css" />
 <link rel="stylesheet" href="assets/css/dashboard.css" />
 <style>
   :root {
-    --bg: #f4f6f9;
+    --bg: #f4faf7;
     --surface: #ffffff;
     --surface-strong: #ffffff;
     --border: rgba(20, 22, 28, 0.07);
@@ -20,12 +20,15 @@
     --ink: #14161c;
     --ink-soft: #5b6270;
     --ink-faint: #8c93a1;
-    --accent: #b8863b;
-    --accent-2: #d9a441;
-    --accent-glow: rgba(184, 134, 59, 0.28);
-    --up: #1f9d6b;
+    --accent: #13a877;
+    --accent-2: #00c98a;
+    --accent-glow: rgba(0, 255, 170, 0.32);
+    --up: #15803d;
+    --positive: #15803d;
+    --gold: #13a877;
+    --gold-soft: rgba(19, 168, 119, 0.10);
     --down: #d1493f;
-    --info: #2b8fd6;
+    --info: #13a877;
     --divider: rgba(20, 22, 28, 0.08);
     --radius-lg: 26px;
     --radius-md: 18px;
@@ -47,12 +50,15 @@
     --ink: #f2f2f7;
     --ink-soft: #98989f;
     --ink-faint: #6e6e73;
-    --accent: #e0ad5f;
-    --accent-2: #f0c47a;
-    --accent-glow: rgba(224, 173, 95, 0.3);
-    --up: #32d74b;
+    --accent: #00ffaa;
+    --accent-2: #00c98a;
+    --accent-glow: rgba(0, 255, 170, 0.32);
+    --up: #34d399;
+    --positive: #34d399;
+    --gold: #00ffaa;
+    --gold-soft: rgba(0, 255, 170, 0.14);
     --down: #ff453a;
-    --info: #64b5f6;
+    --info: #00ffaa;
     --divider: rgba(255, 255, 255, 0.08);
   }
 
@@ -68,12 +74,15 @@
     --ink: #221a33;
     --ink-soft: rgba(34, 26, 51, 0.68);
     --ink-faint: rgba(34, 26, 51, 0.48);
-    --accent: #c9791f;
-    --accent-2: #ff9f4d;
-    --accent-glow: rgba(255, 159, 77, 0.45);
-    --up: #159463;
+    --accent: #007a4f;
+    --accent-2: #00c98a;
+    --accent-glow: rgba(0, 255, 170, 0.32);
+    --up: #15803d;
+    --positive: #15803d;
+    --gold: #007a4f;
+    --gold-soft: rgba(19, 168, 119, 0.12);
     --down: #d43b3b;
-    --info: #4f7fd6;
+    --info: #007a4f;
     --divider: rgba(34, 26, 51, 0.12);
   }
 
@@ -100,7 +109,7 @@
 
   .orb { position: fixed; border-radius: 50%; filter: blur(50px); opacity: 0; pointer-events: none; transition: opacity .6s ease; z-index: 0; }
   html[data-theme="liquid"] .orb { opacity: 0.55; }
-  .orb1 { width: 260px; height: 260px; background: #ffe3a8; top: -60px; left: -60px; animation: floatA 13s ease-in-out infinite; }
+  .orb1 { width: 260px; height: 260px; background: #b6ffe4; top: -60px; left: -60px; animation: floatA 13s ease-in-out infinite; }
   .orb2 { width: 220px; height: 220px; background: #ff9fe0; bottom: 60px; right: -70px; animation: floatB 15s ease-in-out infinite; }
   .orb3 { width: 180px; height: 180px; background: #9db8ff; bottom: -60px; left: 40%; animation: floatC 17s ease-in-out infinite; }
   @keyframes floatA { 0%,100% { transform: translate(0,0); } 50% { transform: translate(30px, 40px); } }
@@ -140,37 +149,35 @@
   .page-header h1 { font-size: 18px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 9px; letter-spacing: -0.2px; }
   .page-header h1 svg { color: var(--accent); }
 
-  .live-indicator { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; color: var(--up); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-left: auto; }
-  .live-dot { width: 6px; height: 6px; background: var(--up); border-radius: 50%; animation: pulse 1s infinite; }
-  @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(1.3); } }
-
   .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 18px; }
-  .stat-item { border-radius: var(--radius-md); padding: 16px; }
+  .stat-item { min-width: 0; border-radius: var(--radius-md); padding: 16px; }
   .stat-item .label { font-size: 10.5px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; margin-bottom: 7px; display: flex; align-items: center; gap: 5px; }
   .stat-item .label svg { width: 12px; height: 12px; }
-  .stat-item .value { font-size: 19px; font-weight: 700; letter-spacing: -0.2px; }
-  .stat-item .value.green { color: var(--up); }
-  .stat-item .value.blue { color: var(--info); }
+  .stat-item .value { min-width: 0; max-width: 100%; font-size: 19px; font-weight: 700; letter-spacing: -0.2px; white-space: nowrap; }
+  .stat-item .value.green { color: var(--gold); }
+  .stat-item .value.blue { color: var(--accent); }
 
-  .investment-card { border-radius: var(--radius-lg); padding: 18px; margin-bottom: 14px; border-left: 3px solid var(--accent); transition: all 0.3s; }
+  .investment-card { min-width: 0; border-radius: 10px; padding: 11px 12px; margin-bottom: 9px; border-left: 3px solid var(--accent); transition: all .3s ease; }
   .investment-card.completed-style { border-left-color: var(--up); }
+  .investment-card.withdrawn-style { border-left-color: var(--ink-faint); }
 
-  .inv-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
-  .inv-name { font-size: 15.5px; font-weight: 700; }
+  .inv-header { min-width: 0; display: flex; justify-content: space-between; align-items: center; margin-bottom: 9px; gap: 8px; }
+  .inv-name { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15.5px; font-weight: 700; }
   .inv-status { font-size: 10px; padding: 4px 11px; border-radius: 999px; font-weight: 700; text-transform: uppercase; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
   .inv-status svg { width: 10px; height: 10px; }
-  .inv-status.active { background: rgba(43, 143, 214, 0.14); color: var(--info); }
+  .inv-status.active { background: rgba(19, 168, 119, 0.14); color: var(--accent); }
   .inv-status.completed-style { background: rgba(31, 157, 107, 0.14); color: var(--up); }
   .inv-status.withdrawn { background: rgba(127,127,127,0.14); color: var(--ink-faint); }
 
-  .inv-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; padding: 12px; border-radius: var(--radius-sm); background: rgba(127,127,127,0.06); }
+  .inv-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 11px; padding: 10px; border-radius: var(--radius-sm); background: rgba(127,127,127,0.06); }
+  .inv-detail-item { min-width: 0; }
   html[data-theme="liquid"] .inv-details { background: rgba(255,255,255,0.3); }
   .inv-detail-item .label { font-size: 10px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
   .inv-detail-item .label svg { width: 10px; height: 10px; }
-  .inv-detail-item .value { font-size: 13.5px; font-weight: 700; }
-  .inv-detail-item .value.green { color: var(--up); }
+  .inv-detail-item .value { min-width: 0; max-width: 100%; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .inv-detail-item .value.green { color: var(--gold); }
 
-  .progress-section { margin-bottom: 14px; }
+  .progress-section { margin-bottom: 10px; }
   .progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
   .progress-label { font-size: 10.5px; color: var(--ink-faint); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
   .progress-percent { font-size: 13.5px; font-weight: 700; color: var(--up); }
@@ -182,24 +189,23 @@
     animation: barShimmer 2s infinite;
   }
   @keyframes barShimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
-  .progress-info { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink-faint); }
-  .progress-info strong { color: var(--ink); }
-
-  .current-value { border-radius: var(--radius-sm); padding: 14px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; background: rgba(31, 157, 107, 0.1); }
-  .current-value .label { font-size: 10.5px; color: var(--up); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; display: flex; align-items: center; gap: 5px; }
+  .current-value { min-width: 0; border-radius: var(--radius-sm); padding: 10px 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--gold-soft); }
+  .current-value .label { font-size: 10.5px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; display: flex; align-items: center; gap: 5px; white-space: nowrap; }
   .current-value .label svg { width: 12px; height: 12px; }
-  .current-value .amount { font-size: 17px; font-weight: 700; color: var(--up); }
+  .current-value .amount { min-width: 0; max-width: 100%; font-size: 16px; font-weight: 700; color: var(--gold); white-space: nowrap; }
   .current-value .amount small { font-size: 11.5px; color: var(--ink-faint); font-weight: 500; }
 
   .withdraw-btn {
-    width: 100%; padding: 14px; border: none; border-radius: 999px; cursor: pointer;
+    width: 100%; max-width: 100%; min-height: 40px; white-space: nowrap; padding: 9px 14px; border: none; border-radius: 10px; cursor: pointer;
     background: linear-gradient(135deg, var(--accent-2), var(--accent)); color: #fff;
-    font-size: 14.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;
-    box-shadow: 0 6px 16px var(--accent-glow); transition: transform .15s ease;
+    font-size: 14px; line-height: 1.1; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 6px 16px var(--accent-glow); transition: transform .15s ease, opacity .15s ease;
   }
-  .withdraw-btn:active { transform: scale(0.97); }
+  .withdraw-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+  .withdraw-btn:active { transform: scale(0.98); }
+  .withdraw-btn:disabled { opacity: .6; cursor: wait; transform: none; }
 
-  .waiting-info { border-radius: var(--radius-sm); padding: 12px; font-size: 12px; color: var(--accent); text-align: center; font-weight: 600; background: var(--accent-glow); display: flex; align-items: center; justify-content: center; gap: 7px; }
+  .waiting-info { min-width: 0; border-radius: var(--radius-sm); padding: 11px 12px; font-size: 12px; color: var(--accent); text-align: center; font-weight: 600; background: var(--accent-glow); display: flex; align-items: center; justify-content: center; gap: 7px; }
   .waiting-info svg { width: 14px; height: 14px; flex-shrink: 0; }
 
   .empty-state { text-align: center; padding: 44px 20px; }
@@ -240,7 +246,19 @@
   .modal .modal-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--accent-glow); color: var(--accent); display: grid; place-items: center; margin: 0 auto 14px; }
   .modal h3 { font-size: 18px; margin-bottom: 8px; font-weight: 700; }
   .modal p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 18px; }
-  .modal .modal-amount { font-size: 30px; font-weight: 700; color: var(--up); margin-bottom: 20px; }
+  .modal .modal-amount { max-width: 100%; font-size: 30px; font-weight: 700; color: var(--gold); margin-bottom: 20px; white-space: nowrap; }
+
+  .investment-card .kampar-value.is-open,
+  .stat-item .kampar-value.is-open,
+  .modal .kampar-value.is-open { white-space: normal; overflow-wrap: normal; word-break: normal; }
+
+  @media (max-width: 380px) {
+    .inv-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .inv-details .inv-detail-item:last-child { grid-column: 1 / -1; }
+    .current-value { padding: 11px; gap: 7px; }
+    .current-value .label { font-size: 9px; }
+    .current-value .amount { font-size: 14px; }
+  }
   .modal-buttons { display: flex; gap: 10px; }
   .modal-btn { flex: 1; padding: 13px; border-radius: 999px; font-size: 13.5px; font-weight: 700; cursor: pointer; border: none; transition: transform .15s ease; display: flex; align-items: center; justify-content: center; gap: 6px; }
   .modal-btn:active { transform: scale(0.96); }
@@ -249,7 +267,11 @@
 
   a { color: inherit; }
   ::selection { background: var(--accent-glow); }
+
+
 </style>
+    <link rel="stylesheet" href="assets/css/toast.css" />
+      <link rel="icon" type="image/png" href="assets/image/favicon.png" />
 </head>
 <body>
 
@@ -267,10 +289,6 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"></path><path d="M11 3 8 9l4 12 4-12-3-6"></path><path d="M2 9h20"></path></svg>
         Meus Investimentos
       </h1>
-      <span class="live-indicator">
-        <span class="live-dot"></span>
-        Ao vivo
-      </span>
     </div>
 
     <div class="stats-grid" id="statsGrid">
@@ -279,35 +297,57 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
           Total Investido
         </div>
-        <div class="value" id="statTotalInvested">MZN 0.00</div>
+        <div class="value kampar-value" id="statTotalInvested" role="button" tabindex="0" aria-expanded="false">0,00&nbsp;MZN</div>
       </div>
       <div class="stat-item surface an" style="animation-delay:.09s">
         <div class="label">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
           Rendimento
         </div>
-        <div class="value green" id="statAccumulated">MZN 0.00</div>
+        <div class="value green kampar-value" id="statAccumulated" aria-live="polite" role="button" tabindex="0" aria-expanded="false">0,00&nbsp;MZN</div>
       </div>
       <div class="stat-item surface an" style="animation-delay:.12s">
         <div class="label">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
           Disponível
         </div>
-        <div class="value blue" id="statAvailable">MZN 0.00</div>
+        <div class="value blue kampar-value" id="statAvailable" role="button" tabindex="0" aria-expanded="false">0,00&nbsp;MZN</div>
       </div>
       <div class="stat-item surface an" style="animation-delay:.15s">
         <div class="label">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
           Ativos
         </div>
-        <div class="value" id="statActive">0</div>
+        <div class="value kampar-value" id="statActive" role="button" tabindex="0" aria-expanded="false">0</div>
       </div>
     </div>
 
     <div id="investmentsContainer">
-      <div class="loading">
-        <div class="loading-spinner"></div>
-        <p style="margin-top: 12px">A carregar investimentos...</p>
+      <div class="kampar-skeleton" role="status" aria-label="A carregar investimentos" aria-busy="true">
+        <div class="investment-card surface skeleton-card" aria-hidden="true">
+          <div class="skeleton-line skeleton-title"></div>
+          <div class="skeleton-grid">
+            <div class="skeleton-block"></div>
+            <div class="skeleton-block"></div>
+            <div class="skeleton-block"></div>
+            <div class="skeleton-block"></div>
+          </div>
+          <div class="skeleton-block progress"></div>
+          <div class="skeleton-block current"></div>
+          <div class="skeleton-block button"></div>
+        </div>
+        <div class="investment-card surface skeleton-card" aria-hidden="true">
+          <div class="skeleton-line skeleton-title"></div>
+          <div class="skeleton-grid">
+            <div class="skeleton-block"></div>
+            <div class="skeleton-block"></div>
+            <div class="skeleton-block"></div>
+            <div class="skeleton-block"></div>
+          </div>
+          <div class="skeleton-block progress"></div>
+          <div class="skeleton-block current"></div>
+          <div class="skeleton-block button"></div>
+        </div>
       </div>
     </div>
 
@@ -320,7 +360,7 @@
       </div>
       <h3>Retirar Rendimento</h3>
       <p>Deseja retirar o rendimento deste investimento para a sua carteira?</p>
-      <div class="modal-amount" id="modalAmount">MZN 0.00</div>
+      <div class="modal-amount kampar-value" id="modalAmount" role="button" tabindex="0" aria-expanded="false">0,00&nbsp;MZN</div>
       <div class="modal-buttons">
         <button class="modal-btn modal-btn-cancel" onclick="closeConfirmModal()">Cancelar</button>
         <button class="modal-btn modal-btn-confirm" onclick="confirmWithdraw()">
@@ -337,31 +377,31 @@
   <script>
     (function () {
       var theme = 'white';
-      try { theme = localStorage.getItem('luminary-theme') || 'white'; } catch (e) {}
+      try { theme = localStorage.getItem('kampar-theme') || 'white'; } catch (e) {}
       document.documentElement.setAttribute('data-theme', theme);
     })();
 
     let investments = [];
     let selectedInvestment = null;
-    let countdownInterval = null;
 
     document.addEventListener("DOMContentLoaded", async () => {
       try {
         const auth = await fetch(`${API_BASE}/auth/me`, { credentials: "include" });
-        if (!auth.ok) { window.location.href = "index.html"; return; }
+        if (auth.status === 401) { window.location.href = "index.html"; return; }
+        if (!auth.ok) { showInvestmentsError(); return; }
         const data = await auth.json();
         if (!data.authenticated) { window.location.href = "index.html"; return; }
 
         await loadInvestments();
-        countdownInterval = setInterval(() => { updateProgressLive(); }, 1000);
-        setInterval(loadInvestments, 5000);
+        setInterval(() => { updateProgressLive(); }, 1000);
+        setInterval(() => { loadInvestments(true); }, 5000);
       } catch (error) {
         console.error("Erro:", error);
-        window.location.href = "index.html";
+        showInvestmentsError();
       }
     });
 
-    async function loadInvestments() {
+    async function loadInvestments(silent = false) {
       try {
         const response = await fetch(`${API_BASE}/investments`, { credentials: "include" });
         if (!response.ok) throw new Error("Erro");
@@ -369,12 +409,34 @@
         const data = await response.json();
         if (!data.ok) throw new Error(data.error);
 
-        investments = data.investments || [];
-        renderInvestments();
+        const nextInvestments = data.investments || [];
+        const stateChanged = nextInvestments.length !== investments.length || nextInvestments.some((item, index) => {
+          const previous = investments[index];
+          return !previous || previous.id !== item.id || previous.status !== item.status ||
+            previous.total_received !== item.total_received || previous.end_date !== item.end_date;
+        });
+        investments = nextInvestments;
+        const showingError = document.querySelector(".investment-load-error");
+        if (!silent || stateChanged || showingError) renderInvestments();
+        updateProgressLive();
         updateStats();
       } catch (error) {
         console.error("Erro:", error);
+        if (!silent) showInvestmentsError();
       }
+    }
+
+    function showInvestmentsError() {
+      const container = document.getElementById("investmentsContainer");
+      if (!container) return;
+      container.innerHTML = `
+        <div class="empty-state surface investment-load-error">
+          <div class="icon">${icoGem}</div>
+          <h3>Não foi possível carregar os investimentos</h3>
+          <p>Verifica a ligação e tenta novamente.</p>
+          <button class="withdraw-btn" type="button" onclick="window.location.reload()">Tentar novamente</button>
+        </div>
+      `;
     }
 
     const icoClock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>';
@@ -383,6 +445,56 @@
     const icoWallet = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>';
     const icoGem = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 12L2 9z"></path><path d="M11 3 8 9l4 12 4-12-3-6"></path><path d="M2 9h20"></path></svg>';
     const icoRocket = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="M12 15l-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>';
+
+    function formatMZN(value) {
+      const amount = Number(value) || 0;
+      const absAmount = Math.abs(amount);
+      const units = [
+        { threshold: 1e9, suffix: "B", divisor: 1e9 },
+        { threshold: 1e6, suffix: "M", divisor: 1e6 },
+        { threshold: 1e4, suffix: "K", divisor: 1e3 },
+      ];
+      const unit = units.find((item) => absAmount >= item.threshold);
+      if (!unit) return formatMZNFull(amount);
+      const compact = (amount / unit.divisor).toLocaleString("pt-MZ", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 1,
+      });
+      return `${compact}${unit.suffix}\u00a0MZN`;
+    }
+
+    function formatMZNFull(value) {
+      return `${(Number(value) || 0).toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\u00a0MZN`;
+    }
+
+    function syncKamparValueAria(root) {
+      const scope = root || document;
+      scope.querySelectorAll(".kampar-value").forEach((el) => {
+        el.classList.add("kampar-value");
+        el.setAttribute("role", "button");
+        el.setAttribute("tabindex", "0");
+        if (!el.dataset.compactHtml) el.dataset.compactHtml = el.innerHTML;
+        if (!el.dataset.fullDisplay) el.dataset.fullDisplay = el.dataset.fullValue || el.textContent.trim();
+        const full = el.dataset.fullValue || el.textContent.replace(/\s+/g, " ").trim();
+        el.setAttribute("aria-label", full);
+        el.title = `Valor completo: ${el.dataset.fullDisplay}`;
+        el.setAttribute("aria-expanded", el.classList.contains("is-open") ? "true" : "false");
+      });
+    }
+
+    function setKamparValue(el, html, fullValue, fullDisplay = fullValue) {
+      if (!el) return;
+      el.classList.add("kampar-value");
+      el.setAttribute("role", "button");
+      el.setAttribute("tabindex", "0");
+      el.dataset.compactHtml = html;
+      el.dataset.fullDisplay = fullDisplay;
+      el.innerHTML = el.classList.contains("is-open") ? fullDisplay : html;
+      el.dataset.fullValue = fullValue;
+      el.setAttribute("aria-label", fullValue);
+      el.title = `Valor completo: ${fullDisplay}`;
+      el.setAttribute("aria-expanded", el.classList.contains("is-open") ? "true" : "false");
+    }
 
     function renderInvestments() {
       const container = document.getElementById("investmentsContainer");
@@ -400,21 +512,29 @@
       }
 
       container.innerHTML = investments
-        .map((inv) => `
-          <div class="investment-card surface an" id="card-${inv.id}">
-              ${renderCardContent(inv)}
-          </div>
-        `)
+        .map((inv) => {
+          const progress = calculateProgressLive(inv);
+          const cardState = progress.isWithdrawn
+            ? "withdrawn-style"
+            : progress.isCompleted
+              ? "completed-style"
+              : "";
+          return `
+            <div class="investment-card surface an ${cardState}" id="card-${inv.id}">
+                ${renderCardContent(inv)}
+            </div>
+          `;
+        })
         .join("");
+      syncKamparValueAria(container);
     }
 
     function renderCardContent(inv) {
       const amount = parseFloat(inv.amount) || 0;
       const dailyProfit = parseFloat(inv.daily_profit) || 0;
       const totalProfit = parseFloat(inv.total_profit) || 0;
-      const alreadyWithdrawn = inv.status === "COMPLETED" && inv.total_received > 0;
-
       const progress = calculateProgressLive(inv);
+      const alreadyWithdrawn = progress.isWithdrawn;
 
       let statusClass = "active";
       let statusLabel = icoClock + " Ativo";
@@ -431,19 +551,19 @@
       if (alreadyWithdrawn) {
         actionBtn = `
           <div class="waiting-info">
-              ${icoCheck} Rendimento de MZN ${totalProfit.toFixed(2)} já foi retirado
+              ${icoCheck} Rendimento de ${formatMZN(progress.received)} já foi retirado
           </div>
         `;
       } else if (progress.isCompleted) {
         actionBtn = `
           <button class="withdraw-btn" onclick="openConfirmModal('${inv.id}', ${totalProfit})">
-              ${icoWallet} Retirar MZN ${totalProfit.toFixed(2)}
+              ${icoWallet} Retirar ${formatMZN(totalProfit)}
           </button>
         `;
       } else {
         actionBtn = `
           <div class="waiting-info">
-              ${icoClock} Faltam <strong>${progress.daysLeft} dias</strong> (${progress.daysElapsed}/${progress.totalDays} dias passados)
+              ${icoClock} Rendimento disponível no fim do prazo
           </div>
         `;
       }
@@ -457,42 +577,34 @@
       <div class="inv-details">
           <div class="inv-detail-item">
               <div class="label">${icoWallet} Investido</div>
-              <div class="value">MZN ${amount.toFixed(2)}</div>
+              <div class="value kampar-value" role="button" tabindex="0" aria-expanded="false" data-full-value="Investido ${formatMZNFull(amount)}" data-full-display="${formatMZNFull(amount)}">${formatMZN(amount)}</div>
           </div>
           <div class="inv-detail-item">
               <div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg> Lucro/dia</div>
-              <div class="value green">+ MZN ${dailyProfit.toFixed(2)}</div>
-          </div>
-          <div class="inv-detail-item">
-              <div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg> Recebido</div>
-              <div class="value green" id="received-${inv.id}">MZN ${progress.accumulated.toFixed(2)}</div>
+              <div class="value green kampar-value" role="button" tabindex="0" aria-expanded="false" data-full-value="Lucro/dia +${formatMZNFull(dailyProfit)}" data-full-display="+${formatMZNFull(dailyProfit)}">+${formatMZN(dailyProfit)}</div>
           </div>
           <div class="inv-detail-item">
               <div class="label">${icoClock} Dias restantes</div>
-              <div class="value" id="daysleft-${inv.id}">${progress.daysLeft}</div>
+              <div class="value kampar-value" id="daysleft-${inv.id}" role="button" tabindex="0" aria-expanded="false" data-full-value="Dias restantes ${progress.daysLeft}" data-full-display="${progress.daysLeft}">${progress.daysLeft}</div>
           </div>
       </div>
 
       <div class="progress-section">
           <div class="progress-header">
               <span class="progress-label">Progresso</span>
-              <span class="progress-percent" id="percent-${inv.id}">${progress.percent.toFixed(2)}%</span>
+              <span class="progress-percent" id="percent-${inv.id}">${progress.percent.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%</span>
           </div>
           <div class="progress-bar-container">
               <div class="progress-bar-fill" id="bar-${inv.id}"
                    style="width: ${Math.min(progress.percent, 100)}%"></div>
           </div>
-          <div class="progress-info">
-              <span>Acumulado: <strong id="accum-${inv.id}">MZN ${progress.accumulated.toFixed(2)}</strong></span>
-              <span id="status-text-${inv.id}">${progress.isCompleted ? (icoCheck + " Completo") : (icoClock + " " + progress.daysLeft + " dias restantes")}</span>
-          </div>
       </div>
 
       <div class="current-value">
           <div class="label">${icoWallet} Rendimento Acumulado</div>
-          <div class="amount" id="current-${inv.id}">
-              MZN ${progress.accumulated.toFixed(2)}
-              <small>/ ${totalProfit.toFixed(2)}</small>
+          <div class="amount kampar-value" id="current-${inv.id}" aria-live="off" role="button" tabindex="0" aria-expanded="false" data-full-value="Rendimento Acumulado ${formatMZNFull(progress.received)} / ${formatMZNFull(totalProfit)}" data-full-display="${formatMZNFull(progress.received)} / ${formatMZNFull(totalProfit)}">
+              ${formatMZN(progress.received)}
+              <small>/ ${formatMZN(totalProfit)}</small>
           </div>
       </div>
 
@@ -500,10 +612,10 @@
       `;
     }
 
-    function calculateProgressLive(inv) {
+    function calculateProgressLive(inv, nowInput) {
       const startDate = new Date(inv.start_date);
       const endDate = new Date(inv.end_date);
-      const now = new Date();
+      const now = nowInput ? new Date(nowInput) : new Date();
 
       const totalMs = endDate.getTime() - startDate.getTime();
       const elapsedMs = Math.max(0, now.getTime() - startDate.getTime());
@@ -512,51 +624,58 @@
       const progressRatio = totalMs > 0 ? Math.min(1, elapsedMs / totalMs) : 0;
       const percent = progressRatio * 100;
 
+      const amount = parseFloat(inv.amount) || 0;
+      const dailyProfit = parseFloat(inv.daily_profit) || 0;
       const totalProfit = parseFloat(inv.total_profit) || 0;
       const accumulated = totalProfit * progressRatio;
-
       const daysLeft = Math.max(0, Math.ceil(remainingMs / (1000 * 60 * 60 * 24)));
-      const totalDays = Math.ceil(totalMs / (1000 * 60 * 60 * 24));
-      const daysElapsed = Math.min(totalDays, Math.floor(elapsedMs / (1000 * 60 * 60 * 24)));
 
       const isCompleted = now >= endDate;
+      const isWithdrawn = inv.status === "COMPLETED" && (parseFloat(inv.total_received) || 0) > 0;
+      const totalReceived = parseFloat(inv.total_received) || (isWithdrawn ? totalProfit : 0);
+      const received = isWithdrawn ? totalReceived : accumulated;
+      const available = isCompleted && !isWithdrawn ? totalProfit : 0;
+      const isActive = inv.status === "ACTIVE" && !isCompleted && !isWithdrawn;
 
-      return { percent, accumulated, daysLeft, daysElapsed, totalDays, isCompleted };
+      return {
+        percent,
+        accumulated,
+        received,
+        available,
+        amount,
+        dailyProfit,
+        totalProfit,
+        daysLeft,
+        isCompleted,
+        isWithdrawn,
+        isActive
+      };
     }
 
     function updateProgressLive() {
+      const now = new Date();
+
       investments.forEach((inv) => {
-        if (inv.status === "COMPLETED" && inv.total_received > 0) return;
-
-        const progress = calculateProgressLive(inv);
-        const totalProfit = parseFloat(inv.total_profit) || 0;
-
+        const progress = calculateProgressLive(inv, now);
+        const totalProfit = progress.totalProfit;
         const bar = document.getElementById(`bar-${inv.id}`);
-        if (bar) bar.style.width = `${Math.min(progress.percent, 100)}%`;
-
         const percentEl = document.getElementById(`percent-${inv.id}`);
-        if (percentEl) percentEl.textContent = `${progress.percent.toFixed(2)}%`;
-
-        const accumEl = document.getElementById(`accum-${inv.id}`);
-        if (accumEl) accumEl.textContent = `MZN ${progress.accumulated.toFixed(2)}`;
-
-        const receivedEl = document.getElementById(`received-${inv.id}`);
-        if (receivedEl) receivedEl.textContent = `MZN ${progress.accumulated.toFixed(2)}`;
-
         const currentEl = document.getElementById(`current-${inv.id}`);
-        if (currentEl) {
-          currentEl.innerHTML = `MZN ${progress.accumulated.toFixed(2)} <small>/ ${totalProfit.toFixed(2)}</small>`;
-        }
-
         const daysEl = document.getElementById(`daysleft-${inv.id}`);
-        if (daysEl) daysEl.textContent = progress.daysLeft;
 
-        const statusEl = document.getElementById(`status-text-${inv.id}`);
-        if (statusEl) {
-          statusEl.innerHTML = progress.isCompleted ? (icoCheck + " Completo") : (icoClock + " " + progress.daysLeft + " dias restantes");
-        }
+        if (bar) bar.style.width = `${Math.min(progress.percent, 100)}%`;
+        if (percentEl) percentEl.textContent = `${progress.percent.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+
+        setKamparValue(
+          currentEl,
+          `${formatMZN(progress.received)} <small>/ ${formatMZN(totalProfit)}</small>`,
+          `Rendimento Acumulado ${formatMZNFull(progress.received)} / ${formatMZNFull(totalProfit)}`,
+          `${formatMZNFull(progress.received)} / ${formatMZNFull(totalProfit)}`
+        );
+        setKamparValue(daysEl, `${progress.daysLeft}`, `Dias restantes ${progress.daysLeft}`);
       });
 
+      syncKamparValueAria(document);
       updateStatsLive();
     }
 
@@ -565,32 +684,32 @@
       let totalAccumulated = 0;
       let totalAvailable = 0;
       let activeCount = 0;
+      const now = new Date();
 
       investments.forEach((inv) => {
-        const amount = parseFloat(inv.amount) || 0;
-        totalInvested += amount;
-
-        const progress = calculateProgressLive(inv);
+        const progress = calculateProgressLive(inv, now);
+        totalInvested += progress.amount;
         totalAccumulated += progress.accumulated;
-
-        if (progress.isCompleted && inv.status !== "COMPLETED") {
-          totalAvailable += parseFloat(inv.total_profit) || 0;
-        }
-
-        if (inv.status === "ACTIVE") activeCount++;
+        totalAvailable += progress.available;
+        if (progress.isActive) activeCount++;
       });
 
-      document.getElementById("statTotalInvested").textContent = `MZN ${totalInvested.toFixed(2)}`;
-      document.getElementById("statAccumulated").textContent = `MZN ${totalAccumulated.toFixed(2)}`;
-      document.getElementById("statAvailable").textContent = `MZN ${totalAvailable.toFixed(2)}`;
-      document.getElementById("statActive").textContent = activeCount;
+      setKamparValue(document.getElementById("statTotalInvested"), formatMZN(totalInvested), `Total Investido ${formatMZNFull(totalInvested)}`, formatMZNFull(totalInvested));
+      setKamparValue(document.getElementById("statAccumulated"), formatMZN(totalAccumulated), `Rendimento ${formatMZNFull(totalAccumulated)}`, formatMZNFull(totalAccumulated));
+      setKamparValue(document.getElementById("statAvailable"), formatMZN(totalAvailable), `Disponível ${formatMZNFull(totalAvailable)}`, formatMZNFull(totalAvailable));
+      setKamparValue(document.getElementById("statActive"), `${activeCount}`, `Ativos ${activeCount}`);
+      syncKamparValueAria(document);
     }
 
     function updateStats() { updateStatsLive(); }
 
     function openConfirmModal(investmentId, amount) {
       selectedInvestment = investmentId;
-      document.getElementById("modalAmount").textContent = `MZN ${amount.toFixed(2)}`;
+      const inv = investments.find((i) => i.id === investmentId);
+      const progress = inv ? calculateProgressLive(inv) : null;
+      const totalProfit = progress ? progress.totalProfit : (parseFloat(amount) || 0);
+      const modalAmount = document.getElementById("modalAmount");
+      setKamparValue(modalAmount, formatMZN(totalProfit), `Retirar ${formatMZNFull(totalProfit)}`, formatMZNFull(totalProfit));
       document.getElementById("confirmModal").classList.add("show");
     }
 
@@ -600,7 +719,15 @@
     }
 
     async function confirmWithdraw() {
-      if (!selectedInvestment) return;
+      const investmentId = selectedInvestment;
+      if (!investmentId) return;
+
+      const confirmBtn = document.querySelector("#confirmModal .modal-btn-confirm");
+      if (confirmBtn) {
+        if (confirmBtn.disabled) return;
+        confirmBtn.disabled = true;
+      }
+
       closeConfirmModal();
 
       try {
@@ -608,7 +735,7 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           credentials: "include",
-          body: JSON.stringify({ investment_id: selectedInvestment }),
+          body: JSON.stringify({ investment_id: investmentId }),
         });
 
         const data = await response.json();
@@ -616,9 +743,12 @@
 
         showToast(data.message || "Retirado com sucesso!", "success");
         await loadInvestments();
+        updateProgressLive();
       } catch (error) {
         console.error("Erro:", error);
         showToast(error.message, "error");
+      } finally {
+        if (confirmBtn) confirmBtn.disabled = false;
       }
     }
 
@@ -631,6 +761,30 @@
       clearTimeout(toast._timeout);
       toast._timeout = setTimeout(() => { toast.classList.remove("show"); }, 3000);
     }
+
+    document.addEventListener("click", function (e) {
+      const value = e.target.closest(".kampar-value");
+      if (!value || !document.contains(value)) return;
+      e.stopPropagation();
+      const open = value.classList.toggle("is-open");
+      value.innerHTML = open ? value.dataset.fullDisplay : value.dataset.compactHtml;
+      value.setAttribute("aria-expanded", open ? "true" : "false");
+      const full = value.dataset.fullValue || value.textContent.replace(/\s+/g, " ").trim();
+      value.setAttribute("aria-label", full);
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      const value = e.target.closest(".kampar-value");
+      if (!value || !document.contains(value)) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const open = value.classList.toggle("is-open");
+      value.innerHTML = open ? value.dataset.fullDisplay : value.dataset.compactHtml;
+      value.setAttribute("aria-expanded", open ? "true" : "false");
+      const full = value.dataset.fullValue || value.textContent.replace(/\s+/g, " ").trim();
+      value.setAttribute("aria-label", full);
+    });
 
     document.getElementById("confirmModal").addEventListener("click", function (e) {
       if (e.target === this) closeConfirmModal();

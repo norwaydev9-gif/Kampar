@@ -1,5 +1,6 @@
 backend/
 node_modules/
+dist/
 .wrangler/
 *.log
 .env

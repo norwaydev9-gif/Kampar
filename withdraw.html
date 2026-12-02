@@ -5,10 +5,10 @@
     <script>
       (function () {
         try {
-          var cfg = JSON.parse(localStorage.getItem('luminary-admin-config')) || { allowUserChoice: true, defaultTheme: 'white' };
+          var cfg = JSON.parse(localStorage.getItem('kampar-admin-config')) || { allowUserChoice: true, defaultTheme: 'white' };
           var theme = cfg.defaultTheme || 'white';
           if (cfg.allowUserChoice) {
-            var saved = localStorage.getItem('luminary-theme');
+            var saved = localStorage.getItem('kampar-theme');
             if (saved) theme = saved;
           }
           document.documentElement.setAttribute('data-theme', theme);
@@ -19,8 +19,8 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
-    <meta name="theme-color" content="#f5f8fc" />
-    <title>Luminary — Levantamento</title>
+    <meta name="theme-color" content="#f4faf7" />
+    <title>Kampar · Moçambique (MZ) — Levantamento</title>
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/dashboard.css" />
     <link rel="stylesheet" href="assets/css/theme.css" />
@@ -102,7 +102,7 @@
         border-radius: 14px;
         padding: 15px 16px;
         margin-bottom: 16px;
-        background: rgba(184, 134, 59, 0.08);
+        background: rgba(19, 168, 119, 0.08);
         border-left: 3px solid var(--accent);
       }
       html[data-theme="liquid"] .bank-info { background: rgba(255,255,255,0.3); }
@@ -123,11 +123,11 @@
         margin-bottom: 16px;
       }
       .fee-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; }
-      .fee-row.total { border-top: 2px solid var(--up); margin-top: 6px; padding-top: 12px; }
+      .fee-row.total { border-top: 1.5px solid var(--divider); margin-top: 6px; padding-top: 12px; }
       .fee-label { font-size: 13px; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
       .fee-value { font-size: 14px; font-weight: 700; color: var(--ink); }
       .fee-value.down { color: var(--down); }
-      .fee-value.up { color: var(--up); font-size: 18px; }
+      .fee-value.up { color: var(--ink); font-weight: 800; font-size: 18px; }
 
       .confirm-btn {
         width: 100%;
@@ -151,7 +151,7 @@
         border-radius: 14px;
         padding: 16px;
         margin-top: 20px;
-        background: rgba(184, 134, 59, 0.08);
+        background: rgba(19, 168, 119, 0.08);
         border-left: 3px solid var(--accent);
       }
       html[data-theme="liquid"] .instructions { background: rgba(255,255,255,0.3); }
@@ -201,11 +201,11 @@
       .wd-body { padding: 22px; }
       .wd-line { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--divider); font-size: 13.5px; }
       .wd-line:last-of-type { border-bottom: none; }
-      .wd-line.total { border-top: 2px solid var(--up); margin-top: 4px; padding-top: 12px; font-size: 15px; }
+      .wd-line.total { border-top: 1.5px solid var(--divider); margin-top: 4px; padding-top: 12px; font-size: 15px; }
       .wd-line .l { color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
       .wd-line .v { font-weight: 700; color: var(--ink); }
       .wd-line .v.down { color: var(--down); }
-      .wd-line .v.up { color: var(--up); }
+      .wd-line .v.up { color: var(--ink); font-weight: 800; }
       .wd-note {
         border-radius: 12px; padding: 13px; margin-top: 16px; font-size: 12px;
         line-height: 1.6; color: var(--ink-soft);
@@ -227,7 +227,9 @@
       .wd-btn.full { width: 100%; margin-bottom: 8px; background: linear-gradient(135deg, var(--up), #33c98a); color: #fff; display: flex; align-items: center; justify-content: center; gap: 7px; }
       .wd-btn.subtle { width: 100%; background: rgba(127,127,127,0.1); color: var(--ink-soft); }
     </style>
-  </head>
+      <link rel="stylesheet" href="assets/css/toast.css" />
+      <link rel="icon" type="image/png" href="assets/image/favicon.png" />
+</head>
   <body>
     <div class="withdraw-container">
       <div class="page-header an">
@@ -246,7 +248,7 @@
         </div>
         <div>
           <div class="label">Saldo Disponível</div>
-          <div class="amount" id="balanceDisplay">MZN 0.00</div>
+          <div class="amount" id="balanceDisplay">0,00MZN</div>
         </div>
       </div>
 
@@ -276,21 +278,21 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
             Valor solicitado
           </span>
-          <span class="fee-value" id="requestedDisplay">MZN 0.00</span>
+          <span class="fee-value" id="requestedDisplay">0,00MZN</span>
         </div>
         <div class="fee-row">
           <span class="fee-label">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
             Taxa de levantamento (10%)
           </span>
-          <span class="fee-value down" id="feeDisplay">- MZN 0.00</span>
+          <span class="fee-value down" id="feeDisplay">-0,00MZN</span>
         </div>
         <div class="fee-row total">
           <span class="fee-label" style="font-weight: 700; color: var(--ink)">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l3 3 5-6"></path></svg>
             Vais receber
           </span>
-          <span class="fee-value up" id="receivedDisplay">MZN 0.00</span>
+          <span class="fee-value up" id="receivedDisplay">0,00MZN</span>
         </div>
       </div>
 
@@ -317,7 +319,7 @@
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1"></rect></svg>
           Informações importantes
         </h4>
-        <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg><span><span class="highlight">Valor mínimo:</span> 100 MZN</span></p>
+        <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg><span><span class="highlight">Valor mínimo:</span> 100MZN</span></p>
         <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg><span><span class="highlight">Taxa:</span> 10% sobre o valor solicitado</span></p>
         <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span><span class="highlight">Prazo:</span> 5 minutos a 3 horas</span></p>
         <p><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span><span class="highlight">Segurança:</span> Use apenas canais oficiais</span></p>
@@ -384,7 +386,7 @@
             currentBalance = parseFloat(data.wallet.balance) || 0;
             document.getElementById(
               "balanceDisplay"
-            ).textContent = `MZN ${currentBalance.toFixed(2)}`;
+            ).textContent = `${currentBalance.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN`;
           }
         } catch (error) {
           console.error("Erro ao carregar saldo:", error);
@@ -462,9 +464,9 @@
         const fee = amount * (WITHDRAW_FEE_PERCENT / 100);
         const amountReceived = amount - fee;
 
-        document.getElementById("requestedDisplay").textContent = `MZN ${amount.toFixed(2)}`;
-        document.getElementById("feeDisplay").textContent = `- MZN ${fee.toFixed(2)}`;
-        document.getElementById("receivedDisplay").textContent = `MZN ${amountReceived.toFixed(2)}`;
+        document.getElementById("requestedDisplay").textContent = `${amount.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN`;
+        document.getElementById("feeDisplay").textContent = `-${fee.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN`;
+        document.getElementById("receivedDisplay").textContent = `${amountReceived.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN`;
       }
 
       async function doWithdraw() {
@@ -474,12 +476,12 @@
           0;
 
         if (!amount || amount < 100) {
-          showToast("Valor mínimo de levantamento: 100 MZN", "error");
+          showToast("Valor mínimo de levantamento: 100MZN", "error");
           return;
         }
 
         if (amount > currentBalance) {
-          showToast(`Saldo insuficiente! Saldo: MZN ${currentBalance.toFixed(2)}`, "error");
+          showToast(`Saldo insuficiente! Saldo: ${currentBalance.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN`, "error");
           return;
         }
 
@@ -507,20 +509,20 @@
             <div class="wd-body">
               <div class="wd-line">
                 <span class="l">${ICN.check} Valor solicitado</span>
-                <span class="v">MZN ${amount.toFixed(2)}</span>
+                <span class="v">${amount.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
               </div>
               <div class="wd-line">
                 <span class="l">Taxa (${WITHDRAW_FEE_PERCENT}%)</span>
-                <span class="v down">- MZN ${fee.toFixed(2)}</span>
+                <span class="v down">-${fee.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
               </div>
               <div class="wd-line total">
                 <span class="l" style="color:var(--ink); font-weight:700;">Vais receber</span>
-                <span class="v up">MZN ${amountReceived.toFixed(2)}</span>
+                <span class="v up">${amountReceived.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
               </div>
               <div class="wd-note">
-                O valor total de <strong>MZN ${amount.toFixed(2)}</strong> será debitado da tua carteira.<br>
-                A taxa de <strong>MZN ${fee.toFixed(2)}</strong> é cobrada pela plataforma.<br>
-                Vais receber <strong>MZN ${amountReceived.toFixed(2)}</strong> na tua conta.
+                O valor total de <strong>${amount.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</strong> será debitado da tua carteira.<br>
+                A taxa de <strong>${fee.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</strong> é cobrada pela plataforma.<br>
+                Vais receber <strong>${amountReceived.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</strong> na tua conta.
               </div>
               <div class="wd-actions">
                 <button class="wd-btn ghost" onclick="closeConfirmModal()">Cancelar</button>
@@ -606,15 +608,15 @@
             <div class="wd-body">
               <div class="wd-line">
                 <span class="l">Valor solicitado</span>
-                <span class="v">MZN ${amount.toFixed(2)}</span>
+                <span class="v">${amount.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
               </div>
               <div class="wd-line">
                 <span class="l">Taxa (${WITHDRAW_FEE_PERCENT}%)</span>
-                <span class="v down">- MZN ${fee.toFixed(2)}</span>
+                <span class="v down">-${fee.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
               </div>
               <div class="wd-line total">
                 <span class="l" style="color:var(--ink); font-weight:700;">Vais receber</span>
-                <span class="v up">MZN ${amountReceived.toFixed(2)}</span>
+                <span class="v up">${amountReceived.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
               </div>
 
               <div class="wd-note" style="margin-top:16px;">

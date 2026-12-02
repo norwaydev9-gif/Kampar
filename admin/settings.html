@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <meta name="theme-color" content="#0a0e1a" />
-    <title>Luminary Admin â€” ConfiguraÃ§Ãµes</title>
+    <title>Kampar Admin — Configurações</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
 
@@ -53,17 +53,24 @@
       }
 
       .sidebar-brand .logo-mark {
-        width: 42px;
-        height: 42px;
-        background: linear-gradient(135deg, #13a877, #1fe3a2);
-        border-radius: 12px;
+        width: auto;
+        height: 36px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 20px;
-        font-weight: 800;
-        color: #fff;
         flex-shrink: 0;
+      }
+
+      .sidebar-brand .logo-mark img {
+        height: 36px;
+        width: auto;
+        object-fit: contain;
+        display: block;
       }
 
       .sidebar-brand .brand-text h2 {
@@ -581,9 +588,11 @@
     <div class="admin-layout">
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
-          <div class="logo-mark">L</div>
+          <div class="logo-mark">
+            <img src="../assets/image/kampar-mark-inverse.png" alt="Kampar" />
+          </div>
           <div class="brand-text">
-            <h2>Luminary</h2>
+            <h2>Kampar</h2>
             <span>Admin Panel</span>
           </div>
         </div>
@@ -607,7 +616,7 @@
                 <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
                 <path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg
             ></span>
-            <span>UsuÃ¡rios</span>
+            <span>Usuários</span>
           </a>
           <a href="deposits.html" class="nav-item">
             <span class="nav-icon"
@@ -617,7 +626,7 @@
                   d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
                 ></path></svg
             ></span>
-            <span>DepÃ³sitos</span>
+            <span>Depósitos</span>
             <span class="nav-badge" id="depositsBadge" style="display: none"
               >0</span
             >
@@ -656,7 +665,7 @@
                   d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
                 ></path></svg
             ></span>
-            <span>TransaÃ§Ãµes</span>
+            <span>Transações</span>
           </a>
           <a href="settings.html" class="nav-item active">
             <span class="nav-icon"
@@ -666,7 +675,7 @@
                   d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"
                 ></path></svg
             ></span>
-            <span>ConfiguraÃ§Ãµes</span>
+            <span>Configurações</span>
           </a>
           <a href="logs.html" class="nav-item">
             <span class="nav-icon"
@@ -697,21 +706,21 @@
       <main class="main-content">
         <div class="top-bar">
           <div style="display: flex; align-items: center; gap: 12px">
-            <button class="mobile-menu-btn" onclick="toggleSidebar()">â˜°</button>
+            <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
             <div class="page-title">
-              <h1>ConfiguraÃ§Ãµes</h1>
-              <p>ParÃ¢metros globais do sistema</p>
+              <h1>Configurações</h1>
+              <p>Parâmetros globais do sistema</p>
             </div>
           </div>
           <button class="save-btn" id="saveBtn" onclick="saveSettings()">
-            Salvar AlteraÃ§Ãµes
+            Salvar Alterações
           </button>
         </div>
 
         <div id="settingsContainer">
           <div class="loading">
             <div class="loading-spinner"></div>
-            <p style="margin-top: 12px">A carregar configuraÃ§Ãµes...</p>
+            <p style="margin-top: 12px">A carregar configurações...</p>
           </div>
         </div>
       </main>
@@ -720,7 +729,7 @@
     <div class="toast" id="toast"></div>
 
     <script>
-      const API_BASE = "https://luminary-api.sitemz.workers.dev";
+      const API_BASE = (location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "0.0.0.0") ? "" : "https://kampar-api.sitemz.workers.dev";
 
       let allSettings = [];
 
@@ -773,7 +782,7 @@
           console.error("Erro:", error);
           container.innerHTML = `
             <div class="loading">
-                <p style="color:#ff6f60;">Erro ao carregar configuraÃ§Ãµes</p>
+                <p style="color:#ff6f60;">Erro ao carregar configurações</p>
                 <button onclick="loadSettings()" style="margin-top:12px;padding:8px 20px;background:#13a877;color:#fff;border:none;border-radius:8px;cursor:pointer;font-family:inherit;">
                     Tentar novamente
                 </button>
@@ -790,7 +799,7 @@
         });
 
         container.innerHTML = `
-          <!-- SECÃ‡ÃƒO 1: VALORES FINANCEIROS -->
+          <!-- SECÇÃO 1: VALORES FINANCEIROS -->
           <div class="settings-section">
             <div class="settings-section-header">
               <div class="icon">
@@ -798,29 +807,29 @@
               </div>
               <div class="info">
                 <h2>Valores Financeiros</h2>
-                <p>Limites, taxas e valores padrÃ£o</p>
+                <p>Limites, taxas e valores padrão</p>
               </div>
             </div>
             <div class="form-grid">
               <div class="form-field">
-                <label>DepÃ³sito MÃ­nimo</label>
+                <label>Depósito Mínimo</label>
                 <div class="input-wrap">
                   <input type="number" id="set_min_deposit" value="${
                     settingsMap["min_deposit"]?.value || 300
                   }" min="1">
                   <span class="input-suffix">MZN</span>
                 </div>
-                <div class="hint">Valor mÃ­nimo para recarga</div>
+                <div class="hint">Valor mínimo para recarga</div>
               </div>
               <div class="form-field">
-                <label>Saque MÃ­nimo</label>
+                <label>Saque Mínimo</label>
                 <div class="input-wrap">
                   <input type="number" id="set_min_withdrawal" value="${
                     settingsMap["min_withdrawal"]?.value || 100
                   }" min="1">
                   <span class="input-suffix">MZN</span>
                 </div>
-                <div class="hint">Valor mÃ­nimo para levantamento</div>
+                <div class="hint">Valor mínimo para levantamento</div>
               </div>
               <div class="form-field">
                 <label>Taxa de Saque</label>
@@ -833,46 +842,46 @@
                 <div class="hint">Taxa aplicada sobre o valor do saque</div>
               </div>
               <div class="form-field">
-                <label>BÃ³nus DiÃ¡rio</label>
+                <label>Bónus Diário</label>
                 <div class="input-wrap">
                   <input type="number" id="set_daily_bonus" value="${
                     settingsMap["daily_bonus"]?.value || 5
                   }" min="0" step="0.5">
                   <span class="input-suffix">MZN</span>
                 </div>
-                <div class="hint">Valor do check-in diÃ¡rio</div>
+                <div class="hint">Valor do check-in diário</div>
               </div>
               <div class="form-field">
-                <label>BÃ³nus de IndicaÃ§Ã£o</label>
+                <label>Bónus de Indicação</label>
                 <div class="input-wrap">
                   <input type="number" id="set_referral_bonus" value="${
                     settingsMap["referral_bonus"]?.value || 50
                   }" min="0" step="0.5">
                   <span class="input-suffix">MZN</span>
                 </div>
-                <div class="hint">Valor dado quando alguÃ©m se regista com o cÃ³digo</div>
+                <div class="hint">Valor dado quando alguém se regista com o código</div>
               </div>
               <div class="form-field">
-                <label>Limite DiÃ¡rio de Saque</label>
+                <label>Limite Diário de Saque</label>
                 <div class="input-wrap">
                   <input type="number" id="set_max_daily_withdrawal" value="${
                     settingsMap["max_daily_withdrawal"]?.value || 50000
                   }" min="0">
                   <span class="input-suffix">MZN</span>
                 </div>
-                <div class="hint">MÃ¡ximo que um usuÃ¡rio pode sacar por dia</div>
+                <div class="hint">Máximo que um usuário pode sacar por dia</div>
               </div>
             </div>
           </div>
 
-          <!-- SECÃ‡ÃƒO 2: MÃ‰TODOS DE PAGAMENTO -->
+          <!-- SECÇÃO 2: MÉTODOS DE PAGAMENTO -->
           <div class="settings-section">
             <div class="settings-section-header">
               <div class="icon">
                 <svg viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
               </div>
               <div class="info">
-                <h2>MÃ©todos de Pagamento</h2>
+                <h2>Métodos de Pagamento</h2>
                 <p>Contas usadas para receber recargas</p>
               </div>
             </div>
@@ -881,7 +890,7 @@
               <span class="alert-icon">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
               </span>
-              <span>Configura os nÃºmeros para <strong>M-Pesa</strong> e <strong>e-Mola</strong> separadamente. O usuÃ¡rio escolhe qual usar no formulÃ¡rio de recarga.</span>
+              <span>Configura os números para <strong>M-Pesa</strong> e <strong>e-Mola</strong> separadamente. O usuário escolhe qual usar no formulário de recarga.</span>
             </div>
 
             <div class="form-grid" style="margin-bottom: 20px;">
@@ -889,11 +898,11 @@
                 <label style="color: #ff6f60; font-size: 13px;">M-PESA</label>
               </div>
               <div class="form-field">
-                <label>NÃºmero M-Pesa</label>
+                <label>Número M-Pesa</label>
                 <input type="text" id="set_payment_account_mpesa" value="${
                   settingsMap["payment_account_mpesa"]?.value || ""
                 }" placeholder="Ex: 84XXXXXXX">
-                <div class="hint">NÃºmero para onde os usuÃ¡rios enviam por M-Pesa</div>
+                <div class="hint">Número para onde os usuários enviam por M-Pesa</div>
               </div>
               <div class="form-field">
                 <label>Nome do Titular (M-Pesa)</label>
@@ -909,11 +918,11 @@
                 <label style="color: #ff9800; font-size: 13px;">E-MOLA</label>
               </div>
               <div class="form-field">
-                <label>NÃºmero e-Mola</label>
+                <label>Número e-Mola</label>
                 <input type="text" id="set_payment_account_emola" value="${
                   settingsMap["payment_account_emola"]?.value || ""
                 }" placeholder="Ex: 86YYYYYYY">
-                <div class="hint">NÃºmero para onde os usuÃ¡rios enviam por e-Mola</div>
+                <div class="hint">Número para onde os usuários enviam por e-Mola</div>
               </div>
               <div class="form-field">
                 <label>Nome do Titular (e-Mola)</label>
@@ -925,7 +934,7 @@
             </div>
           </div>
 
-          <!-- SECÃ‡ÃƒO 3: CONTROLES DO SISTEMA -->
+          <!-- SECÇÃO 3: CONTROLES DO SISTEMA -->
           <div class="settings-section">
             <div class="settings-section-header">
               <div class="icon">
@@ -941,13 +950,13 @@
               <span class="alert-icon">
                 <svg viewBox="0 0 24 24"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
               </span>
-              <span>Tenha cuidado ao alterar estas opÃ§Ãµes. Elas afetam <strong>todos</strong> os usuÃ¡rios da plataforma.</span>
+              <span>Tenha cuidado ao alterar estas opções. Elas afetam <strong>todos</strong> os usuários da plataforma.</span>
             </div>
 
             <div class="toggle-row">
               <div class="toggle-info">
                 <div class="title">Recargas Ativas</div>
-                <div class="description">Permitir que usuÃ¡rios faÃ§am recargas</div>
+                <div class="description">Permitir que usuários façam recargas</div>
               </div>
               <label class="toggle-switch">
                 <input type="checkbox" id="set_deposit_enabled" ${
@@ -962,7 +971,7 @@
             <div class="toggle-row">
               <div class="toggle-info">
                 <div class="title">Saques Ativos</div>
-                <div class="description">Permitir que usuÃ¡rios solicitem levantamentos</div>
+                <div class="description">Permitir que usuários solicitem levantamentos</div>
               </div>
               <label class="toggle-switch">
                 <input type="checkbox" id="set_withdrawal_enabled" ${
@@ -976,8 +985,8 @@
 
             <div class="toggle-row">
               <div class="toggle-info">
-                <div class="title">Modo de ManutenÃ§Ã£o</div>
-                <div class="description">Bloquear o acesso de todos os usuÃ¡rios temporariamente</div>
+                <div class="title">Modo de Manutenção</div>
+                <div class="description">Bloquear o acesso de todos os usuários temporariamente</div>
               </div>
               <label class="toggle-switch">
                 <input type="checkbox" id="set_maintenance_mode" ${
@@ -990,15 +999,15 @@
             </div>
           </div>
 
-          <!-- SECÃ‡ÃƒO 4: INFORMAÃ‡Ã•ES DO SISTEMA -->
+          <!-- SECÇÃO 4: INFORMAÇÕES DO SISTEMA -->
           <div class="settings-section">
             <div class="settings-section-header">
               <div class="icon">
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
               </div>
               <div class="info">
-                <h2>InformaÃ§Ãµes do Sistema</h2>
-                <p>Detalhes tÃ©cnicos da plataforma</p>
+                <h2>Informações do Sistema</h2>
+                <p>Detalhes técnicos da plataforma</p>
               </div>
             </div>
 
@@ -1007,10 +1016,10 @@
                 <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
               </span>
               <span>
-                <strong>Luminary Admin Panel v1.0</strong><br>
+                <strong>Kampar Admin Panel v1.0</strong><br>
                 Backend: Cloudflare Workers + Hono + D1<br>
                 Frontend: HTML/CSS/JS<br>
-                Total de configuraÃ§Ãµes: ${allSettings.length}
+                Total de configurações: ${allSettings.length}
               </span>
             </div>
           </div>
@@ -1103,14 +1112,14 @@
             throw new Error(data.error || "Erro ao salvar");
           }
 
-          showToast("ConfiguraÃ§Ãµes salvas com sucesso!", "success");
+          showToast("Configurações salvas com sucesso!", "success");
           await loadSettings();
         } catch (error) {
           console.error("Erro:", error);
           showToast(error.message, "error");
         } finally {
           btn.disabled = false;
-          btn.innerHTML = "Salvar AlteraÃ§Ãµes";
+          btn.innerHTML = "Salvar Alterações";
         }
       }
 

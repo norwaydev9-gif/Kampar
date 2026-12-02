@@ -1,12 +1,12 @@
 /* =========================================================
-   Luminary — theme.js
+   Kampar — theme.js
    Helpers partilhados: showAlert() (popup personalizado,
    substitui confirm()/alert()) e leitura do tema ativo.
    O tema em si já é aplicado por um pequeno script inline
    no <head> de cada página (evita flash de tema errado).
    ========================================================= */
 
-window.Luminary = window.Luminary || {};
+window.Kampar = window.Kampar || {};
 
 (function () {
   var ICONS = {
@@ -18,11 +18,11 @@ window.Luminary = window.Luminary || {};
 
   /**
    * showAlert({ type, title, message, confirmText, cancelText, onConfirm, onCancel })
-   * Popup próprio do Luminary — substitui window.alert() e window.confirm().
+   * Popup próprio do Kampar — substitui window.alert() e window.confirm().
    * Sem cancelText/onCancel definidos, funciona como um alert() simples.
    * Com eles, funciona como um confirm() (dois botões).
    */
-  window.Luminary.showAlert = function (opts) {
+  window.Kampar.showAlert = function (opts) {
     opts = opts || {};
     var type = opts.type || 'info';
     var overlay = document.createElement('div');
@@ -61,17 +61,17 @@ window.Luminary = window.Luminary || {};
 
   /* garante que o tema aplicado bate com a config guardada,
      mesmo que o pequeno script inline do <head> tenha falhado por algum motivo */
-  window.Luminary.reapplyTheme = function () {
+  window.Kampar.reapplyTheme = function () {
     var cfg = { allowUserChoice: true, defaultTheme: 'white' };
     try {
-      var saved = JSON.parse(localStorage.getItem('luminary-admin-config'));
+      var saved = JSON.parse(localStorage.getItem('kampar-admin-config'));
       if (saved) cfg = saved;
     } catch (e) {}
     var theme = cfg.defaultTheme;
     if (cfg.allowUserChoice) {
-      try { theme = localStorage.getItem('luminary-theme') || cfg.defaultTheme; } catch (e) {}
+      try { theme = localStorage.getItem('kampar-theme') || cfg.defaultTheme; } catch (e) {}
     }
     document.documentElement.setAttribute('data-theme', theme);
   };
-  window.Luminary.reapplyTheme();
+  window.Kampar.reapplyTheme();
 })();

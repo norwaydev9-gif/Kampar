@@ -1,0 +1,6 @@
+/mock-server /404.html 404
+/mock-server/* /404.html 404
+/backend /404.html 404
+/backend/* /404.html 404
+/node_modules /404.html 404
+/node_modules/* /404.html 404

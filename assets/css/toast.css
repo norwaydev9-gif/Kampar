@@ -1,0 +1,31 @@
+/* Feedback popups: consistent semantic colors across the customer site. */
+.toast {
+  width: fit-content;
+  max-width: min(94vw, 520px);
+  min-width: 0;
+  box-sizing: border-box;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-align: center;
+}
+
+.toast > span {
+  min-width: 0;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.toast.success {
+  background-color: #16834a !important;
+  border-color: #16834a !important;
+  color: #fff !important;
+}
+
+.toast.error {
+  background-color: #c62828 !important;
+  border-color: #c62828 !important;
+  color: #fff !important;
+}

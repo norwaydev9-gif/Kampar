@@ -16,7 +16,7 @@ let referralsList = [];
 // ============================================
 
 document.addEventListener("DOMContentLoaded", async function () {
-  console.log("🚀 Luminary Dashboard carregando...");
+  console.log("🚀 Kampar Dashboard carregando...");
 
   try {
     // Verificar autenticação
@@ -126,22 +126,16 @@ async function loadWallet() {
       const balance = parseFloat(data.wallet.balance) || 0;
       document.getElementById(
         "balanceDisplay"
-      ).textContent = `MZN ${balance.toFixed(2)}`;
+      ).textContent = `${balance.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN`;
 
-      // Rendimento total = soma de todos os lucros (simulado por enquanto)
-      const earnings = balance * 0.15;
-      document.getElementById(
-        "totalEarnings"
-      ).textContent = `MZN ${earnings.toFixed(2)}`;
-
+      // Rendimento total é preenchido por loadTransactions() com dados reais.
       console.log("💰 Saldo carregado:", balance);
     } else {
-      document.getElementById("balanceDisplay").textContent = "MZN 0.00";
-      document.getElementById("totalEarnings").textContent = "MZN 0.00";
+      document.getElementById("balanceDisplay").textContent = "0,00MZN";
     }
   } catch (error) {
     console.error("Erro ao carregar wallet:", error);
-    document.getElementById("balanceDisplay").textContent = "MZN 0.00";
+    document.getElementById("balanceDisplay").textContent = "0,00MZN";
   }
 }
 
@@ -198,9 +192,9 @@ function renderProducts(products) {
             <div class="product-name">${product.name}</div>
             <div class="product-detail">
               <span class="label">Rendimento diário</span>
-              <span class="value green">MZN ${parseFloat(
+              <span class="value green">${parseFloat(
                 product.daily_profit
-              ).toFixed(2)}</span>
+              ).toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
             </div>
             <div class="product-detail">
               <span class="label">Prazo</span>
@@ -208,16 +202,14 @@ function renderProducts(products) {
             </div>
             <div class="product-detail">
               <span class="label">Rendimento total</span>
-              <span class="value green">MZN ${parseFloat(
+              <span class="value green">${parseFloat(
                 product.total_profit
-              ).toFixed(2)}</span>
+              ).toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
             </div>
           </div>
         </div>
         <div class="product-footer">
-          <span class="product-price">MZN ${parseFloat(product.price).toFixed(
-            2
-          )}</span>
+          <span class="product-price">${parseFloat(product.price).toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
           <button class="invest-btn" onclick="openInvestModal('${product.id}')">
             💎 Investir
           </button>
@@ -246,6 +238,12 @@ async function loadTransactions() {
 
     if (data.ok && data.transactions && data.transactions.length > 0) {
       currentTransactions = data.transactions;
+      const earnings = data.transactions
+        .filter((t) => ["PROFIT", "BONUS", "REFERRAL"].includes(t.type))
+        .reduce((sum, t) => sum + (parseFloat(t.amount || 0) || 0), 0);
+      document.getElementById(
+        "totalEarnings"
+      ).textContent = `${earnings.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN`;
       // 🔥 PASSA O LIMITE DE 2 TRANSAÇÕES
       renderTransactions(data.transactions, 2);
       console.log("📊 Transações carregadas:", data.transactions.length);
@@ -337,7 +335,7 @@ function renderTransactions(transactions, limit = 4) {
                     <span class="transaction-amount ${
                       isPositive ? "positive" : "negative"
                     }">
-                        ${isPositive ? "+" : ""} MZN ${amount.toFixed(2)}
+                        ${isPositive ? "+" : "−"}${amount.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN
                     </span>
                     <span class="transaction-status ${(
                       t.status || "completed"
@@ -496,13 +494,13 @@ function openInvestModal(productId) {
     
     <div class="invest-detail">
       <span class="label">💰 Preço</span>
-      <span class="value">MZN ${price.toFixed(2)}</span>
+      <span class="value">${price.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
     </div>
     <div class="invest-detail">
       <span class="label">📈 Rendimento diário</span>
-      <span class="value" style="color:#13a877;">MZN ${parseFloat(
+      <span class="value" style="color:#13a877;">${parseFloat(
         product.daily_profit
-      ).toFixed(2)}</span>
+      ).toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
     </div>
     <div class="invest-detail">
       <span class="label">⏱️ Prazo</span>
@@ -510,14 +508,14 @@ function openInvestModal(productId) {
     </div>
     <div class="invest-detail">
       <span class="label">💎 Rendimento total</span>
-      <span class="value" style="color:#13a877;">MZN ${parseFloat(
+      <span class="value" style="color:#13a877;">${parseFloat(
         product.total_profit
-      ).toFixed(2)}</span>
+      ).toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
     </div>
     <div class="invest-detail" style="border-bottom:2px solid #e8f5e9;">
       <span class="label">💰 Seu saldo</span>
       <span class="value" style="color:${canAfford ? "#13a877" : "#e53935"};">
-        MZN ${balance.toFixed(2)}
+        ${balance.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN
         ${!canAfford ? " ⚠️ Saldo insuficiente" : ""}
       </span>
     </div>
@@ -680,7 +678,7 @@ function openModal(action) {
           </div>
           <div style="padding:10px 0;display:flex;align-items:center;gap:12px;cursor:pointer;">
             <span>📧</span>
-            <span>suporte@luminary.com</span>
+            <span>suporte@kampar.co.mz</span>
           </div>
         </div>
         <button onclick="closeModal('actionModal')" style="width:100%;padding:12px;background:#13a877;color:#fff;border:none;border-radius:12px;font-weight:600;cursor:pointer;margin-top:16px;">
@@ -706,9 +704,9 @@ function openModal(action) {
         <p style="color:#8a9bb0;margin-bottom:16px;">Detalhes da sua carteira</p>
         <div style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-radius:16px;padding:24px;margin-bottom:12px;">
             <p style="font-size:12px;color:#2e7d32;">Saldo disponível</p>
-            <p style="font-size:32px;font-weight:700;color:#13a877;">MZN ${parseFloat(
+            <p style="font-size:32px;font-weight:700;color:#13a877;">${parseFloat(
               currentWallet?.balance || 0
-            ).toFixed(2)}</p>
+            ).toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</p>
         </div>
         <button onclick="window.location.href='balance-details.html'" style="width:100%;padding:12px;background:#13a877;color:#fff;border:none;border-radius:12px;font-weight:600;cursor:pointer;margin-bottom:8px;">
             📊 Ver Detalhes de Saldo
@@ -754,7 +752,7 @@ document
         method: "POST",
         credentials: "include",
       });
-      localStorage.removeItem("luminary_user");
+      localStorage.removeItem("kampar_user");
       window.location.href = "index.html";
     } catch (error) {
       console.error("Erro no logout:", error);
@@ -803,4 +801,4 @@ setInterval(() => {
   loadBonusStatus();
 }, 1000);
 
-console.log("📱 Luminary Dashboard v2.0 - 100% FUNCIONAL!");
+console.log("📱 Kampar Dashboard v2.0 - 100% FUNCIONAL!");

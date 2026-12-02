@@ -7,11 +7,11 @@
       (function () {
         try {
           var cfg = JSON.parse(
-            localStorage.getItem("luminary-admin-config")
+            localStorage.getItem("kampar-admin-config")
           ) || { allowUserChoice: true, defaultTheme: "white" };
           var theme = cfg.defaultTheme || "white";
           if (cfg.allowUserChoice) {
-            var saved = localStorage.getItem("luminary-theme");
+            var saved = localStorage.getItem("kampar-theme");
             if (saved) theme = saved;
           }
           document.documentElement.setAttribute("data-theme", theme);
@@ -22,8 +22,8 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
-    <meta name="theme-color" content="#f5f8fc" />
-    <title>Luminary — Meus Saques</title>
+    <meta name="theme-color" content="#f4faf7" />
+    <title>Kampar · Moçambique (MZ) — Meus Saques</title>
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/dashboard.css" />
     <link rel="stylesheet" href="assets/css/theme.css" />
@@ -86,17 +86,20 @@
           box-shadow 0.5s ease;
       }
       .withdrawal-item {
+        min-width: 0;
         padding: 16px;
         border-bottom: 1px solid var(--divider);
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 12px;
       }
       .withdrawal-item:last-child {
         border-bottom: none;
       }
 
       .withdrawal-left {
+        min-width: 0;
         display: flex;
         align-items: center;
         gap: 12px;
@@ -127,11 +130,14 @@
 
       .withdrawal-info {
         flex: 1;
+        min-width: 0;
       }
       .withdrawal-title {
         font-weight: 600;
         font-size: 14px;
         color: var(--ink);
+        overflow-wrap: normal;
+        word-break: normal;
       }
       .withdrawal-date {
         font-size: 11px;
@@ -140,12 +146,25 @@
       }
 
       .withdrawal-right {
+        flex: 0 0 auto;
+        max-width: 42%;
         text-align: right;
       }
       .withdrawal-amount {
         font-size: 16px;
         font-weight: 700;
         color: var(--down);
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+      .withdrawal-amount.pending { color: var(--warn); }
+      .withdrawal-amount.paid { color: var(--up); }
+      .withdrawal-amount.rejected { color: var(--ink-soft); }
+      .withdrawal-payout-label {
+        margin-top: 2px;
+        color: var(--ink-faint);
+        font-size: 10px;
+        text-align: right;
       }
       .withdrawal-status {
         font-size: 10px;
@@ -167,7 +186,9 @@
       }
 
       .rejection-reason {
+        min-width: 0;
         font-size: 11px;
+        line-height: 1.4;
         color: var(--down);
         margin-top: 6px;
         padding: 6px 10px;
@@ -181,6 +202,14 @@
         flex-shrink: 0;
       }
 
+      @media (max-width: 360px) {
+        .withdrawal-item { padding: 13px 11px; gap: 8px; }
+        .withdrawal-left { gap: 8px; }
+        .withdrawal-icon { width: 36px; height: 36px; }
+        .withdrawal-right { max-width: 44%; }
+        .withdrawal-amount { font-size: 14px; }
+      }
+
       .empty-state {
         text-align: center;
         padding: 40px 20px;
@@ -192,7 +221,7 @@
         border-radius: 50%;
         display: grid;
         place-items: center;
-        background: rgba(184, 134, 59, 0.14);
+        background: rgba(19, 168, 119, 0.14);
         color: var(--accent);
       }
       .empty-state h3 {
@@ -216,6 +245,9 @@
         text-decoration: none;
         font-weight: 700;
         font-size: 14px;
+        border: 0;
+        font-family: inherit;
+        cursor: pointer;
       }
 
       .loading {
@@ -244,7 +276,9 @@
         }
       }
     </style>
-  </head>
+      <link rel="stylesheet" href="assets/css/toast.css" />
+      <link rel="icon" type="image/png" href="assets/image/favicon.png" />
+</head>
   <body>
     <div class="myw-container">
       <div class="page-header an">
@@ -306,9 +340,19 @@
         id="withdrawalsContainer"
         style="animation-delay: 0.1s"
       >
-        <div class="loading">
-          <div class="loading-spinner"></div>
-          <p style="margin-top: 12px">A carregar...</p>
+        <div class="kampar-skeleton" role="status" aria-label="A carregar" aria-busy="true">
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-line skeleton-title"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text short"></div>
+            <div class="skeleton-block"></div>
+          </div>
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-line skeleton-title"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text short"></div>
+            <div class="skeleton-block"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -318,15 +362,20 @@
     <script src="assets/js/config.js"></script>
     <script src="assets/js/theme.js"></script>
     <script>
+      let withdrawalsLoading = false;
+      let withdrawalsLoaded = false;
+      let lastWithdrawalMarkup = null;
+
       document.addEventListener("DOMContentLoaded", async () => {
         try {
           const auth = await fetch(`${API_BASE}/auth/me`, {
             credentials: "include",
           });
-          if (!auth.ok) {
+          if (auth.status === 401) {
             window.location.href = "index.html";
             return;
           }
+          if (!auth.ok) throw new Error("Não foi possível verificar a sessão");
           const data = await auth.json();
           if (!data.authenticated) {
             window.location.href = "index.html";
@@ -336,9 +385,9 @@
           await loadWithdrawals();
 
           // Auto-refresh a cada 10s
-          setInterval(loadWithdrawals, 1000);
+          setInterval(() => loadWithdrawals(true), 10000);
         } catch (e) {
-          window.location.href = "index.html";
+          renderWithdrawalsError();
         }
       });
 
@@ -352,30 +401,34 @@
       const BANK_ICON =
         '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"></line><line x1="6" y1="18" x2="6" y2="11"></line><line x1="10" y1="18" x2="10" y2="11"></line><line x1="14" y1="18" x2="14" y2="11"></line><line x1="18" y1="18" x2="18" y2="11"></line><polygon points="12 2 21 7 3 7 12 2"></polygon></svg>';
 
-      async function loadWithdrawals() {
+      async function loadWithdrawals(silent = false) {
         const container = document.getElementById("withdrawalsContainer");
+        if (withdrawalsLoading) return;
+        withdrawalsLoading = true;
 
         try {
           const response = await fetch(`${API_BASE}/my-withdrawals`, {
             credentials: "include",
           });
+          if (!response.ok) throw new Error("Não foi possível carregar os saques");
           const data = await response.json();
 
           if (!data.ok) throw new Error(data.error);
 
-          const withdrawals = data.withdrawals || [];
+          const withdrawals = Array.isArray(data.withdrawals) ? data.withdrawals : [];
+          withdrawalsLoaded = true;
 
           // Stats
           document.getElementById("statPending").textContent =
-            withdrawals.filter((w) => w.status === "PENDING").length;
+            withdrawals.filter((w) => String(w.status).toUpperCase() === "PENDING").length;
           document.getElementById("statPaid").textContent = withdrawals.filter(
-            (w) => w.status === "PAID"
+            (w) => String(w.status).toUpperCase() === "PAID"
           ).length;
           document.getElementById("statRejected").textContent =
-            withdrawals.filter((w) => w.status === "REJECTED").length;
+            withdrawals.filter((w) => String(w.status).toUpperCase() === "REJECTED").length;
 
           if (withdrawals.length === 0) {
-            container.innerHTML = `
+            const emptyMarkup = `
                         <div class="empty-state">
                             <div class="icon">${BANK_ICON}</div>
                             <h3>Nenhum saque ainda</h3>
@@ -383,55 +436,93 @@
                             <a href="withdraw.html" class="btn">${BANK_ICON} Fazer Levantamento</a>
                         </div>
                     `;
+            if (lastWithdrawalMarkup !== emptyMarkup) {
+              container.innerHTML = emptyMarkup;
+              lastWithdrawalMarkup = emptyMarkup;
+            }
             return;
           }
 
-          container.innerHTML = withdrawals
+          const nextMarkup = withdrawals
             .map((w) => {
+              const status = String(w.status || "PENDING").toUpperCase();
+              const amount = Number(w.amount) || 0;
+              const fee = Number(w.fee) || 0;
+              const netAmount = w.total !== null && w.total !== undefined && w.total !== "" && Number.isFinite(Number(w.total))
+                ? Number(w.total)
+                : Math.max(0, amount - fee);
+              const received = status === "REJECTED" ? amount : netAmount;
+              const payoutLabel = status === "PAID"
+                ? "Recebido"
+                : status === "REJECTED"
+                  ? "Reembolsado"
+                  : "A receber";
               const labels = {
                 PENDING: "Pendente",
                 PAID: "Aprovado",
                 REJECTED: "Rejeitado",
               };
-
-              const statusClass = w.status.toLowerCase();
+              const statusClass = ["PENDING", "PAID", "REJECTED"].includes(status)
+                ? status.toLowerCase()
+                : "pending";
+              const reason = w.rejection_reason
+                ? `<div class="rejection-reason"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="15" x2="15" y2="9"></line></svg> ${escapeHtml(w.rejection_reason)}</div>`
+                : "";
 
               return `
                         <div class="withdrawal-item">
                             <div class="withdrawal-left">
                                 <div class="withdrawal-icon ${statusClass}">
-                                    ${STATUS_ICON[w.status] || BANK_ICON}
+                                    ${STATUS_ICON[status] || BANK_ICON}
                                 </div>
                                 <div class="withdrawal-info">
-                                    <div class="withdrawal-title">Saque de MZN ${parseFloat(
-                                      w.amount
-                                    ).toFixed(2)}</div>
-                                    <div class="withdrawal-date">${formatDate(
-                                      w.created_at
-                                    )}</div>
-                                    ${
-                                      w.rejection_reason
-                                        ? `<div class="rejection-reason"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg> ${w.rejection_reason}</div>`
-                                        : ""
-                                    }
+                                    <div class="withdrawal-title">Pedido de ${kamparFormatCompactMZN(amount)}</div>
+                                    <div class="withdrawal-date">${formatDate(w.created_at)}${fee > 0 ? ` · Taxa ${kamparFormatCompactMZN(fee)}` : ""}</div>
+                                    ${reason}
                                 </div>
                             </div>
                             <div class="withdrawal-right">
-                                <div class="withdrawal-amount">MZN ${parseFloat(
-                                  w.total
-                                ).toFixed(2)}</div>
+                                <div class="withdrawal-amount ${statusClass}" title="Valor completo: ${kamparFormatFullMZN(received)}">${kamparFormatCompactMZN(received)}</div>
+                                <div class="withdrawal-payout-label">${payoutLabel}</div>
                                 <div class="withdrawal-status ${statusClass}">${
-                labels[w.status]
+                labels[status] || "Em processamento"
               }</div>
                             </div>
                         </div>
                     `;
             })
             .join("");
+          if (lastWithdrawalMarkup !== nextMarkup) {
+            container.innerHTML = nextMarkup;
+            lastWithdrawalMarkup = nextMarkup;
+          }
         } catch (e) {
           console.error(e);
-          container.innerHTML = `<div class="loading"><p>Erro ao carregar saques</p></div>`;
+          if (!silent && !withdrawalsLoaded) renderWithdrawalsError();
+        } finally {
+          withdrawalsLoading = false;
         }
+      }
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (char) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+        })[char]);
+      }
+
+      function renderWithdrawalsError() {
+        const container = document.getElementById("withdrawalsContainer");
+        if (!container) return;
+        const errorMarkup = `
+          <div class="empty-state">
+            <div class="icon">${BANK_ICON}</div>
+            <h3>Não foi possível carregar os saques</h3>
+            <p>Verifica a ligação e tenta novamente.</p>
+            <button type="button" class="btn" onclick="loadWithdrawals()">Tentar novamente</button>
+          </div>
+        `;
+        container.innerHTML = errorMarkup;
+        lastWithdrawalMarkup = errorMarkup;
       }
 
       function formatDate(dateStr) {

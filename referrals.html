@@ -6,11 +6,11 @@
       (function () {
         try {
           var cfg = JSON.parse(
-            localStorage.getItem("luminary-admin-config")
+            localStorage.getItem("kampar-admin-config")
           ) || { allowUserChoice: true, defaultTheme: "white" };
           var theme = cfg.defaultTheme || "white";
           if (cfg.allowUserChoice) {
-            var saved = localStorage.getItem("luminary-theme");
+            var saved = localStorage.getItem("kampar-theme");
             if (saved) theme = saved;
           }
           document.documentElement.setAttribute("data-theme", theme);
@@ -21,8 +21,8 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
-    <meta name="theme-color" content="#f5f8fc" />
-    <title>Luminary — Indicações</title>
+    <meta name="theme-color" content="#f4faf7" />
+    <title>Kampar · Moçambique (MZ) — Indicações</title>
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/dashboard.css" />
     <link rel="stylesheet" href="assets/css/theme.css" />
@@ -166,7 +166,7 @@
         color: var(--ink);
       }
       .ref-stat .rs-value.accent {
-        color: var(--accent);
+        color: var(--positive);
       }
       .ref-stat .rs-value.up {
         color: var(--up);
@@ -194,7 +194,7 @@
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        background: rgba(184, 134, 59, 0.14);
+        background: rgba(19, 168, 119, 0.14);
         color: var(--accent);
         display: grid;
         place-items: center;
@@ -228,13 +228,13 @@
         background: rgba(31, 157, 107, 0.12);
       }
       .ref-status.pending {
-        color: var(--accent);
-        background: rgba(184, 134, 59, 0.12);
+        color: #9a6400;
+        background: rgba(201, 138, 28, 0.16);
       }
       .ref-amount {
         font-size: 13px;
         font-weight: 700;
-        color: var(--up);
+        color: var(--positive);
         white-space: nowrap;
         flex-shrink: 0;
       }
@@ -264,7 +264,7 @@
         width: 22px;
         height: 22px;
         border-radius: 50%;
-        background: rgba(184, 134, 59, 0.14);
+        background: rgba(19, 168, 119, 0.14);
         color: var(--accent);
         display: grid;
         place-items: center;
@@ -279,7 +279,9 @@
         line-height: 1.5;
       }
     </style>
-  </head>
+      <link rel="stylesheet" href="assets/css/toast.css" />
+      <link rel="icon" type="image/png" href="assets/image/favicon.png" />
+</head>
   <body>
     <div class="ref-container">
       <div class="page-header an">
@@ -337,7 +339,7 @@
           </svg>
         </div>
         <p>Convida amigos e ganha</p>
-        <div class="rh-amount">MZN 50</div>
+        <div class="rh-amount">50MZN</div>
         <p>por cada amigo que se juntar</p>
       </div>
 
@@ -392,12 +394,18 @@
             <span class="rs-label">Concluídos</span>
           </div>
           <div class="ref-stat">
-            <span class="rs-value accent" id="refEarned">MZN 0.00</span>
+            <span class="rs-value accent" id="refEarned">0,00MZN</span>
             <span class="rs-label">Ganho</span>
           </div>
         </div>
         <div id="referralsList">
-          <div class="ref-empty">A carregar...</div>
+          <div class="kampar-skeleton" role="status" aria-label="A carregar" aria-busy="true">
+          <div class="skeleton-card" aria-hidden="true">
+            <div class="skeleton-line skeleton-title"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text short"></div>
+          </div>
+        </div>
         </div>
       </div>
 
@@ -414,7 +422,7 @@
         <div class="hiw-step">
           <span class="num">3</span>
           <p>
-            Assim que ele fizer a primeira recarga, recebes MZN 50 na tua
+            Assim que ele fizer a primeira recarga, recebes 50MZN na tua
             carteira.
           </p>
         </div>
@@ -471,8 +479,8 @@
             if (navigator.share) {
               try {
                 await navigator.share({
-                  title: "Luminary",
-                  text: `Usa o meu código ${code} e ganha bónus ao registares-te na Luminary!`,
+                  title: "Kampar",
+                  text: `Usa o meu código ${code} e ganha bónus ao registares-te na Kampar!`,
                   url: link,
                 });
               } catch (e) {
@@ -506,9 +514,9 @@
           document.getElementById("refTotal").textContent = stats?.total || 0;
           document.getElementById("refCompleted").textContent =
             stats?.paid || 0;
-          document.getElementById("refEarned").textContent = `MZN ${parseFloat(
+          document.getElementById("refEarned").textContent = `${parseFloat(
             stats?.total_earned || 0
-          ).toFixed(2)}`;
+          ).toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN`;
 
           if (!referrals || referrals.length === 0) {
             list.innerHTML = `<div class="ref-empty">Ainda não convidaste ninguém.<br>Partilha o teu código acima.</div>`;
@@ -536,7 +544,7 @@
               <span class="ref-name">${r.referred_name || "Utilizador"}</span>
               <span class="ref-status ${statusClass}">${statusText}</span>
             </div>
-            <div class="ref-amount">+MZN ${reward.toFixed(2)}</div>
+            <div class="ref-amount">+${reward.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</div>
           </div>
         `;
             })

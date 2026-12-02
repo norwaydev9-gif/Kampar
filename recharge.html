@@ -6,11 +6,11 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f4f6f9" />
-    <title>Luminary — Recarga</title>
+    <meta name="theme-color" content="#f4faf7" />
+    <title>Kampar · Moçambique (MZ) — Recarga</title>
     <style>
       :root {
-        --bg: #f4f6f9;
+        --bg: #f4faf7;
         --surface: #ffffff;
         --surface-strong: #ffffff;
         --border: rgba(20, 22, 28, 0.07);
@@ -19,10 +19,13 @@
         --ink: #14161c;
         --ink-soft: #5b6270;
         --ink-faint: #8c93a1;
-        --accent: #b8863b;
-        --accent-2: #d9a441;
-        --accent-glow: rgba(184, 134, 59, 0.28);
-        --up: #1f9d6b;
+        --accent: #13a877;
+        --accent-2: #00c98a;
+        --accent-glow: rgba(0, 255, 170, 0.32);
+        --up: #15803d;
+        --positive: #15803d;
+        --gold: #13a877;
+        --gold-soft: rgba(19, 168, 119, 0.10);
         --down: #d1493f;
         --divider: rgba(20, 22, 28, 0.08);
         --radius-lg: 26px;
@@ -43,10 +46,13 @@
         --ink: #f2f2f7;
         --ink-soft: #98989f;
         --ink-faint: #6e6e73;
-        --accent: #e0ad5f;
-        --accent-2: #f0c47a;
-        --accent-glow: rgba(224, 173, 95, 0.3);
-        --up: #32d74b;
+        --accent: #00ffaa;
+        --accent-2: #00c98a;
+        --accent-glow: rgba(0, 255, 170, 0.32);
+        --up: #34d399;
+        --positive: #34d399;
+        --gold: #00ffaa;
+        --gold-soft: rgba(0, 255, 170, 0.14);
         --down: #ff453a;
         --divider: rgba(255, 255, 255, 0.08);
       }
@@ -61,10 +67,13 @@
         --ink: #221a33;
         --ink-soft: rgba(34, 26, 51, 0.68);
         --ink-faint: rgba(34, 26, 51, 0.48);
-        --accent: #c9791f;
-        --accent-2: #ff9f4d;
-        --accent-glow: rgba(255, 159, 77, 0.45);
-        --up: #159463;
+        --accent: #007a4f;
+        --accent-2: #00c98a;
+        --accent-glow: rgba(0, 255, 170, 0.32);
+        --up: #15803d;
+        --positive: #15803d;
+        --gold: #007a4f;
+        --gold-soft: rgba(19, 168, 119, 0.12);
         --down: #d43b3b;
         --divider: rgba(34, 26, 51, 0.12);
       }
@@ -127,7 +136,7 @@
       .orb1 {
         width: 260px;
         height: 260px;
-        background: #ffe3a8;
+        background: #b6ffe4;
         top: -60px;
         left: -60px;
       }
@@ -351,8 +360,8 @@
         border-left: 3px solid var(--accent);
         background: linear-gradient(
           135deg,
-          rgba(184, 134, 59, 0.08),
-          rgba(184, 134, 59, 0.02)
+          rgba(19, 168, 119, 0.08),
+          rgba(19, 168, 119, 0.02)
         );
       }
       .payment-box .pb-title {
@@ -378,7 +387,7 @@
         font-size: 13.5px;
       }
       .payment-box .pb-row:not(:last-child) {
-        border-bottom: 1px solid rgba(184, 134, 59, 0.15);
+        border-bottom: 1px solid rgba(19, 168, 119, 0.15);
       }
       .payment-box .pb-row .lbl {
         color: var(--ink-soft);
@@ -429,7 +438,7 @@
         width: 22px;
         height: 22px;
         border-radius: 50%;
-        background: rgba(184, 134, 59, 0.15);
+        background: rgba(19, 168, 119, 0.15);
         color: var(--accent);
         display: grid;
         place-items: center;
@@ -620,16 +629,17 @@
       .modal-body .detail-row.total {
         font-size: 17px;
         padding-top: 14px;
-        border-top: 2px solid var(--accent);
+        border-top: 1.5px solid var(--divider);
         border-bottom: none;
         margin-top: 4px;
       }
       .modal-body .detail-row.total .value {
-        color: var(--up);
+        color: var(--ink);
+        font-weight: 800;
         font-size: 20px;
       }
       .modal-body .info-note {
-        background: rgba(184, 134, 59, 0.1);
+        background: rgba(19, 168, 119, 0.1);
         border-radius: 12px;
         padding: 14px;
         margin-top: 16px;
@@ -684,7 +694,9 @@
         background: var(--accent-glow);
       }
     </style>
-  </head>
+      <link rel="stylesheet" href="assets/css/toast.css" />
+      <link rel="icon" type="image/png" href="assets/image/favicon.png" />
+</head>
   <body>
     <div class="orb orb1"></div>
     <div class="orb orb2"></div>
@@ -748,7 +760,7 @@
         </div>
         <div>
           <div class="label">Saldo Disponível</div>
-          <div class="amount" id="balanceDisplay">MZN 0.00</div>
+          <div class="amount" id="balanceDisplay">0,00MZN</div>
         </div>
       </div>
 
@@ -869,7 +881,7 @@
         <div class="step-item">
           <span class="num">1</span>
           <span
-            >Transfere <strong id="stepAmount">MZN 0.00</strong> para o número
+            >Transfere <strong id="stepAmount">0,00MZN</strong> para o número
             acima, usando a app do teu telemóvel.</span
           >
         </div>
@@ -922,7 +934,7 @@
       <!-- Value Preview -->
       <div class="value-preview surface an" style="animation-delay: 0.34s">
         <div class="label">Valor a receber</div>
-        <div class="amount" id="valuePreview">MZN 500.00</div>
+        <div class="amount" id="valuePreview">500,00MZN</div>
       </div>
 
       <!-- Confirm Button -->
@@ -955,7 +967,7 @@
       (function () {
         var theme = "white";
         try {
-          theme = localStorage.getItem("luminary-theme") || "white";
+          theme = localStorage.getItem("kampar-theme") || "white";
         } catch (e) {}
         document.documentElement.setAttribute("data-theme", theme);
       })();
@@ -1009,7 +1021,7 @@
             currentBalance = parseFloat(data.wallet.balance) || 0;
             document.getElementById(
               "balanceDisplay"
-            ).textContent = `MZN ${currentBalance.toFixed(2)}`;
+            ).textContent = `${currentBalance.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN`;
           }
         } catch (error) {
           console.error("Erro ao carregar saldo:", error);
@@ -1117,9 +1129,9 @@
         amount = parseFloat(amount) || 0;
         document.getElementById(
           "valuePreview"
-        ).textContent = `MZN ${amount.toFixed(2)}`;
+        ).textContent = `${amount.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN`;
         const stepAmount = document.getElementById("stepAmount");
-        if (stepAmount) stepAmount.textContent = `MZN ${amount.toFixed(2)}`;
+        if (stepAmount) stepAmount.textContent = `${amount.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN`;
       }
 
       // ============================================
@@ -1136,7 +1148,7 @@
           .value.trim();
 
         if (!amount || amount < 300) {
-          showToast("Valor mínimo de recarga: 300 MZN", "error");
+          showToast("Valor mínimo de recarga: 300MZN", "error");
           return;
         }
 
@@ -1168,7 +1180,7 @@
             <div class="modal-body">
               <div class="detail-row">
                 <span class="label">Valor</span>
-                <span class="value">MZN ${amount.toFixed(2)}</span>
+                <span class="value">${amount.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
               </div>
               <div class="detail-row">
                 <span class="label">Canal</span>
@@ -1184,7 +1196,7 @@
               </div>
               <div class="detail-row total">
                 <span class="label">A receber</span>
-                <span class="value">MZN ${amount.toFixed(2)}</span>
+                <span class="value">${amount.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
               </div>
 
               <div class="info-note">
@@ -1283,9 +1295,7 @@
             <div class="modal-body">
               <div class="detail-row">
                 <span class="label">Valor</span>
-                <span class="value" style="color: var(--accent);">MZN ${amount.toFixed(
-                  2
-                )}</span>
+                <span class="value" style="color: var(--accent);">${amount.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</span>
               </div>
               <div class="detail-row">
                 <span class="label">Canal</span>

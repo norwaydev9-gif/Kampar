@@ -7,7 +7,7 @@
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
     <meta name="theme-color" content="#0a0e1a" />
-    <title>Luminary Admin — Produtos</title>
+    <title>Kampar Admin — Produtos</title>
     <style>
       @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap");
 
@@ -54,17 +54,24 @@
       }
 
       .sidebar-brand .logo-mark {
-        width: 42px;
-        height: 42px;
-        background: linear-gradient(135deg, #13a877, #1fe3a2);
-        border-radius: 12px;
+        width: auto;
+        height: 36px;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 20px;
-        font-weight: 800;
-        color: #fff;
         flex-shrink: 0;
+      }
+
+      .sidebar-brand .logo-mark img {
+        height: 36px;
+        width: auto;
+        object-fit: contain;
+        display: block;
       }
 
       .sidebar-brand .brand-text h2 {
@@ -987,9 +994,11 @@
     <div class="admin-layout">
       <aside class="sidebar" id="sidebar">
         <div class="sidebar-brand">
-          <div class="logo-mark">L</div>
+          <div class="logo-mark">
+            <img src="../assets/image/kampar-mark-inverse.png" alt="Kampar" />
+          </div>
           <div class="brand-text">
-            <h2>Luminary</h2>
+            <h2>Kampar</h2>
             <span>Admin Panel</span>
           </div>
         </div>
@@ -1511,7 +1520,7 @@
       // ADMIN PRODUCTS
       // ============================================
 
-      const API_BASE = "https://luminary-api.sitemz.workers.dev";
+      const API_BASE = (location.hostname === "127.0.0.1" || location.hostname === "localhost" || location.hostname === "0.0.0.0") ? "" : "https://kampar-api.sitemz.workers.dev";
 
       let allProducts = [];
       let filteredProducts = [];

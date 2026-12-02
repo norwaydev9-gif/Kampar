@@ -5,10 +5,10 @@
     <script>
       (function () {
         try {
-          var cfg = JSON.parse(localStorage.getItem('luminary-admin-config')) || { allowUserChoice: true, defaultTheme: 'white' };
+          var cfg = JSON.parse(localStorage.getItem('kampar-admin-config')) || { allowUserChoice: true, defaultTheme: 'white' };
           var theme = cfg.defaultTheme || 'white';
           if (cfg.allowUserChoice) {
-            var saved = localStorage.getItem('luminary-theme');
+            var saved = localStorage.getItem('kampar-theme');
             if (saved) theme = saved;
           }
           document.documentElement.setAttribute('data-theme', theme);
@@ -19,8 +19,8 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
     />
-    <meta name="theme-color" content="#f5f8fc" />
-    <title>Luminary — Minha Conta</title>
+    <meta name="theme-color" content="#f4faf7" />
+    <title>Kampar · Moçambique (MZ) — Minha Conta</title>
     <link rel="stylesheet" href="assets/css/style.css" />
     <link rel="stylesheet" href="assets/css/dashboard.css" />
     <link rel="stylesheet" href="assets/css/theme.css" />
@@ -120,7 +120,7 @@
         display: grid; place-items: center;
         margin: 0 auto 6px;
         border-radius: 50%;
-        background: rgba(184, 134, 59, 0.14);
+        background: rgba(19, 168, 119, 0.14);
         color: var(--accent);
       }
 
@@ -217,7 +217,9 @@
       }
       .logout-btn-full:active { transform: scale(0.97); }
     </style>
-  </head>
+      <link rel="stylesheet" href="assets/css/toast.css" />
+      <link rel="icon" type="image/png" href="assets/image/favicon.png" />
+</head>
   <body>
     <div class="profile-container">
       <!-- Header -->
@@ -250,7 +252,7 @@
           <div class="stat-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path></svg>
           </div>
-          <div class="stat-value" id="statBalance">MZN 0.00</div>
+          <div class="stat-value" id="statBalance">0,00MZN</div>
           <div class="stat-label">Saldo</div>
         </div>
         <div class="stat-item">
@@ -409,7 +411,7 @@
             const balance = parseFloat(data.wallet.balance) || 0;
             document.getElementById(
               "statBalance"
-            ).textContent = `MZN ${balance.toFixed(2)}`;
+            ).textContent = `${balance.toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN`;
           }
         } catch (error) {
           console.error("Erro ao carregar wallet:", error);
@@ -462,7 +464,7 @@
 
       // ============================================
       // VERIFICAR NOTIFICAÇÕES DE SAQUES
-      // (agora usa o popup personalizado Luminary.showAlert,
+      // (agora usa o popup personalizado Kampar.showAlert,
       //  em vez do overlay feito à mão / alert nativo)
       // ============================================
 
@@ -500,23 +502,23 @@
 
           // Mostrar notificação
           if (latest.status === "PAID") {
-            window.Luminary.showAlert({
+            window.Kampar.showAlert({
               type: "success",
               title: "Saque aprovado!",
-              message: `O seu saque de <strong>MZN ${parseFloat(
+              message: `O seu saque de <strong>${parseFloat(
                 latest.total
-              ).toFixed(2)}</strong> foi aprovado e debitado com sucesso.`,
+              ).toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</strong> foi aprovado e debitado com sucesso.`,
               confirmText: "Ver detalhes",
               cancelText: "Fechar",
               onConfirm: () => (window.location.href = "my-withdrawals.html"),
             });
           } else if (latest.status === "REJECTED") {
-            window.Luminary.showAlert({
+            window.Kampar.showAlert({
               type: "error",
               title: "Saque rejeitado",
-              message: `O seu saque de <strong>MZN ${parseFloat(
+              message: `O seu saque de <strong>${parseFloat(
                 latest.amount
-              ).toFixed(2)}</strong> foi rejeitado.<br><br><strong>Motivo:</strong> ${
+              ).toLocaleString("pt-MZ", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}MZN</strong> foi rejeitado.<br><br><strong>Motivo:</strong> ${
                 latest.rejection_reason || "Não especificado"
               }`,
               confirmText: "Ver detalhes",
@@ -596,7 +598,7 @@
         document
           .getElementById("logoutBtn")
           .addEventListener("click", function () {
-            window.Luminary.showAlert({
+            window.Kampar.showAlert({
               type: "warning",
               title: "Sair da conta",
               message: "Tens a certeza que queres terminar a sessão?",
@@ -608,7 +610,7 @@
                     method: "POST",
                     credentials: "include",
                   });
-                  localStorage.removeItem("luminary_user");
+                  localStorage.removeItem("kampar_user");
                   window.location.href = "index.html";
                 } catch (error) {
                   console.error("Erro no logout:", error);

@@ -1,12 +1,12 @@
 /* =========================================================
-   Luminary — theme.css
+   Kampar — theme.css
    Tokens dos 3 temas (Branco / Escuro / Liquid Glass) +
    componentes partilhados (botões de ícone, popups, toast).
    Incluir DEPOIS de style.css e dashboard.css em cada página.
    ========================================================= */
 
 :root {
-  --bg: #f4f6f9;
+  --bg: #f4faf7;
   --surface: #ffffff;
   --surface-strong: #ffffff;
   --border: rgba(20, 22, 28, 0.07);
@@ -17,10 +17,13 @@
   --ink: #14161c;
   --ink-soft: #5b6270;
   --ink-faint: #8c93a1;
-  --accent: #b8863b;
-  --accent-2: #d9a441;
-  --accent-glow: rgba(184, 134, 59, 0.28);
-  --up: #1f9d6b;
+  --accent: #13a877;
+  --accent-2: #00c98a;
+  --accent-glow: rgba(0, 255, 170, 0.32);
+  --up: #15803d;
+  --positive: #15803d;
+  --gold: #13a877;
+  --gold-soft: rgba(19, 168, 119, 0.10);
   --down: #d1493f;
   --warn: #c98a1c;
   --divider: rgba(20, 22, 28, 0.08);
@@ -41,10 +44,13 @@ html[data-theme="dark"] {
   --ink: #f2f2f7;
   --ink-soft: #98989f;
   --ink-faint: #6e6e73;
-  --accent: #e0ad5f;
-  --accent-2: #f0c47a;
-  --accent-glow: rgba(224, 173, 95, 0.3);
-  --up: #32d74b;
+  --accent: #00ffaa;
+  --accent-2: #00c98a;
+  --accent-glow: rgba(0, 255, 170, 0.32);
+  --up: #34d399;
+  --positive: #34d399;
+  --gold: #00ffaa;
+  --gold-soft: rgba(0, 255, 170, 0.14);
   --down: #ff453a;
   --divider: rgba(255, 255, 255, 0.08);
 }
@@ -61,10 +67,13 @@ html[data-theme="liquid"] {
   --ink: #221a33;
   --ink-soft: rgba(34, 26, 51, 0.68);
   --ink-faint: rgba(34, 26, 51, 0.48);
-  --accent: #c9791f;
-  --accent-2: #ff9f4d;
-  --accent-glow: rgba(255, 159, 77, 0.45);
-  --up: #159463;
+  --accent: #007a4f;
+  --accent-2: #00c98a;
+  --accent-glow: rgba(0, 255, 170, 0.32);
+  --up: #15803d;
+  --positive: #15803d;
+  --gold: #007a4f;
+  --gold-soft: rgba(19, 168, 119, 0.12);
   --down: #d43b3b;
   --divider: rgba(34, 26, 51, 0.12);
 }
@@ -72,9 +81,9 @@ html[data-theme="liquid"] {
 html[data-theme="liquid"] body {
   background: linear-gradient(120deg, #ffb37a, #ff7bd0, #7f8dff, #3fe8c4, #ffb37a);
   background-size: 400% 400%;
-  animation: luminaryLiquidShift 18s ease infinite;
+  animation: kamparLiquidShift 18s ease infinite;
 }
-@keyframes luminaryLiquidShift {
+@keyframes kamparLiquidShift {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
@@ -87,11 +96,11 @@ body {
 }
 
 /* ---------- entrada suave, uma única vez ao carregar ---------- */
-@keyframes luminaryFadeUp {
+@keyframes kamparFadeUp {
   from { opacity: 0; transform: translateY(12px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-.an { animation: luminaryFadeUp .5s cubic-bezier(.22,.9,.32,1) both; }
+.an { animation: kamparFadeUp .5s cubic-bezier(.22,.9,.32,1) both; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
@@ -152,7 +161,7 @@ html[data-theme="liquid"] .icon-btn { background: rgba(255,255,255,0.4); }
 .alert-icon.success { background: rgba(31,157,107,0.15); color: var(--up); }
 .alert-icon.error { background: rgba(209,73,63,0.15); color: var(--down); }
 .alert-icon.warning { background: rgba(224,168,45,0.16); color: var(--warn); }
-.alert-icon.info { background: rgba(184,134,59,0.15); color: var(--accent); }
+.alert-icon.info { background: rgba(19, 168, 119, 0.15); color: var(--accent); }
 .alert-title { font-size: 16.5px; font-weight: 700; margin-bottom: 5px; }
 .alert-msg { font-size: 13.5px; color: var(--ink-soft); line-height: 1.5; margin-bottom: 20px; }
 .alert-actions { display: flex; gap: 10px; }
